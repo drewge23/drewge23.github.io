@@ -1,0 +1,10 @@
+node_modules
+dist
+.DS_Store
+.env
+.env.*
+!.env.example
+
+# never leaves this computer
+private/
+*.tmp
