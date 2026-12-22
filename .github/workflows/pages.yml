@@ -3,6 +3,9 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # keeps the busy times on the site current
+  schedule:
+    - cron: '17,47 * * * *'
 permissions:
   contents: read
   pages: write
@@ -22,6 +25,10 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build
+      - name: Add busy times
+        run: node --experimental-strip-types tools/write-busy.ts
+        env:
+          CALENDAR_ICS_URL: ${{ secrets.CALENDAR_ICS_URL }}
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:

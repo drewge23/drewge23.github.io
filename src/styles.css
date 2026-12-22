@@ -158,13 +158,40 @@ dialog::backdrop { background: #1119; }
 dialog form { display: grid; gap: 22px; padding: clamp(20px, 4vw, 32px); }
 dialog fieldset { display: flex; flex-wrap: wrap; gap: 8px; }
 dialog legend, .field label { display: block; font-weight: 500; font-size: .95rem; margin-bottom: 7px; padding: 0; }
-.field :is(input[type=text], textarea) { display: block; width: 100%; min-height: 44px; border: var(--line); border-radius: 0; padding: 9px 12px; background: var(--white); font: 400 1rem/1.5 var(--sans); color: inherit; resize: vertical; }
+.field :is(input[type=text], input[type=time], textarea) { display: block; width: 100%; min-height: 44px; border: var(--line); border-radius: 0; padding: 9px 12px; background: var(--white); font: 400 1rem/1.5 var(--sans); color: inherit; resize: vertical; }
 .field input[type=file] { max-width: 100%; font-size: .9rem; }
 .thumb { display: block; margin-top: 14px; width: 130px; height: 156px; object-fit: cover; border: var(--line); border-radius: 99px 99px 0 0; }
 .hint { font-size: .86rem; margin-top: 6px; }
 .error { background: var(--pink); border: var(--line); padding: 8px 12px; font-weight: 500; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
 .actions .link { margin-left: auto; }
+
+/* calendar */
+.toolbar { display: flex; flex-wrap: wrap; gap: 14px; }
+.week { display: grid; gap: 22px; }
+.legend { display: flex; align-items: center; gap: 7px; font-size: .9rem; }
+.legend i { width: 16px; height: 16px; border: 1.5px solid var(--ink); }
+.legend .taken { margin-left: 12px; }
+.free, .slots i { background: var(--mint); }
+.taken, .slots { background: repeating-linear-gradient(-45deg, var(--white) 0 5px, #11111138 5px 7px); }
+.week li, .ticks { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 16px; align-items: center; }
+.week li { padding: 7px 0; }
+.week li b { font: 600 1.02rem/1.2 var(--serif); }
+.ticks > div { position: relative; height: 22px; }
+.ticks div span { position: absolute; transform: translateX(-50%); font: 500 .78rem var(--mono); }
+.slots { position: relative; height: 28px; border: var(--line); overflow: hidden; }
+.slots i { position: absolute; inset-block: 0; box-shadow: 0 0 0 1.5px var(--ink); }
+.slots i:hover { background: var(--yellow); }
+.slots.off { background: none; border: 1.5px dashed #11111180; font-size: .82rem; line-height: 25px; padding-left: 10px; }
+.cake { display: inline-block; margin: 6px 8px 0 0; background: var(--pink); border: 1.5px solid var(--ink); padding: 1px 9px; font-size: .88rem; font-weight: 500; }
+.week .box > .hint { margin-top: 14px; }
+
+/* birthdays */
+.birthdays li { display: grid; grid-template-columns: 130px minmax(0, 1fr) auto auto; gap: 18px; align-items: center; padding: 13px 0; }
+.birthdays li + li { border-top: 1px solid var(--ink); }
+.birthdays strong { font: 600 1.1rem var(--serif); }
+.birthdays .now strong { justify-self: start; background: var(--yellow); border: var(--line); padding: 0 8px; }
+.birthdays .hint { white-space: pre-line; }
 
 /* poems */
 .poems { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 48px; align-items: start; }
@@ -224,6 +251,12 @@ dialog legend, .field label { display: block; font-weight: 500; font-size: .95re
   .hero { grid-template-columns: minmax(0, 1fr); gap: 52px; }
   .portrait { justify-self: center; max-width: 290px; }
   .areas { gap: 30px; }
+  .week li, .ticks { grid-template-columns: 74px minmax(0, 1fr); gap: 10px; }
+  .week .box { padding: 18px 20px 18px 16px; }
+  .ticks div span:nth-child(even) { display: none; }
+  .birthdays li { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; }
+  .birthdays li > * { grid-column: 1; }
+  .birthdays li .pencil { grid-column: 2; grid-row: 1; }
   .poems { grid-template-columns: minmax(0, 1fr); gap: 28px; }
 }
 @media (max-width: 420px) { .hud .mono { display: none; } .bar { width: 60px; } }

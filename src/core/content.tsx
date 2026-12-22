@@ -1,6 +1,8 @@
 import { createContext, useCallback, useContext, useMemo, useRef, useState, type ReactNode } from 'react'
 import published from 'virtual:content'
 import { CONTACTS, TEXTS, type Contact, type Poem, type Review, type TextId } from '../content/site'
+import type { CalendarSettings } from '../../tools/busy'
+import type { Birthday } from '../modules/birthdays/data'
 import { SAMPLES, type Skill } from '../modules/skills/data'
 import { useI18n, type L } from './i18n'
 import { useSession } from './session'
@@ -14,10 +16,14 @@ export type Content = {
   reviews: Review[]
   skills: Skill[]
   poems: Poem[]
+  /** Never published, whatever happens. */
+  birthdays: Birthday[]
+  /** Meeting hours and booking link; null = no calendar on the site. */
+  calendar: CalendarSettings | null
   /** Path of the photo; null = the drawn portrait. */
   portrait: string | null
 }
-const START: Content = { texts: {}, contacts: CONTACTS, reviews: [], skills: SAMPLES, poems: [], portrait: null }
+const START: Content = { texts: {}, contacts: CONTACTS, reviews: [], skills: SAMPLES, poems: [], birthdays: [], calendar: null, portrait: null }
 
 const API = '/__me/content'
 const headers = { 'x-me': '1', 'content-type': 'application/json' }
@@ -41,6 +47,7 @@ export const forVisitor = (c: Content): Content => {
     reviews: open(c.reviews),
     skills: open(c.skills).filter((s) => !s.sample),
     poems: open(c.poems),
+    birthdays: [],
   }
 }
 

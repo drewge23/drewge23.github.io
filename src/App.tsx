@@ -27,7 +27,7 @@ export function App() {
 
   useEffect(() => {
     document.title = current && current.path !== '/' ? `${t(current.label)} · ${name}` : name
-    if (current?.Page) award('visit', current.id)
+    if (current?.Page && current.access === 'public') award('visit', current.id)
     setOpen(false)
   }, [current?.id, lang, name]) // eslint-disable-line react-hooks/exhaustive-deps
 

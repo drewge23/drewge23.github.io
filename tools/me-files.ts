@@ -3,6 +3,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, w
 import type { IncomingMessage, ServerResponse } from 'node:http'
 import path from 'node:path'
 import type { Plugin } from 'vite'
+import { fetchWeek, type CalendarSettings } from './busy.ts'
 
 /**
  * "Me" mode saves to files instead of a database.
@@ -14,7 +15,9 @@ type Doc = Record<string, unknown>
 type Held = Record<string, { at: number; item: Item }[]>
 
 const LISTS = ['contacts', 'reviews', 'skills', 'poems']
-const EVERYTHING_ELSE = ['texts', 'portrait']
+/** Lists that are private as a whole. */
+const NEVER = ['birthdays']
+const EVERYTHING_ELSE = ['texts', 'portrait', 'calendar']
 /** Only an explicit "public" gets published; made-up levels never do. */
 const isPublic = (x: Item) => x.visible === 'public' && !x.sample
 
@@ -27,12 +30,13 @@ export function split(doc: Doc): { open: Doc; held: Held } {
     open[key] = list.filter(isPublic)
     held[key] = list.flatMap((item, at) => (isPublic(item) ? [] : [{ at, item }]))
   }
+  for (const key of NEVER) held[key] = ((doc[key] ?? []) as Item[]).map((item, at) => ({ at, item }))
   return { open, held }
 }
 
 export function join(open: Doc, held: Held): Doc {
   const doc: Doc = { ...open }
-  for (const key of LISTS) {
+  for (const key of [...LISTS, ...NEVER]) {
     const list = [...((open[key] ?? []) as Item[])]
     for (const { at, item } of [...(held[key] ?? [])].sort((a, b) => a.at - b.at)) list.splice(at, 0, item)
     doc[key] = list
@@ -48,7 +52,7 @@ function write(file: string, data: string | Buffer) {
   renameSync(file + '.tmp', file)
 }
 
-export function meFiles(privateDir?: string): Plugin {
+export function meFiles(privateDir?: string, calendarUrl?: string): Plugin {
   let root = process.cwd()
   let dev = false
   const publicFile = () => path.join(root, 'content/public.json')
@@ -110,6 +114,13 @@ export function meFiles(privateDir?: string): Plugin {
     },
     configureServer(server) {
       server.middlewares.use('/__me/content', (req, res) => void handle(req, res))
+      // Same data the live site gets, if the calendar address is in .env.local.
+      server.middlewares.use('/busy.json', (_req, res) => {
+        const settings = current().doc?.calendar as CalendarSettings | null | undefined
+        void (calendarUrl && settings ? fetchWeek(calendarUrl, settings) : Promise.resolve(null)).then((week) =>
+          res.writeHead(200, { 'content-type': 'application/json', 'cache-control': 'no-store' }).end(JSON.stringify(week)),
+        )
+      })
     },
     resolveId: (id) => (id === 'virtual:content' ? '\0content' : undefined),
     load(id) {
@@ -118,6 +129,7 @@ export function meFiles(privateDir?: string): Plugin {
       const doc = JSON.parse(read(publicFile()) || 'null')
       for (const key of LISTS)
         if (((doc?.[key] ?? []) as Item[]).some((x) => !isPublic(x))) this.error(`content/public.json has a private item in "${key}"`)
+      for (const key of NEVER) if (doc && key in doc) this.error(`content/public.json must not contain "${key}"`)
       return `export default ${JSON.stringify(doc)}`
     },
     /** Real pages for every public tab, so links and link previews work on plain file hosting. */

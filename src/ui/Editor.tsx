@@ -5,9 +5,10 @@ export type Values = Record<string, string>
 export type Field = {
   key: string
   label: L
-  type?: 'text' | 'area' | 'pick' | 'image'
+  type?: 'text' | 'area' | 'time' | 'pick' | 'many' | 'image'
   hint?: L
   rows?: number
+  /** For 'pick' (one answer) and 'many' (answers joined with commas). */
   options?: { id: string; label: L; color?: string }[]
 }
 export type EditRequest = {
@@ -110,6 +111,24 @@ function Editor({ request, close }: { request: EditRequest; close: () => void })
                 ))}
               </fieldset>
             )
+          if (f.type === 'many') {
+            const chosen = values[f.key].split(',').filter(Boolean)
+            return (
+              <fieldset key={f.key}>
+                <legend>{t(f.label)}</legend>
+                {f.options!.map((o) => {
+                  const on = chosen.includes(o.id)
+                  const next = f.options!.map((x) => x.id).filter((x) => (x === o.id ? !on : chosen.includes(x)))
+                  return (
+                    <label key={o.id} className="pick" style={on ? { background: 'var(--yellow)' } : undefined}>
+                      <input type="checkbox" checked={on} onChange={() => set(f.key, next.join(','))} />
+                      {t(o.label)}
+                    </label>
+                  )
+                })}
+              </fieldset>
+            )
+          }
           return (
             <div className="field" key={f.key}>
               <label htmlFor={id}>{t(f.label)}</label>
@@ -133,7 +152,7 @@ function Editor({ request, close }: { request: EditRequest; close: () => void })
                   {values[f.key] && <img className="thumb" src={values[f.key]} alt="" />}
                 </>
               ) : (
-                <input id={id} type="text" value={values[f.key]} onChange={(e) => set(f.key, e.target.value)} />
+                <input id={id} type={f.type === 'time' ? 'time' : 'text'} value={values[f.key]} onChange={(e) => set(f.key, e.target.value)} />
               )}
               {f.hint && <p className="hint">{t(f.hint)}</p>}
             </div>

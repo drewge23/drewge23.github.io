@@ -2,6 +2,7 @@ import type { ComponentType } from 'react'
 import type { L, Lang } from '../core/i18n'
 import type { Content } from '../core/content'
 import type { Role } from '../core/session'
+import { Birthdays } from './birthdays/Birthdays'
 import { Levels } from './levels/Levels'
 import { Overview } from './overview/Overview'
 import { Poems } from './poems/Poems'
@@ -49,28 +50,13 @@ const MINE: Module[] = [
     label: { en: 'Projects', ru: 'Проекты' },
     plan: { en: 'Your projects with status and links.', ru: 'Мои проекты: статус и ссылки.' },
   },
-  {
-    id: 'birthdays', path: '/birthdays', color: mint, access: 'owner', stage: 3,
-    label: { en: 'Birthdays', ru: 'Дни рождения' },
-    plan: {
-      en: 'Add a friend and a date. It also shows up in your calendar, for your eyes only.',
-      ru: 'Добавить друга и дату. День рождения появится и в календаре, но видно его только мне.',
-    },
-  },
+  { id: 'birthdays', path: '/birthdays', color: mint, access: 'owner', label: { en: 'Birthdays', ru: 'Дни рождения' }, Page: Birthdays },
 ]
 
 export const MODULES: Module[] = [
   { id: 'overview', path: '/', color: yellow, access: 'public', label: { en: 'Overview', ru: 'Обзор' }, Page: Overview },
   { id: 'skills', path: '/skills', color: mint, access: 'public', label: { en: 'Skills', ru: 'Навыки' }, Page: Skills, empty: (c) => !c.skills.length },
   { id: 'levels', path: '/levels', color: purple, access: 'public', label: { en: 'Levels', ru: 'Уровни' }, Page: Levels },
-  {
-    id: 'calendar', path: '/calendar', color: blue, access: 'public', stage: 3,
-    label: { en: 'Calendar', ru: 'Календарь' },
-    plan: {
-      en: 'One week ahead, busy and free. Anyone who is logged in can ask for a meeting.',
-      ru: 'Неделя вперёд: занято и свободно. После входа можно предложить встречу.',
-    },
-  },
   {
     id: 'mindfulness', path: '/mindfulness', color: pink, access: 'public', stage: 4,
     label: { en: 'Mindfulness group', ru: 'Группа осознанности' }, short: { en: 'Mindfulness', ru: 'Осознанность' },

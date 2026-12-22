@@ -6,7 +6,9 @@ import { useSession } from '../../core/session'
 import { useXp } from '../../core/xp'
 import { Pencil, Text, Title } from '../../ui/bits'
 import { both, readBoth, useEditor, VISIBILITY } from '../../ui/Editor'
+import { Week } from '../calendar/Week'
 import { Face } from './Face'
+import { toLink } from './link'
 
 const ICONS: Record<string, string> = {
   telegram: 'M3 15L29 4l-5 23-8-6-5 5-1-8 14-11L8 17z',
@@ -29,6 +31,7 @@ export function Overview() {
         </div>
         <Portrait />
       </div>
+      <Week />
       <Reviews />
     </>
   )
@@ -68,18 +71,6 @@ function Portrait() {
       )}
     </figure>
   )
-}
-
-/** Accepts "t.me/me", "https://…" or an email address. null = not a usable link. */
-export function toLink(input: string): string | null {
-  const s = input.trim()
-  if (/^(mailto:)?[^\s@/:]+@[^\s@/]+\.[^\s@/]+$/i.test(s)) return 'mailto:' + s.replace(/^mailto:/i, '')
-  try {
-    const url = new URL(/^[a-z][a-z\d+.-]*:/i.test(s) ? s : 'https://' + s)
-    return /^https?:$/.test(url.protocol) && url.hostname.includes('.') ? url.href : null
-  } catch {
-    return null
-  }
 }
 
 function Contacts() {

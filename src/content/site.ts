@@ -14,6 +14,7 @@ export const TEXTS = {
   },
   'overview.contacts': { en: 'Find me', ru: 'Где меня найти' },
   'overview.reviews': { en: 'What students say', ru: 'Что говорят ученики' },
+  'calendar.title': { en: 'My week ahead', ru: 'Моя неделя' },
   'skills.title.visitor': { en: 'What I can [help you with]', ru: 'Чем я могу [помочь]' },
   'skills.title.me': { en: 'What I [can do]', ru: 'Что я [умею]' },
   'skills.languages': { en: 'Languages', ru: 'Языки' },
