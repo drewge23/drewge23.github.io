@@ -53,7 +53,47 @@
       "visible": "public"
     }
   ],
-  "reviews": [],
+  "reviews": [
+    {
+      "id": "4b7db126-e65a-485d-b160-2443f7becb19",
+      "text": {
+        "en": "He's a good guy with a heart and also speaks decent Japanese i swear",
+        "ru": "He's a good guy with a heart and also speaks decent Japanese i swear"
+      },
+      "author": "Probably Notandrei",
+      "about": {
+        "en": "Cooking 101",
+        "ru": "Cooking 101"
+      },
+      "visible": "public"
+    },
+    {
+      "id": "0a9bc82f-2ff3-49dc-b52d-748192ca2eef",
+      "text": {
+        "en": "I heard he has multiple days every week! And that's not just all",
+        "ru": "I heard he has multiple days every week! And that's not just all"
+      },
+      "author": "a student",
+      "about": {
+        "en": "",
+        "ru": ""
+      },
+      "visible": "public"
+    },
+    {
+      "id": "f2d8e6a1-9ecb-430e-8338-64866b7ff63c",
+      "text": {
+        "en": "Wow, i don't even know where to start tbh",
+        "ru": "Wow, i don't even know where to start tbh"
+      },
+      "author": "Crabaple Boulevardious",
+      "about": {
+        "en": "Overthrowing and coups",
+        "ru": "Overthrowing and coups"
+      },
+      "visible": "public"
+    }
+  ],
   "skills": [
     {
       "id": "sample-chess",
@@ -121,19 +161,6 @@
       "visible": "public"
     },
     {
-      "id": "sample-shogi",
-      "name": {
-        "en": "Shogi",
-        "ru": "Сёги"
-      },
-      "text": {
-        "en": "",
-        "ru": ""
-      },
-      "url": null,
-      "visible": "public"
-    },
-    {
       "id": "languages",
       "name": {
         "en": "Languages",
@@ -177,16 +204,16 @@
     {
       "id": "physics",
       "title": {
-        "en": "Physics",
+        "en": "Physics, Bachelors degree",
         "ru": "Физика"
       },
       "place": {
-        "en": "Orel State University",
+        "en": "Orel State University 🇷🇺",
         "ru": "Орловский государственный университет"
       },
       "text": {
-        "en": "",
-        "ru": ""
+        "en": "Modeling of thermoelectric generator",
+        "ru": "Modeling of thermoelectric generator"
       },
       "years": "2015–2019",
       "url": null,
@@ -195,16 +222,16 @@
     {
       "id": "linguistics",
       "title": {
-        "en": "Linguistics",
+        "en": "Linguistics, Masters degree",
         "ru": "Лингвистика"
       },
       "place": {
-        "en": "Orel State University",
+        "en": "Orel State University 🇷🇺",
         "ru": "Орловский государственный университет"
       },
       "text": {
-        "en": "",
-        "ru": ""
+        "en": "Phraseology of the Old Testament",
+        "ru": "Phraseology of the Old Testament"
       },
       "years": "2019–2021",
       "url": null,
@@ -217,7 +244,7 @@
         "ru": "Фронтенд-разработка"
       },
       "place": {
-        "en": "Tel-Ran College, Rehovot",
+        "en": "Tel-Ran College, Rehovot 🇮🇱",
         "ru": "Колледж Tel-Ran, Реховот"
       },
       "text": {
@@ -237,7 +264,7 @@
         "ru": "Software developer"
       },
       "place": {
-        "en": "Wix",
+        "en": "Wix 🇮🇱",
         "ru": "Wix"
       },
       "text": {
@@ -270,21 +297,21 @@
   "other": [
     {
       "id": "5492f4be-39ee-49fe-b12b-e099c3de8d27",
-      "text": {
-        "en": "",
-        "ru": ""
-      },
-      "url": null,
-      "visible": "public",
       "title": {
-        "en": "Travelling",
+        "en": "Travelling 🇨🇳 🇭🇰 🇹🇼 🇰🇷 🇯🇵 🇹🇭 🇻🇳",
         "ru": "Travelling"
       },
       "place": {
         "en": "",
         "ru": ""
       },
-      "years": "2026-2027"
+      "text": {
+        "en": "",
+        "ru": ""
+      },
+      "years": "2026-2027",
+      "url": null,
+      "visible": "public"
     }
   ],
   "books": [
@@ -307,5 +334,46 @@
     }
   ],
   "volunteering": [],
-  "photos": []
+  "photos": [
+    {
+      "id": "2c02cdff-091f-4829-8d78-e18148fe0d76",
+      "file": "99c0aa26dbd5ee52.jpg",
+      "caption": {
+        "en": "a stroll in the depth of hellscapes 🥰",
+        "ru": "a stroll in the depth of hellscapes 🥰"
+      },
+      "date": "2026",
+      "visible": "public"
+    },
+    {
+      "id": "28c41b54-db16-4bf1-a674-d7bb7b8b1351",
+      "file": "5842add89016cb36.jpg",
+      "caption": {
+        "en": "",
+        "ru": ""
+      },
+      "date": "",
+      "visible": "public"
+    },
+    {
+      "id": "1bcbed34-d5e1-4c98-8640-95c8a5cbc976",
+      "file": "b1c043e761b3376e.jpg",
+      "caption": {
+        "en": "",
+        "ru": ""
+      },
+      "date": "",
+      "visible": "public"
+    },
+    {
+      "id": "9e4f3722-dd20-4fea-b89c-cbabec716292",
+      "file": "3f4126319c43aa1e.jpg",
+      "caption": {
+        "en": "",
+        "ru": ""
+      },
+      "date": "",
+      "visible": "public"
+    }
+  ]
 }

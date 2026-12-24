@@ -78,7 +78,8 @@ export function Booking({ url, rows, weeks, narrow }: { url: string; rows: numbe
     <div ref={box} className={'booking' + (small ? ' small' : '')} onPointerLeave={() => setZone(null)}>
       {width > 0 && (
         <Crop
-          key={`${round} ${small}`} src={`${url}&hl=${lang}`} title={t({ en: 'Booking page', ru: 'Страница записи' })} width={w} height={h} show={show}
+          key={`${round} ${small} ${lang}`} src={`${url}&hl=${lang}`} title={t({ en: 'Booking page', ru: 'Страница записи' })} width={w} height={h} show={show}
+          waiting={<><i /><i /><i /><p>{t({ en: 'Loading free times', ru: 'Загружаю свободное время' })}</p></>}
           behind={form && <p>{t({ en: 'No time was picked. Go back and press one of the free times.', ru: 'Время не выбрано. Вернись и нажми на свободное время.' })}</p>}
         >
           {(scale) => {

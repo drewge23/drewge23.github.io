@@ -1,15 +1,16 @@
 import { useState } from 'react'
-import type { Contact, Review, Visibility } from '../../content/site'
+import type { Contact, Visibility } from '../../content/site'
 import { useContent } from '../../core/content'
 import { useI18n } from '../../core/i18n'
 import { useSession } from '../../core/session'
 import { useProgress } from '../../core/progress'
 import { Pencil, Text, Title } from '../../ui/bits'
-import { both, readBoth, split, useEditor, VISIBILITY } from '../../ui/Editor'
+import { useEditor, VISIBILITY } from '../../ui/Editor'
 import { Calendar } from '../calendar/Calendar'
 import { Skills } from '../skills/Skills'
 import { Face } from './Face'
 import { toLink } from './link'
+import { Reviews } from './Reviews'
 
 const ICONS: Record<string, string> = {
   telegram: 'M3 15L29 4l-5 23-8-6-5 5-1-8 14-11L8 17z',
@@ -139,78 +140,6 @@ function Contacts() {
           </li>
         )}
       </ul>
-    </section>
-  )
-}
-
-const TINT = ['var(--white)', 'var(--yellow)', 'var(--mint)', 'var(--purple)']
-
-function Reviews() {
-  const { t } = useI18n()
-  const { role } = useSession()
-  const { say } = useProgress()
-  const { reviews, update } = useContent()
-  const edit = useEditor()
-  const [top, setTop] = useState(0)
-  const owner = role === 'owner'
-  if (!reviews.length && !owner) return null
-  const at = Math.min(top, Math.max(0, reviews.length - 1))
-  const r: Review | undefined = reviews[at]
-
-  const flip = (step: number) => setTop((at + step + reviews.length) % reviews.length)
-  const open = (x?: Review) =>
-    edit({
-      title: x ? { en: 'Edit review', ru: 'Изменить отзыв' } : { en: 'Add a review', ru: 'Добавить отзыв' },
-      values: {
-        ...split(x?.text, 'text'), author: x?.author ?? '',
-        ...split(x?.about, 'about'), visible: x?.visible ?? 'private',
-      },
-      fields: () => [
-        ...both('text', { en: 'Review', ru: 'Отзыв' }, 'area'),
-        { key: 'author', label: { en: 'Student’s name', ru: 'Имя ученика' }, hint: { en: 'As the student agreed to be shown.', ru: 'Так, как ученик разрешил подписать.' } },
-        ...both('about', { en: 'What you taught', ru: 'Чему учился' }),
-        VISIBILITY,
-      ],
-      check: (v) => (readBoth(v, 'text').en ? null : { en: 'The review is empty.', ru: 'Отзыв пустой.' }),
-      onSave: (v) => {
-        const next: Review = { id: x?.id ?? crypto.randomUUID(), text: readBoth(v, 'text'), author: v.author.trim(), about: readBoth(v, 'about'), visible: v.visible as Visibility }
-        update(({ reviews: all }) => ({ reviews: x ? all.map((y) => (y.id === x.id ? next : y)) : [...all, next] }))
-        if (!x) setTop(reviews.length)
-      },
-      remove: x && {
-        label: { en: 'delete', ru: 'удалить' },
-        run: () => {
-          let before: Review[] = []
-          update(({ reviews: all }) => { before = all; return { reviews: all.filter((y) => y.id !== x.id) } })
-          say({ en: 'Review deleted', ru: 'Отзыв удалён' }, () => update(() => ({ reviews: before })))
-        },
-      },
-    })
-
-  return (
-    <section className="reviews" aria-labelledby="reviews-h">
-      <h2 id="reviews-h"><Text id="overview.reviews" /></h2>
-      {r ? (
-        <div className="deck">
-          <blockquote key={r.id} className={r.visible === 'private' ? 'secret' : ''} style={{ background: TINT[at % TINT.length] }} aria-live="polite">
-            <p>{t(r.text)}</p>
-            <footer>{[r.author, t(r.about), r.visible === 'private' && t({ en: 'only me', ru: 'только я' })].filter(Boolean).join(' · ')}</footer>
-          </blockquote>
-        </div>
-      ) : (
-        <p className="note">{t({ en: 'No reviews yet. Visitors don’t see this section until there is one.', ru: 'Отзывов пока нет. Пока их нет, гости этот раздел не видят.' })}</p>
-      )}
-      <div className="deck-nav">
-        {reviews.length > 1 && (
-          <>
-            <button className="btn" onClick={() => flip(-1)} aria-label={t({ en: 'Previous review', ru: 'Предыдущий отзыв' })}><span className="arrow">←</span></button>
-            <span className="mono count">{at + 1} / {reviews.length}</span>
-            <button className="btn" onClick={() => flip(1)} aria-label={t({ en: 'Next review', ru: 'Следующий отзыв' })}><span className="arrow">→</span></button>
-          </>
-        )}
-        {owner && r && <button className="btn" onClick={() => open(r)}>{t({ en: 'Edit', ru: 'Изменить' })}</button>}
-        {owner && <button className="btn save" onClick={() => open()}>{t({ en: 'Add a review +', ru: 'Добавить отзыв +' })}</button>}
-      </div>
     </section>
   )
 }

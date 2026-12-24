@@ -1,6 +1,6 @@
-import { useSyncExternalStore } from 'react'
 import { useContent } from '../../core/content'
 import { useI18n } from '../../core/i18n'
+import { useMedia } from '../../core/media'
 import { EditText, Text } from '../../ui/bits'
 import { useEditor } from '../../ui/Editor'
 import { outside, useOwner } from '../../ui/entries'
@@ -12,7 +12,6 @@ import { MyWeek } from './MyWeek'
 const phone = matchMedia('(max-width: 599px)')
 /** Phones and other screens without a mouse. */
 const touch = matchMedia('(max-width: 599px), (hover: none)')
-const useMedia = (m: MediaQueryList) => useSyncExternalStore((f) => (m.addEventListener('change', f), () => m.removeEventListener('change', f)), () => m.matches)
 
 /** Visitors get the Google booking page; Andrei gets his own Google Calendar. */
 export function Calendar() {

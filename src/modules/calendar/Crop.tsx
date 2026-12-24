@@ -6,7 +6,7 @@ export type Area = { x: number; y: number; w: number; h: number }
  * Shows one part of a page from another site, scaled to the width of its place.
  * Nothing inside such a page can be changed from here; it can only be laid out at a fixed size and cropped.
  */
-export function Crop({ src, title, width, height, show, inert, behind, children }: {
+export function Crop({ src, title, width, height, show, inert, behind, waiting, children }: {
   src: string
   title: string
   /** Size the page is laid out at. */
@@ -17,10 +17,13 @@ export function Crop({ src, title, width, height, show, inert, behind, children 
   inert?: boolean
   /** Seen through the empty parts of the page. */
   behind?: React.ReactNode
+  /** Covers the place until the page has loaded. */
+  waiting?: React.ReactNode
   children?: (scale: number) => React.ReactNode
 }) {
   const ref = useRef<HTMLDivElement>(null)
   const [scale, setScale] = useState(0)
+  const [ready, setReady] = useState(false)
   useLayoutEffect(() => {
     setScale(ref.current!.clientWidth / show.w) // right away, so that the page has its full height from the start
     const watch = new ResizeObserver(([box]) => setScale(box.contentRect.width / show.w))
@@ -34,11 +37,12 @@ export function Crop({ src, title, width, height, show, inert, behind, children 
       {behind}
       {scale > 0 && (
         <iframe
-          src={src} title={title} loading="lazy" tabIndex={inert ? -1 : undefined} aria-hidden={inert}
+          src={src} title={title} loading="lazy" onLoad={() => setReady(true)} tabIndex={inert ? -1 : undefined} aria-hidden={inert}
           style={{ width, height, left: -show.x * scale, top: -show.y * scale, transform: scale === 1 ? undefined : `scale(${scale})`, pointerEvents: inert ? 'none' : undefined }}
         />
       )}
       {children?.(scale)}
+      {waiting && !ready && <div className="waiting" role="status">{waiting}</div>}
     </div>
   )
 }

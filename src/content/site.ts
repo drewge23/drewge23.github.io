@@ -16,7 +16,7 @@ export const TEXTS = {
   'overview.contacts': { en: 'Find me', ru: 'Где меня найти' },
   'overview.reviews': { en: 'What students say', ru: 'Что говорят ученики' },
   'calendar.title': { en: 'My week ahead', ru: 'Моя неделя' },
-  'booking.title': { en: 'Book a meeting', ru: 'Записаться на встречу' },
+  'booking.title': { en: 'Book a free meeting', ru: 'Записаться на бесплатную встречу' },
   'skills.title.visitor': { en: 'I can [help you with]', ru: 'Чем я могу [помочь]' },
   'skills.title.me': { en: 'My [skills]', ru: 'Мои [навыки]' },
   'poems.title': { en: '[Poems]', ru: '[Стихи]' },

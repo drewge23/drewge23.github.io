@@ -102,15 +102,17 @@ main :is(h1, h2, h3, h4, p, iframe, label, img, a, button, .box, .deck, .portrai
 .plinth button:hover { background: var(--white); }
 .pupils { transform: translate(var(--ex, 0), var(--ey, 0)); }
 .reviews { display: grid; gap: 22px; }
-.deck { position: relative; margin-right: 12px; }
+.reviews > header { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.deck-nav { display: flex; gap: 12px; margin-inline-end: 12px; }
+.decks { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(var(--room), minmax(0, 1fr)); gap: 30px 24px; }
+.deck { position: relative; display: grid; margin: 0 12px 12px 0; }
 .deck::before, .deck::after { content: ''; position: absolute; inset: 0; border: var(--line); }
 .deck::before { background: var(--blue); transform: translate(12px, 12px); }
 .deck::after { background: var(--pink); transform: translate(6px, 6px); }
-.deck blockquote { position: relative; z-index: 1; border: var(--line); padding: clamp(22px, 3.4vw, 38px); min-height: 160px; display: flex; flex-direction: column; justify-content: space-between; gap: 18px; animation: deal .25s ease-out; }
-.deck p { font: 500 clamp(1.15rem, 1.9vw, 1.4rem)/1.4 var(--serif); text-wrap: pretty; }
-.deck footer { font-size: .92rem; }
+.deck blockquote { position: relative; z-index: 1; border: var(--line); padding: 26px 24px 22px; min-height: 200px; display: flex; flex-direction: column; justify-content: space-between; gap: 22px; animation: deal .25s ease-out backwards; }
+.deck p { font: 500 1.18rem/1.42 var(--serif); text-wrap: pretty; overflow-wrap: anywhere; }
+.deck footer { display: grid; gap: 14px; font-size: .92rem; }
 @keyframes deal { from { transform: translate(12px, 12px); } }
-.deck-nav { display: flex; align-items: center; gap: 14px; margin-top: 8px; }
 
 /* skills */
 .skills { display: grid; gap: 34px; }
@@ -167,6 +169,12 @@ dialog legend, .field label { display: block; font-weight: 500; font-size: .95re
 .frame .crop iframe { position: absolute; width: auto; height: auto; transform-origin: 0 0; }
 .crop > i { position: absolute; }
 .crop > p { position: absolute; inset: 0; display: grid; place-content: center; width: 280px; margin: auto; text-align: center; animation: late 2s; } @keyframes late { 0%, 90% { opacity: 0; } }
+.waiting { position: absolute; inset: 0; z-index: 1; display: grid; grid-template-columns: repeat(3, 26px); place-content: center; gap: 20px 14px; background: var(--white); }
+.waiting i { height: 26px; border: var(--line); background: var(--pink); animation: hop .9s ease-in-out infinite; }
+.waiting i:nth-child(2) { background: var(--yellow); border-radius: 50%; animation-delay: .15s; }
+.waiting i:nth-child(3) { background: var(--mint); border-radius: 50% 50% 0 0; animation-delay: .3s; }
+.waiting p { grid-column: 1 / -1; justify-self: center; white-space: nowrap; }
+@keyframes hop { 0%, 60%, 100% { transform: none; } 30% { transform: translateY(-14px); } }
 .booking { position: relative; scroll-margin-top: 76px; }
 .booking.small { max-width: 440px; margin: 0 auto; }
 #booking { scroll-margin-top: 84px; }
