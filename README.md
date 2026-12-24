@@ -30,7 +30,7 @@ Two Google frames on the main page, both set with **Calendar settings** in "Me" 
 
 - **You** see your own Google Calendar. It needs this browser to be signed in to Google; the calendar can stay private.
   Its ID (usually your email) is kept in `private/private.json` and never published.
-  The week starts yesterday and the day runs from 8:00 to 20:00 (`FIRST_HOUR` and `LAST_HOUR` in `src/modules/calendar/MyWeek.tsx`).
+  The week starts yesterday and the day runs from 8:00 to 20:00, with a scroll (`FIRST_HOUR`, `LAST_HOUR` and `SEEN` in `src/modules/calendar/MyWeek.tsx`).
 - **Visitors** see your booking page, cropped to seven days of free times. If you change how far ahead people can book, change "Weeks people can book" in Calendar settings too. Hours, meeting length and questions are set in Google Calendar, and changes there
   show at once, without publishing the site.
 

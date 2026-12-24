@@ -3,6 +3,10 @@
     "exercises.title": {
       "en": "Short [exercises]",
       "ru": "Короткие [упражнения]"
+    },
+    "overview.lead": {
+      "en": "Hi and welcome to my humble abode. Please look around and don't break anything",
+      "ru": "Hi and welcome to my humble abode. Please look around and don't break anything"
     }
   },
   "portrait": "/uploads/portrait-04298aad.jpg",
@@ -90,6 +94,19 @@
       "about": {
         "en": "Overthrowing and coups",
         "ru": "Overthrowing and coups"
+      },
+      "visible": "public"
+    },
+    {
+      "id": "4ceec3ec-443a-49ee-b16b-aab0d5af59a8",
+      "text": {
+        "en": "Woohoo! Oh yeah baby! And i mean it...",
+        "ru": "Woohoo! Oh yeah baby! And i mean it..."
+      },
+      "author": "John Bingus",
+      "about": {
+        "en": "Stealing",
+        "ru": "Stealing"
       },
       "visible": "public"
     }
