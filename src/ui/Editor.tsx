@@ -5,10 +5,10 @@ export type Values = Record<string, string>
 export type Field = {
   key: string
   label: L
-  type?: 'text' | 'area' | 'time' | 'pick' | 'many' | 'image'
+  type?: 'text' | 'area' | 'pick' | 'image'
   hint?: L
   rows?: number
-  /** For 'pick' (one answer) and 'many' (answers joined with commas). */
+  /** For 'pick'. */
   options?: { id: string; label: L; color?: string }[]
 }
 export type EditRequest = {
@@ -34,11 +34,14 @@ export const VISIBILITY: Field = {
 export const both = (key: string, label: L, type: Field['type'] = 'text', hint?: L): Field[] => [
   { key: key + '.en', type, hint, label: { en: `${label.en} (English)`, ru: `${label.ru} (по-английски)` } },
   { key: key + '.ru', type, hint, label: { en: `${label.en} (Russian)`, ru: `${label.ru} (по-русски)` } },
+  { key: key + '.he', type, hint, label: { en: `${label.en} (Hebrew)`, ru: `${label.ru} (на иврите)` } },
 ]
-/** One language filled in is enough: it stands in for the other. */
+/** The same text, ready for the fields of `both`. */
+export const split = (l: L | undefined, key: string): Values => ({ [key + '.en']: l?.en ?? '', [key + '.ru']: l?.ru ?? '', [key + '.he']: l?.he ?? '' })
+/** One language filled in is enough: it stands in for the others. */
 export const readBoth = (v: Values, key: string): L => {
-  const en = v[key + '.en'].trim(), ru = v[key + '.ru'].trim()
-  return { en: en || ru, ru: ru || en }
+  const [en, ru, he] = ['en', 'ru', 'he'].map((l) => v[`${key}.${l}`].trim())
+  return { en: en || ru || he, ru: ru || en || he, ...(he && { he }) }
 }
 
 const Ctx = createContext<((r: EditRequest) => void) | null>(null)
@@ -56,14 +59,20 @@ export function EditorProvider({ children }: { children: ReactNode }) {
 }
 
 /** Shrinks a photo so it fits in storage. */
-async function shrink(file: File, max = 900): Promise<string> {
+async function draw(file: File, max: number) {
   const bitmap = await createImageBitmap(file)
   const k = Math.min(1, max / Math.max(bitmap.width, bitmap.height))
   const canvas = document.createElement('canvas')
   canvas.width = Math.round(bitmap.width * k)
   canvas.height = Math.round(bitmap.height * k)
   canvas.getContext('2d')!.drawImage(bitmap, 0, 0, canvas.width, canvas.height)
-  return canvas.toDataURL('image/jpeg', 0.85)
+  return canvas
+}
+const shrink = async (file: File) => (await draw(file, 900)).toDataURL('image/jpeg', 0.85)
+/** Re-drawing also drops hidden data such as where a photo was taken. */
+export const toJpeg = async (file: File, max = 1600): Promise<Blob> => {
+  const canvas = await draw(file, max)
+  return new Promise((ok, no) => canvas.toBlob((b) => (b ? ok(b) : no(new Error('empty'))), 'image/jpeg', 0.82))
 }
 
 function Editor({ request, close }: { request: EditRequest; close: () => void }) {
@@ -111,29 +120,11 @@ function Editor({ request, close }: { request: EditRequest; close: () => void })
                 ))}
               </fieldset>
             )
-          if (f.type === 'many') {
-            const chosen = values[f.key].split(',').filter(Boolean)
-            return (
-              <fieldset key={f.key}>
-                <legend>{t(f.label)}</legend>
-                {f.options!.map((o) => {
-                  const on = chosen.includes(o.id)
-                  const next = f.options!.map((x) => x.id).filter((x) => (x === o.id ? !on : chosen.includes(x)))
-                  return (
-                    <label key={o.id} className="pick" style={on ? { background: 'var(--yellow)' } : undefined}>
-                      <input type="checkbox" checked={on} onChange={() => set(f.key, next.join(','))} />
-                      {t(o.label)}
-                    </label>
-                  )
-                })}
-              </fieldset>
-            )
-          }
           return (
             <div className="field" key={f.key}>
               <label htmlFor={id}>{t(f.label)}</label>
               {f.type === 'area' ? (
-                <textarea id={id} rows={f.rows ?? 3} value={values[f.key]} onChange={(e) => set(f.key, e.target.value)} />
+                <textarea id={id} dir="auto" rows={f.rows ?? 3} value={values[f.key]} onChange={(e) => set(f.key, e.target.value)} />
               ) : f.type === 'image' ? (
                 <>
                   <input
@@ -152,7 +143,7 @@ function Editor({ request, close }: { request: EditRequest; close: () => void })
                   {values[f.key] && <img className="thumb" src={values[f.key]} alt="" />}
                 </>
               ) : (
-                <input id={id} type={f.type === 'time' ? 'time' : 'text'} value={values[f.key]} onChange={(e) => set(f.key, e.target.value)} />
+                <input id={id} dir="auto" type="text" value={values[f.key]} onChange={(e) => set(f.key, e.target.value)} />
               )}
               {f.hint && <p className="hint">{t(f.hint)}</p>}
             </div>

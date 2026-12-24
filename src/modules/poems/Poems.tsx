@@ -2,7 +2,7 @@ import { useState } from 'react'
 import type { Poem, Visibility } from '../../content/site'
 import { useContent } from '../../core/content'
 import { useSession } from '../../core/session'
-import { useXp } from '../../core/xp'
+import { useProgress } from '../../core/progress'
 import { Pencil, Title } from '../../ui/bits'
 import { useEditor, VISIBILITY } from '../../ui/Editor'
 
@@ -12,7 +12,7 @@ const nameOf = (p: Poem) => p.title || p.text.trim().split('\n')[0].replace(/[\s
 
 export function Poems() {
   const { role } = useSession()
-  const { say } = useXp()
+  const { say } = useProgress()
   const { poems, update } = useContent()
   const edit = useEditor()
   const [openId, setOpenId] = useState<string | null>(null)

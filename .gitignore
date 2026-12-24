@@ -8,3 +8,10 @@ dist
 # never leaves this computer
 private/
 *.tmp
+
+# originals dropped into the main folder; the site publishes its own cleaned copies
+/*.[jJ][pP][gG]
+/*.[jJ][pP][eE][gG]
+/*.[pP][nN][gG]
+/*.[hH][eE][iI][cC]
+/*.[wW][eE][bB][pP]

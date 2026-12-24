@@ -1,13 +1,13 @@
 import { useContent } from '../../core/content'
 import { useI18n } from '../../core/i18n'
-import { useXp } from '../../core/xp'
+import { useProgress } from '../../core/progress'
 import { Pencil } from '../../ui/bits'
 import { useEditor } from '../../ui/Editor'
 import { parseDate, showDate, toIcs, upcoming, type Birthday } from './data'
 
 export function Birthdays() {
   const { t, lang } = useI18n()
-  const { say } = useXp()
+  const { say } = useProgress()
   const { birthdays, update } = useContent()
   const edit = useEditor()
   const today = new Date()

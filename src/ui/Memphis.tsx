@@ -1,7 +1,7 @@
 import { useRef, type CSSProperties, type MouseEvent } from 'react'
 import { burst } from '../core/burst'
 import { useI18n } from '../core/i18n'
-import { useXp } from '../core/xp'
+import { useProgress } from '../core/progress'
 
 const line = { stroke: '#111', strokeWidth: 4, strokeLinejoin: 'round', strokeLinecap: 'round' } as const
 const wave = 'M8 26q14-32 28 0t28 0 28 0 28 0 28 0 28 0'
@@ -21,7 +21,7 @@ const SHAPES = [
 
 export function Memphis() {
   const { t } = useI18n()
-  const { award } = useXp()
+  const { award } = useProgress()
   const turns = useRef<Record<string, number>>({})
 
   const poke = (id: string) => (e: MouseEvent<HTMLButtonElement>) => {

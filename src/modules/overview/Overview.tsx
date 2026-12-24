@@ -3,10 +3,11 @@ import type { Contact, Review, Visibility } from '../../content/site'
 import { useContent } from '../../core/content'
 import { useI18n } from '../../core/i18n'
 import { useSession } from '../../core/session'
-import { useXp } from '../../core/xp'
+import { useProgress } from '../../core/progress'
 import { Pencil, Text, Title } from '../../ui/bits'
-import { both, readBoth, useEditor, VISIBILITY } from '../../ui/Editor'
-import { Week } from '../calendar/Week'
+import { both, readBoth, split, useEditor, VISIBILITY } from '../../ui/Editor'
+import { Calendar } from '../calendar/Calendar'
+import { Skills } from '../skills/Skills'
 import { Face } from './Face'
 import { toLink } from './link'
 
@@ -31,8 +32,9 @@ export function Overview() {
         </div>
         <Portrait />
       </div>
-      <Week />
+      <Skills />
       <Reviews />
+      <Calendar />
     </>
   )
 }
@@ -40,7 +42,6 @@ export function Overview() {
 function Portrait() {
   const { t } = useI18n()
   const { role } = useSession()
-  const { award } = useXp()
   const { portrait, text, update } = useContent()
   const edit = useEditor()
   const [seed, setSeed] = useState(5)
@@ -51,8 +52,8 @@ function Portrait() {
         {portrait ? <img src={portrait} alt={`${label}: ${text('name')}`} /> : <Face seed={seed} />}
       </div>
       <figcaption className="plinth">
-        {portrait ? text('name') : (
-          <button onClick={() => { setSeed(seed + 1); award('face') }}>{t({ en: 'Shuffle my face', ru: 'Перемешать лицо' })}</button>
+        {portrait ? <span><Text id="portrait.text" /></span> : (
+          <button onClick={() => setSeed(seed + 1)}>{t({ en: 'Shuffle my face', ru: 'Перемешать лицо' })}</button>
         )}
       </figcaption>
       {role === 'owner' && (
@@ -76,7 +77,7 @@ function Portrait() {
 function Contacts() {
   const { t } = useI18n()
   const { role } = useSession()
-  const { say } = useXp()
+  const { say } = useProgress()
   const { contacts, update } = useContent()
   const edit = useEditor()
   const owner = role === 'owner'
@@ -147,7 +148,7 @@ const TINT = ['var(--white)', 'var(--yellow)', 'var(--mint)', 'var(--purple)']
 function Reviews() {
   const { t } = useI18n()
   const { role } = useSession()
-  const { award, say } = useXp()
+  const { say } = useProgress()
   const { reviews, update } = useContent()
   const edit = useEditor()
   const [top, setTop] = useState(0)
@@ -156,16 +157,13 @@ function Reviews() {
   const at = Math.min(top, Math.max(0, reviews.length - 1))
   const r: Review | undefined = reviews[at]
 
-  const flip = (step: number) => {
-    setTop((at + step + reviews.length) % reviews.length)
-    award('review')
-  }
+  const flip = (step: number) => setTop((at + step + reviews.length) % reviews.length)
   const open = (x?: Review) =>
     edit({
       title: x ? { en: 'Edit review', ru: 'Изменить отзыв' } : { en: 'Add a review', ru: 'Добавить отзыв' },
       values: {
-        'text.en': x?.text.en ?? '', 'text.ru': x?.text.ru ?? '', author: x?.author ?? '',
-        'about.en': x?.about.en ?? '', 'about.ru': x?.about.ru ?? '', visible: x?.visible ?? 'private',
+        ...split(x?.text, 'text'), author: x?.author ?? '',
+        ...split(x?.about, 'about'), visible: x?.visible ?? 'private',
       },
       fields: () => [
         ...both('text', { en: 'Review', ru: 'Отзыв' }, 'area'),
@@ -205,9 +203,9 @@ function Reviews() {
       <div className="deck-nav">
         {reviews.length > 1 && (
           <>
-            <button className="btn" onClick={() => flip(-1)} aria-label={t({ en: 'Previous review', ru: 'Предыдущий отзыв' })}>←</button>
-            <span className="mono">{at + 1} / {reviews.length}</span>
-            <button className="btn" onClick={() => flip(1)} aria-label={t({ en: 'Next review', ru: 'Следующий отзыв' })}>→</button>
+            <button className="btn" onClick={() => flip(-1)} aria-label={t({ en: 'Previous review', ru: 'Предыдущий отзыв' })}><span className="arrow">←</span></button>
+            <span className="mono count">{at + 1} / {reviews.length}</span>
+            <button className="btn" onClick={() => flip(1)} aria-label={t({ en: 'Next review', ru: 'Следующий отзыв' })}><span className="arrow">→</span></button>
           </>
         )}
         {owner && r && <button className="btn" onClick={() => open(r)}>{t({ en: 'Edit', ru: 'Изменить' })}</button>}

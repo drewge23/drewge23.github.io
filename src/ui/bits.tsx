@@ -1,9 +1,8 @@
-import type { TextId } from '../content/site'
+import { TEXTS, type TextId } from '../content/site'
 import { useContent } from '../core/content'
-import { useI18n, type L } from '../core/i18n'
+import { useI18n } from '../core/i18n'
 import { useSession } from '../core/session'
-import { levelsFor, type Skill } from '../modules/skills/data'
-import { both, readBoth, useEditor } from './Editor'
+import { both, readBoth, split, useEditor } from './Editor'
 
 export function Pencil({ label, onClick }: { label: string; onClick: () => void }) {
   const { t } = useI18n()
@@ -17,7 +16,7 @@ export function Pencil({ label, onClick }: { label: string; onClick: () => void 
 /** Site text that grows a pencil in "me" mode. */
 export function Text({ id, area }: { id: TextId; area?: boolean }) {
   const { text } = useContent()
-  return <>{text(id)}<EditText id={id} area={area} /></>
+  return <>{text(id).replace(/\[(.+?)\]/g, '$1')}<EditText id={id} area={area} /></>
 }
 
 export function EditText({ id, area }: { id: TextId; area?: boolean }) {
@@ -33,10 +32,10 @@ export function EditText({ id, area }: { id: TextId; area?: boolean }) {
       onClick={() =>
         edit({
           title: { en: 'Edit text', ru: 'Изменить текст' },
-          values: { 'text.en': now.en, 'text.ru': now.ru },
+          values: split(now, 'text'),
           fields: () =>
             both('text', { en: 'Text', ru: 'Текст' }, area ? 'area' : 'text',
-              id.includes('.title') ? { en: '[Brackets] put words in the coloured box.', ru: '[Скобки] помещают слова в цветную рамку.' } : undefined),
+              TEXTS[id].en.includes('[') ? { en: '[Brackets] put words in the coloured box.', ru: '[Скобки] помещают слова в цветную рамку.' } : undefined),
           onSave: (v) => {
             const l = readBoth(v, 'text')
             if (l.en) update((c) => ({ texts: { ...c.texts, [id]: l } }))
@@ -57,30 +56,4 @@ export function Boxed({ text, fill }: { text: string; fill: string }) {
 export function Title({ id, fill }: { id: TextId; fill: string }) {
   const { text } = useContent()
   return <h1 className="title"><Boxed text={text(id)} fill={fill} /><EditText id={id} /></h1>
-}
-
-export function Meter({ skill, color, onSet }: { skill: Skill; color: string; onSet?: (level: number) => void }) {
-  const { t } = useI18n()
-  const levels: L[] = levelsFor(skill.kind)
-  const label = (i: number) => `${t(skill.name)}: ${t(levels[i])}`
-  if (!onSet)
-    return (
-      <div className="meter" role="img" aria-label={label(skill.level - 1)}>
-        {levels.map((_, i) => <i key={i} style={i < skill.level ? { background: color } : undefined} />)}
-      </div>
-    )
-  return (
-    <div className="meter edit">
-      {levels.map((l, i) => (
-        <button
-          key={i}
-          title={t(l)}
-          aria-label={label(i)}
-          aria-pressed={i + 1 === skill.level}
-          style={i < skill.level ? { background: color } : undefined}
-          onClick={() => onSet(i + 1)}
-        />
-      ))}
-    </div>
-  )
 }

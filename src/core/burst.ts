@@ -1,5 +1,5 @@
-const COLORS = ['#FF5FA2', '#FFD23F', '#3DDC97', '#4D6BFE', '#B38CFF', '#FF7A45']
-const calm = matchMedia('(prefers-reduced-motion: reduce)')
+export const COLORS = ['#FF5FA2', '#FFD23F', '#3DDC97', '#4D6BFE', '#B38CFF', '#FF7A45']
+export const calm = matchMedia('(prefers-reduced-motion: reduce)')
 
 /** Throws the to-do app's confetti sticks from a point. */
 export function burst(x: number, y: number, count = 7, reach = 60) {

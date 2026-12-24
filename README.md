@@ -14,31 +14,38 @@ npm run go-live   # test, build, commit, push; GitHub Pages rebuilds the site
 | File | What | Published? |
 |---|---|---|
 | `content/public.json` | texts and everything marked "Everyone" | yes |
-| `public/uploads/` | the portrait | yes |
-| `private/private.json` | birthdays, everything marked "Only me", unconfirmed skill levels | never: ignored by Git, not read by the build |
+| `public/uploads/` | the portrait and photos marked "Everyone" | yes |
+| `private/private.json` | your calendar's ID, birthdays, projects, drafts, everything marked "Only me" | never: ignored by Git, not read by the build |
+| `private/photos/` | photos marked "Only me"; deleted ones move to `removed/` inside it | never |
 
 `private/` exists only here, so back it up. To keep it in a synced folder (Google Drive, iCloud), create
-`.env.local` with `ME_PRIVATE_DIR=/full/path/to/folder` and move `private.json` there.
+`.env.local` with `ME_PRIVATE_DIR=/full/path/to/folder` and move everything from `private/` there.
+
+Items marked *draft* are suggestions nobody approved yet. Pressing **Only me** or saving an edit approves them.
 
 Git keeps history: something published once stays in the repository's history even after it is made private.
 
 ## Calendar
-The main page shows the week ahead as free or busy. GitHub reads the calendar twice an hour and publishes only times
-inside your meeting hours, never names, places or guests.
+Two Google frames on the main page, both set with **Calendar settings** in "Me" mode:
 
-1. On the site in "Me" mode, press **Set meeting hours**.
-2. Google Calendar on a computer: Settings, your calendar, *Secret address in iCal format*, copy.
-   Treat it like a password: it opens your whole calendar. If it leaks, press Reset there.
-3. In the GitHub repository: Settings, Secrets and variables, Actions, *New repository secret*,
-   name `CALENDAR_ICS_URL`, paste the address.
-4. `npm run go-live`.
+- **You** see your own Google Calendar. It needs this browser to be signed in to Google; the calendar can stay private.
+  Its ID (usually your email) is kept in `private/private.json` and never published.
+  The week starts yesterday and the day runs from 8:00 to 20:00 (`FIRST_HOUR` and `LAST_HOUR` in `src/modules/calendar/MyWeek.tsx`).
+- **Visitors** see your booking page, cropped to seven days of free times. If you change how far ahead people can book, change "Weeks people can book" in Calendar settings too. Hours, meeting length and questions are set in Google Calendar, and changes there
+  show at once, without publishing the site.
 
-To see busy times locally too, put `ME_CALENDAR_URL=...` in `.env.local`. GitHub pauses the half-hourly refresh after
-60 days without changes to the repository; publishing anything, or pressing *Enable* under Actions, starts it again.
+Nothing inside Google's frames can be changed from here, only their size and which part is visible. The measurements are at
+the top of `Booking.tsx` and `MyWeek.tsx`; if Google changes its layout, adjust them there.
 
 ## Extending
 - **Add a tab:** write a component and add one entry to `src/modules/registry.ts`. Tabs only for Andrei go in `MINE`.
+- **Languages:** `src/core/i18n.tsx`. Hebrew is optional everywhere: add `he: '…'` next to `en` and `ru`; until then English is
+  shown. Texts, skills and the like have a Hebrew field in "Me" mode. Poems stay Russian only.
 - **Make something editable:** a text goes in `TEXTS` in `src/content/site.ts` and is shown with `<Text id>`;
   anything bigger calls `useEditor()` with a list of fields.
-- **A new content list:** add it to `Content` in `src/core/content.tsx` and to `LISTS` in `tools/me-files.ts`.
-- **Quests, levels, cursors:** `src/core/xp.tsx`, `src/ui/cursors.tsx`.
+- **A new content list:** add it to `Content`, `START` and `forVisitor` in `src/core/content.tsx`, and in `tools/me-files.ts` to
+  `LISTS` (can be published) or `NEVER` (always private). `useList('name')` gives add, change, delete and undo.
+- **A new kind of exercise:** add a player in `src/modules/exercises/players.tsx` and a kind in `Exercises.tsx`.
+- **Achievements for visitors:** `src/modules/achievements/data.ts`; their names are texts, editable in "Me" mode. Progress stays in
+  the visitor's browser. Things that happen away from the site (a session, a subscription) are ticked by the visitor.
+- **Cursors:** each tab in the registry has `cursor: 'arrow'` (has an echo) or `'ball'` (changes colour); see `src/ui/cursors.tsx`.

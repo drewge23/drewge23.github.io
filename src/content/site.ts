@@ -12,17 +12,46 @@ export const TEXTS = {
     en: 'Part home page, part game. Some of the shapes around here are loose. Poke them.',
     ru: 'Наполовину сайт, наполовину игра. Фигуры вокруг плохо приклеены. Попробуй ткнуть.',
   },
+  'portrait.text': { en: 'literally me', ru: 'буквально я' },
   'overview.contacts': { en: 'Find me', ru: 'Где меня найти' },
   'overview.reviews': { en: 'What students say', ru: 'Что говорят ученики' },
   'calendar.title': { en: 'My week ahead', ru: 'Моя неделя' },
-  'skills.title.visitor': { en: 'What I can [help you with]', ru: 'Чем я могу [помочь]' },
-  'skills.title.me': { en: 'What I [can do]', ru: 'Что я [умею]' },
-  'skills.languages': { en: 'Languages', ru: 'Языки' },
+  'booking.title': { en: 'Book a meeting', ru: 'Записаться на встречу' },
+  'skills.title.visitor': { en: 'I can [help you with]', ru: 'Чем я могу [помочь]' },
+  'skills.title.me': { en: 'My [skills]', ru: 'Мои [навыки]' },
   'poems.title': { en: '[Poems]', ru: '[Стихи]' },
-  'area.mind': { en: 'Mind', ru: 'Голова' },
-  'area.making': { en: 'Making', ru: 'Создавать' },
-  'area.people': { en: 'People', ru: 'Люди' },
-  'area.nature': { en: 'Animals & body', ru: 'Животные и тело' },
+  'mindfulness.title': { en: '[Mindfulness] group', ru: 'Группа [осознанности]' },
+  'practice.title': { en: 'Things to [try and read]', ru: 'Что [попробовать и почитать]' },
+  'exercises.title': { en: 'Short exercises', ru: 'Короткие упражнения' },
+  'exercises.lead': { en: 'Do them right here.', ru: 'Их можно сделать прямо здесь.' },
+  'about.title': { en: 'More [about me]', ru: 'Ещё [обо мне]' },
+  'about.undated': { en: 'And also', ru: 'А ещё' },
+  'records.title': { en: 'Guinness records', ru: 'Рекорды Гиннесса' },
+  'work.title': { en: 'Work', ru: 'Работа' },
+  'other.title': { en: 'Other', ru: 'Другое' },
+  'education.title': { en: 'Education', ru: 'Образование' },
+  'books.title': { en: 'Books I recommend', ru: 'Книги, которые я советую' },
+  'books.lead': { en: 'Take one off the shelf.', ru: 'Возьми любую с полки.' },
+  'photos.title': { en: 'Photos', ru: 'Фотографии' },
+  'volunteering.title': { en: 'Volunteering and animals', ru: 'Волонтёрство и животные' },
+  'volunteering.people': { en: 'With people', ru: 'С людьми' },
+  'volunteering.animals': { en: 'With animals', ru: 'С животными' },
+  'achievements.title': { en: '[Achievements]', ru: '[Достижения]' },
+  'achievements.lead': { en: 'Yours, not mine. They are kept only in this browser.', ru: 'Твои, а не мои. Они хранятся только в этом браузере.' },
+  'achievement.first': { en: 'First exercise', ru: 'Первое упражнение' },
+  'achievement.first.how': { en: 'Finish any exercise.', ru: 'Сделать любое упражнение до конца.' },
+  'achievement.three': { en: 'Warmed up', ru: 'Разминка' },
+  'achievement.three.how': { en: 'Finish three different exercises.', ru: 'Сделать три разных упражнения.' },
+  'achievement.session': { en: 'First session', ru: 'Первая встреча' },
+  'achievement.session.how': { en: 'Have a session with me.', ru: 'Провести со мной одну встречу.' },
+  'achievement.subscribe': { en: 'Subscribed', ru: 'Подписка' },
+  'achievement.subscribe.how': { en: 'Follow me where you like to read.', ru: 'Подписаться на меня там, где удобно.' },
+  'achievement.group': { en: 'Part of the circle', ru: 'Свой в кругу' },
+  'achievement.group.how': { en: 'Join the mindfulness group.', ru: 'Присоединиться к группе осознанности.' },
+  'achievement.book': { en: 'Bookworm', ru: 'Книжный червь' },
+  'achievement.book.how': { en: 'Read a book from my shelf.', ru: 'Прочитать книгу с моей полки.' },
+  'achievement.shapes': { en: 'Nothing left standing', ru: 'Всё сдвинуто' },
+  'achievement.shapes.how': { en: 'Poke all eight loose shapes in the background.', ru: 'Ткнуть все восемь фигур на фоне.' },
 } satisfies Record<string, L>
 export type TextId = keyof typeof TEXTS
 
@@ -42,3 +71,25 @@ export const CONTACTS: Contact[] = [
 export type Review = { id: string; text: L; author: string; about: L; visible: Visibility }
 
 export type Poem = { id: string; title: string; text: string; date: string; visible: Visibility }
+
+/**
+ * Items of the content tabs. `draft` = written as a suggestion; hidden from visitors
+ * (and kept out of the published files) until Andrei approves or edits it.
+ */
+export type Entry = { id: string; visible: Visibility; draft?: boolean }
+export type Meeting = Entry & { name: L; text: L; when: L; place: L; url: string | null }
+export type ExerciseKind = 'breath' | 'senses' | 'timer' | 'knight' | 'steps'
+export type Exercise = Entry & { kind: ExerciseKind; name: L; text: L; minutes: number }
+/** A skill. */
+export type Point = Entry & { name: L; text: L; url: string | null }
+/**
+ * Anything on the "About me" timeline: work, education, records, volunteering, other.
+ * No year in `years` = listed under the timeline. `value` is the big number of a record.
+ */
+export type Story = Entry & { title: L; place: L; years: string; text: L; url: string | null; value?: L; group?: 'people' | 'animals' }
+export type Book = Entry & { title: L; author: L; text: L; url: string | null }
+export type Photo = Entry & { file: string; caption: L; date: string }
+
+/** Private tabs: these lists are never published as a whole. */
+export type ProjectStatus = 'idea' | 'active' | 'paused' | 'done'
+export type Project = { id: string; name: string; text: string; status: ProjectStatus; year: string; url: string | null; code: string | null }

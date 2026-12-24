@@ -3,23 +3,30 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, w
 import type { IncomingMessage, ServerResponse } from 'node:http'
 import path from 'node:path'
 import type { Plugin } from 'vite'
-import { fetchWeek, type CalendarSettings } from './busy.ts'
 
 /**
  * "Me" mode saves to files instead of a database.
  *   content/public.json   goes into the published site
  *   private/private.json  stays on this computer (ignored by Git, never read by a build)
+ * Photo files follow the same rule: public/uploads/photos or private/photos.
  */
-type Item = { id: string; visible?: string; sample?: boolean }
+type Item = { id: string; visible?: string; sample?: boolean; draft?: boolean }
+type Photo = Item & { file: string }
 type Doc = Record<string, unknown>
-type Held = Record<string, { at: number; item: Item }[]>
+type Held = Record<string, unknown>
+type Places = { at: number; item: Item }[]
 
-const LISTS = ['contacts', 'reviews', 'skills', 'poems']
+const LISTS = [
+  'contacts', 'reviews', 'skills', 'poems',
+  'meetings', 'exercises', 'records', 'education', 'work', 'other', 'books', 'volunteering', 'photos',
+]
 /** Lists that are private as a whole. */
-const NEVER = ['birthdays']
-const EVERYTHING_ELSE = ['texts', 'portrait', 'calendar']
-/** Only an explicit "public" gets published; made-up levels never do. */
-const isPublic = (x: Item) => x.visible === 'public' && !x.sample
+const NEVER = ['birthdays', 'projects']
+const EVERYTHING_ELSE = ['texts', 'portrait', 'booking', 'bookingRows', 'bookingWeeks']
+/** Single values that are never published. */
+const PRIVATE = ['myCalendar']
+/** Only an explicit "public" gets published; made-up levels and drafts never do. */
+const isPublic = (x: Item) => x.visible === 'public' && !x.sample && !x.draft
 
 export function split(doc: Doc): { open: Doc; held: Held } {
   const open: Doc = {}
@@ -31,6 +38,7 @@ export function split(doc: Doc): { open: Doc; held: Held } {
     held[key] = list.flatMap((item, at) => (isPublic(item) ? [] : [{ at, item }]))
   }
   for (const key of NEVER) held[key] = ((doc[key] ?? []) as Item[]).map((item, at) => ({ at, item }))
+  for (const key of PRIVATE) if (doc[key] != null) held[key] = doc[key]
   return { open, held }
 }
 
@@ -38,12 +46,16 @@ export function join(open: Doc, held: Held): Doc {
   const doc: Doc = { ...open }
   for (const key of [...LISTS, ...NEVER]) {
     const list = [...((open[key] ?? []) as Item[])]
-    for (const { at, item } of [...(held[key] ?? [])].sort((a, b) => a.at - b.at)) list.splice(at, 0, item)
+    for (const { at, item } of [...((held[key] ?? []) as Places)].sort((a, b) => a.at - b.at)) list.splice(at, 0, item)
     doc[key] = list
   }
+  for (const key of PRIVATE) if (held[key] != null) doc[key] = held[key]
   return doc
 }
 
+const PHOTO = /^[0-9a-f]{16}\.jpg$/
+const isLocal = (req: IncomingMessage) =>
+  ['localhost', '127.0.0.1', '[::1]'].includes((req.headers.host ?? '').replace(/:\d+$/, ''))
 const read = (file: string) => (existsSync(file) ? readFileSync(file, 'utf8') : '')
 /** Write next to the file, then swap, so a crash can't leave half a file. */
 function write(file: string, data: string | Buffer) {
@@ -52,12 +64,16 @@ function write(file: string, data: string | Buffer) {
   renameSync(file + '.tmp', file)
 }
 
-export function meFiles(privateDir?: string, calendarUrl?: string): Plugin {
+export function meFiles(privateDir?: string): Plugin {
   let root = process.cwd()
   let dev = false
   const publicFile = () => path.join(root, 'content/public.json')
   const privateFile = () => path.join(privateDir ? path.resolve(root, privateDir) : path.join(root, 'private'), 'private.json')
+  const photos = () => path.join(path.dirname(privateFile()), 'photos')
+  const removedPhotos = () => path.join(photos(), 'removed')
   const uploads = () => path.join(root, 'public/uploads')
+  const sharedPhotos = () => path.join(uploads(), 'photos')
+  const photoDirs = () => [photos(), sharedPhotos(), removedPhotos()]
   const rev = () => createHash('sha1').update(read(publicFile()) + '\0' + read(privateFile())).digest('hex')
 
   function current() {
@@ -66,7 +82,7 @@ export function meFiles(privateDir?: string, calendarUrl?: string): Plugin {
   }
 
   function store(doc: Doc) {
-    if (LISTS.some((k) => !Array.isArray(doc[k]))) throw new Error('bad content')
+    if ([...LISTS, ...NEVER].some((k) => !Array.isArray(doc[k]))) throw new Error('bad content')
     const image = /^data:image\/jpeg;base64,(.+)$/.exec(String(doc.portrait ?? ''))
     if (image) {
       const data = Buffer.from(image[1], 'base64')
@@ -74,6 +90,7 @@ export function meFiles(privateDir?: string, calendarUrl?: string): Plugin {
       write(path.join(uploads(), name), data)
       doc.portrait = '/uploads/' + name
     }
+    placePhotos(doc.photos as Photo[])
     const { open, held } = split(doc)
     write(privateFile(), JSON.stringify(held, null, 2) + '\n')
     write(publicFile(), JSON.stringify(open, null, 2) + '\n')
@@ -84,13 +101,54 @@ export function meFiles(privateDir?: string, calendarUrl?: string): Plugin {
     return { rev: rev(), portrait: doc.portrait ?? null }
   }
 
+  /**
+   * Puts every photo file where its item says: public ones into the site, the rest into the private folder.
+   * Deleted ones go to photos/removed there, so "undo" (or a change of heart) can bring them back.
+   */
+  function placePhotos(list: Photo[]) {
+    if (list.some((p) => !PHOTO.test(p.file))) throw new Error('bad photo')
+    const open = new Set(list.filter(isPublic).map((p) => p.file))
+    const held = new Set(list.map((p) => p.file).filter((f) => !open.has(f)))
+    const all = photoDirs().flatMap((dir) => (existsSync(dir) ? readdirSync(dir).filter((f) => PHOTO.test(f)) : []))
+    for (const f of new Set([...all, ...open, ...held])) {
+      const to = open.has(f) ? sharedPhotos() : held.has(f) ? photos() : removedPhotos()
+      const from = photoDirs().filter((dir) => existsSync(path.join(dir, f)))
+      if (!from.length) throw new Error('photo file is missing: ' + f)
+      // copy, then delete: the private folder may be on another disk
+      if (!from.includes(to)) write(path.join(to, f), readFileSync(path.join(from[0], f)))
+      for (const dir of from) if (dir !== to) rmSync(path.join(dir, f))
+    }
+  }
+
+  /** Photos in "me" mode: PUT stores a JPEG (private at first), GET shows one. Only this site on this computer can ask. */
+  async function handlePhoto(req: IncomingMessage, res: ServerResponse) {
+    const end = (status: number, type = 'text/plain', body: string | Buffer = '') => {
+      res.writeHead(status, { 'content-type': type, 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' }).end(body)
+    }
+    const from = req.headers['sec-fetch-site']
+    if (!isLocal(req) || (from !== undefined && from !== 'same-origin' && from !== 'none')) return end(403)
+    if (req.method === 'PUT') {
+      if (req.headers['x-me'] !== '1') return end(403)
+      const parts: Buffer[] = []
+      for await (const part of req) parts.push(part as Buffer)
+      const data = Buffer.concat(parts)
+      if (data[0] !== 0xff || data[1] !== 0xd8) return end(415)
+      const name = createHash('sha1').update(data).digest('hex').slice(0, 16) + '.jpg'
+      write(path.join(photos(), name), data)
+      return end(200, 'application/json', JSON.stringify({ file: name }))
+    }
+    const name = (req.url ?? '').replace(/^\//, '').replace(/\?.*$/, '')
+    const file = PHOTO.test(name) && photoDirs().map((dir) => path.join(dir, name)).find((f) => existsSync(f))
+    if (!file) return end(404)
+    end(200, 'image/jpeg', readFileSync(file))
+  }
+
   async function handle(req: IncomingMessage, res: ServerResponse) {
     const send = (status: number, body: unknown) => {
       res.writeHead(status, { 'content-type': 'application/json', 'cache-control': 'no-store' }).end(JSON.stringify(body))
     }
     // Other websites open in the browser can't add this header or use this host name.
-    const host = (req.headers.host ?? '').replace(/:\d+$/, '')
-    if (!['localhost', '127.0.0.1', '[::1]'].includes(host) || req.headers['x-me'] !== '1') return send(403, {})
+    if (!isLocal(req) || req.headers['x-me'] !== '1') return send(403, {})
     try {
       if (req.method === 'GET') return send(200, current())
       if (req.method !== 'PUT') return send(405, {})
@@ -114,13 +172,7 @@ export function meFiles(privateDir?: string, calendarUrl?: string): Plugin {
     },
     configureServer(server) {
       server.middlewares.use('/__me/content', (req, res) => void handle(req, res))
-      // Same data the live site gets, if the calendar address is in .env.local.
-      server.middlewares.use('/busy.json', (_req, res) => {
-        const settings = current().doc?.calendar as CalendarSettings | null | undefined
-        void (calendarUrl && settings ? fetchWeek(calendarUrl, settings) : Promise.resolve(null)).then((week) =>
-          res.writeHead(200, { 'content-type': 'application/json', 'cache-control': 'no-store' }).end(JSON.stringify(week)),
-        )
-      })
+      server.middlewares.use('/__me/photo', (req, res) => void handlePhoto(req, res))
     },
     resolveId: (id) => (id === 'virtual:content' ? '\0content' : undefined),
     load(id) {
@@ -129,7 +181,12 @@ export function meFiles(privateDir?: string, calendarUrl?: string): Plugin {
       const doc = JSON.parse(read(publicFile()) || 'null')
       for (const key of LISTS)
         if (((doc?.[key] ?? []) as Item[]).some((x) => !isPublic(x))) this.error(`content/public.json has a private item in "${key}"`)
-      for (const key of NEVER) if (doc && key in doc) this.error(`content/public.json must not contain "${key}"`)
+      for (const key of [...NEVER, ...PRIVATE]) if (doc && key in doc) this.error(`content/public.json must not contain "${key}"`)
+      const listed = ((doc?.photos ?? []) as Photo[]).map((p) => p.file)
+      const files = existsSync(sharedPhotos()) ? readdirSync(sharedPhotos()).filter((f) => !f.startsWith('.')) : []
+      const stray = files.find((f) => !listed.includes(f)), missing = listed.find((f) => !files.includes(f))
+      if (stray) this.error(`public/uploads/photos/${stray} is not a public photo; it must not be published`)
+      if (missing) this.error(`the public photo ${missing} has no file in public/uploads/photos`)
       return `export default ${JSON.stringify(doc)}`
     },
     /** Real pages for every public tab, so links and link previews work on plain file hosting. */

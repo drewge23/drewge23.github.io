@@ -1,29 +1,52 @@
 import { createContext, useCallback, useContext, useMemo, useRef, useState, type ReactNode } from 'react'
 import published from 'virtual:content'
-import { CONTACTS, TEXTS, type Contact, type Poem, type Review, type TextId } from '../content/site'
-import type { CalendarSettings } from '../../tools/busy'
+import {
+  CONTACTS, TEXTS,
+  type Book, type Contact, type Entry, type Exercise, type Meeting, type Photo, type Poem, type Point,
+  type Project, type Review, type Story, type TextId,
+} from '../content/site'
+import type { MyCalendar } from '../modules/calendar/google'
 import type { Birthday } from '../modules/birthdays/data'
-import { SAMPLES, type Skill } from '../modules/skills/data'
 import { useI18n, type L } from './i18n'
 import { useSession } from './session'
-import { load } from './storage'
-import { useXp } from './xp'
+import { useProgress } from './progress'
 
 export type Content = {
   /** Only the texts that were changed. */
   texts: Partial<Record<TextId, L>>
   contacts: Contact[]
   reviews: Review[]
-  skills: Skill[]
+  skills: Point[]
   poems: Poem[]
+  meetings: Meeting[]
+  exercises: Exercise[]
+  records: Story[]
+  education: Story[]
+  work: Story[]
+  other: Story[]
+  books: Book[]
+  volunteering: Story[]
+  photos: Photo[]
   /** Never published, whatever happens. */
   birthdays: Birthday[]
-  /** Meeting hours and booking link; null = no calendar on the site. */
-  calendar: CalendarSettings | null
+  projects: Project[]
+  /** Google booking page for visitors. */
+  booking: string | null
+  /** The most free times one day can have there; sets the height of the frame. */
+  bookingRows: number
+  /** How many weeks from today visitors can leaf through; later ones are empty. */
+  bookingWeeks: number
+  /** Andrei's own Google Calendar. Its ID is an email address, so it is never published. */
+  myCalendar: MyCalendar | null
   /** Path of the photo; null = the drawn portrait. */
   portrait: string | null
 }
-const START: Content = { texts: {}, contacts: CONTACTS, reviews: [], skills: SAMPLES, poems: [], birthdays: [], calendar: null, portrait: null }
+const START: Content = {
+  texts: {}, contacts: CONTACTS, reviews: [], skills: [], poems: [],
+  meetings: [], exercises: [], records: [], education: [], work: [], other: [], books: [], volunteering: [],
+  birthdays: [], photos: [], projects: [],
+  booking: null, bookingRows: 6, bookingWeeks: 2, myCalendar: null, portrait: null,
+}
 
 const API = '/__me/content'
 const headers = { 'x-me': '1', 'content-type': 'application/json' }
@@ -33,21 +56,28 @@ type Loaded = { rev: string; doc: Partial<Content> | null }
 export async function loadContent(): Promise<{ rev: string; content: Content }> {
   if (!import.meta.env.DEV) return { rev: '', content: { ...START, ...published } }
   const { rev, doc }: Loaded = await (await fetch(API, { headers })).json()
-  // Before there were files, edits lived in the browser: carry them over once.
-  const old = doc ?? { ...load<Partial<Content>>('content', {}), ...(load<Skill[] | null>('skills', null) && { skills: load<Skill[]>('skills', []) }) }
-  return { rev, content: { ...START, ...old } }
+  return { rev, content: { ...START, ...doc } }
 }
 
 /** What a visitor may see. The published files contain nothing else anyway. */
 export const forVisitor = (c: Content): Content => {
-  const open = <T extends { visible: string }>(list: T[]) => list.filter((x) => x.visible === 'public')
+  const open = <T extends { visible: string }>(list: T[]) => list.filter((x) => x.visible === 'public' && !(x as Partial<Entry>).draft)
   return {
     ...c,
     contacts: open(c.contacts).filter((x) => x.url),
     reviews: open(c.reviews),
-    skills: open(c.skills).filter((s) => !s.sample),
+    skills: open(c.skills),
     poems: open(c.poems),
-    birthdays: [],
+    meetings: open(c.meetings),
+    exercises: open(c.exercises),
+    records: open(c.records),
+    education: open(c.education),
+    work: open(c.work),
+    other: open(c.other),
+    books: open(c.books),
+    volunteering: open(c.volunteering),
+    photos: open(c.photos),
+    birthdays: [], projects: [], myCalendar: null,
   }
 }
 
@@ -64,7 +94,7 @@ const Ctx = createContext<Ctx | null>(null)
 export function ContentProvider({ start, children }: { start: { rev: string; content: Content }; children: ReactNode }) {
   const { t } = useI18n()
   const { role } = useSession()
-  const { say } = useXp()
+  const { say } = useProgress()
   const [content, setContent] = useState(start.content)
   const latest = useRef(start.content)
   const rev = useRef(start.rev)
@@ -108,6 +138,26 @@ export function ContentProvider({ start, children }: { start: { rev: string; con
   }, [content, role, t, update])
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>
+}
+
+type ListKey = { [K in keyof Content]: Content[K] extends { id: string }[] ? K : never }[keyof Content]
+
+/** Add, change and delete (with undo) for one content list. */
+export function useList<K extends ListKey>(key: K) {
+  type Item = Content[K][number]
+  const { update, ...content } = useContent()
+  const { say } = useProgress()
+  const set = (change: (all: Item[]) => Item[]) => update((c) => ({ [key]: change(c[key] as Item[]) }) as Partial<Content>)
+  return {
+    items: content[key] as Item[],
+    put: (item: Item, first = false) =>
+      set((all) => (all.some((x) => x.id === item.id) ? all.map((x) => (x.id === item.id ? item : x)) : first ? [item, ...all] : [...all, item])),
+    remove: (item: Item, name: L) => {
+      let before: Item[] = []
+      set((all) => { before = all; return all.filter((x) => x.id !== item.id) })
+      say({ en: `Deleted “${name.en}”`, ru: `Удалено: «${name.ru}»` }, () => set(() => before))
+    },
+  }
 }
 
 export const useContent = () => useContext(Ctx)!

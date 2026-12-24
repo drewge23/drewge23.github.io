@@ -1,0 +1,311 @@
+{
+  "texts": {
+    "exercises.title": {
+      "en": "Short [exercises]",
+      "ru": "Короткие [упражнения]"
+    }
+  },
+  "portrait": "/uploads/portrait-04298aad.jpg",
+  "booking": "https://calendar.google.com/calendar/appointments/schedules/AcZssZ3GYl0bbYNGi-1zp7Ve6-m44bppIBVuDwiWNS01HzAr3eRiJvjtwbr0vuSyOT5opCk4WQmFd0Gm?gv=true",
+  "bookingRows": 6,
+  "bookingWeeks": 2,
+  "contacts": [
+    {
+      "id": "telegram",
+      "label": "Telegram",
+      "color": "var(--blue)",
+      "url": "https://t.me/ptiza_vorobei",
+      "visible": "public"
+    },
+    {
+      "id": "instagram",
+      "label": "Instagram",
+      "color": "var(--pink)",
+      "url": "https://www.instagram.com/ptiza_vorobey",
+      "visible": "public"
+    },
+    {
+      "id": "linkedin",
+      "label": "LinkedIn",
+      "color": "var(--mint)",
+      "url": "https://www.linkedin.com/in/drewge/",
+      "visible": "public"
+    },
+    {
+      "id": "chess",
+      "label": "Chess.com",
+      "color": "var(--yellow)",
+      "url": "https://www.chess.com/member/drewge",
+      "visible": "public"
+    },
+    {
+      "id": "github",
+      "label": "GitHub",
+      "color": "var(--purple)",
+      "url": "https://github.com/drewge23",
+      "visible": "public"
+    },
+    {
+      "id": "email",
+      "label": "Email",
+      "color": "var(--orange)",
+      "url": "mailto:screwnut152@gmail.com",
+      "visible": "public"
+    }
+  ],
+  "reviews": [],
+  "skills": [
+    {
+      "id": "sample-chess",
+      "name": {
+        "en": "Chess",
+        "ru": "Шахматы"
+      },
+      "text": {
+        "en": "Basics, seeing weaknesses, building plans, strategy, tactics, openings and endings. \nChess for training focus and building memory, chess for beating your friends, chess for fun, chess for everyone! \nWe can also talk chess variants (Fisher's chess, Crazyhouse, King of the Hill, Chess for 4, Duck chess) and other classical board games — xiangqi, shogi, go, renju, the Royal game of Ur and many more",
+        "ru": "Basics, seeing weaknesses, building plans, strategy, tactics, openings and endings. \nChess for training focus and building memory, chess for beating your friends, chess for fun, chess for everyone! \nWe can also talk chess variants (Fisher's chess, Crazyhouse, King of the Hill, Chess for 4, Duck chess) and other classical board games — xiangqi, shogi, go, renju, the Royal game of Ur and many more"
+      },
+      "url": null,
+      "visible": "public"
+    },
+    {
+      "id": "sample-frontend",
+      "name": {
+        "en": "Development",
+        "ru": "Разработка"
+      },
+      "text": {
+        "en": "",
+        "ru": ""
+      },
+      "url": null,
+      "visible": "public"
+    },
+    {
+      "id": "sample-poetry",
+      "name": {
+        "en": "Poetry",
+        "ru": "Стихи"
+      },
+      "text": {
+        "en": "",
+        "ru": ""
+      },
+      "url": null,
+      "visible": "public"
+    },
+    {
+      "id": "sample-animals",
+      "name": {
+        "en": "Animal care",
+        "ru": "Уход за животными"
+      },
+      "text": {
+        "en": "",
+        "ru": ""
+      },
+      "url": null,
+      "visible": "public"
+    },
+    {
+      "id": "sample-badminton",
+      "name": {
+        "en": "Badminton",
+        "ru": "Бадминтон"
+      },
+      "text": {
+        "en": "",
+        "ru": ""
+      },
+      "url": null,
+      "visible": "public"
+    },
+    {
+      "id": "sample-shogi",
+      "name": {
+        "en": "Shogi",
+        "ru": "Сёги"
+      },
+      "text": {
+        "en": "",
+        "ru": ""
+      },
+      "url": null,
+      "visible": "public"
+    },
+    {
+      "id": "languages",
+      "name": {
+        "en": "Languages",
+        "ru": "Языки"
+      },
+      "text": {
+        "en": "Russian (native), English (C1), Hebrew (B1), French (A2), Japanese (A1), Spanish (A1)",
+        "ru": "Русский (родной), английский (C1), иврит (B1), французский (A2), японский (A1), испанский (A1)"
+      },
+      "url": null,
+      "visible": "public"
+    }
+  ],
+  "poems": [],
+  "meetings": [
+    {
+      "id": "group",
+      "name": {
+        "en": "Mindfulness group",
+        "ru": "Группа осознанности"
+      },
+      "text": {
+        "en": "We meet to practise paying attention: short guided exercises, some silence, and time to talk about how it went.\nNo experience needed.",
+        "ru": "Мы встречаемся, чтобы тренировать внимание: короткие практики, немного тишины и время обсудить, как всё прошло.\nОпыт не нужен."
+      },
+      "when": {
+        "en": "",
+        "ru": ""
+      },
+      "place": {
+        "en": "",
+        "ru": ""
+      },
+      "url": null,
+      "visible": "public"
+    }
+  ],
+  "exercises": [],
+  "records": [],
+  "education": [
+    {
+      "id": "physics",
+      "title": {
+        "en": "Physics",
+        "ru": "Физика"
+      },
+      "place": {
+        "en": "Orel State University",
+        "ru": "Орловский государственный университет"
+      },
+      "text": {
+        "en": "",
+        "ru": ""
+      },
+      "years": "2015–2019",
+      "url": null,
+      "visible": "public"
+    },
+    {
+      "id": "linguistics",
+      "title": {
+        "en": "Linguistics",
+        "ru": "Лингвистика"
+      },
+      "place": {
+        "en": "Orel State University",
+        "ru": "Орловский государственный университет"
+      },
+      "text": {
+        "en": "",
+        "ru": ""
+      },
+      "years": "2019–2021",
+      "url": null,
+      "visible": "public"
+    },
+    {
+      "id": "frontend",
+      "title": {
+        "en": "Front-end development",
+        "ru": "Фронтенд-разработка"
+      },
+      "place": {
+        "en": "Tel-Ran College, Rehovot",
+        "ru": "Колледж Tel-Ran, Реховот"
+      },
+      "text": {
+        "en": "",
+        "ru": ""
+      },
+      "years": "2021–2022",
+      "url": null,
+      "visible": "public"
+    }
+  ],
+  "work": [
+    {
+      "id": "b9f154ea-3a5b-41de-a73a-97cbe2ade6dc",
+      "title": {
+        "en": "Software developer",
+        "ru": "Software developer"
+      },
+      "place": {
+        "en": "Wix",
+        "ru": "Wix"
+      },
+      "text": {
+        "en": "",
+        "ru": ""
+      },
+      "years": "2023-2026",
+      "url": null,
+      "visible": "public"
+    },
+    {
+      "id": "643c6892-6ac0-4fd2-ac82-0572f92761cd",
+      "title": {
+        "en": "English teacher",
+        "ru": "English teacher"
+      },
+      "place": {
+        "en": "5 continents",
+        "ru": "5 continents"
+      },
+      "text": {
+        "en": "",
+        "ru": ""
+      },
+      "years": "2020-2022",
+      "url": null,
+      "visible": "public"
+    }
+  ],
+  "other": [
+    {
+      "id": "5492f4be-39ee-49fe-b12b-e099c3de8d27",
+      "text": {
+        "en": "",
+        "ru": ""
+      },
+      "url": null,
+      "visible": "public",
+      "title": {
+        "en": "Travelling",
+        "ru": "Travelling"
+      },
+      "place": {
+        "en": "",
+        "ru": ""
+      },
+      "years": "2026-2027"
+    }
+  ],
+  "books": [
+    {
+      "id": "744eaa8a-ae0e-4cdd-bec3-f6b80e2b39a7",
+      "title": {
+        "en": "Atomic Habits",
+        "ru": "Атомные привычки"
+      },
+      "author": {
+        "en": "",
+        "ru": ""
+      },
+      "text": {
+        "en": "",
+        "ru": ""
+      },
+      "url": null,
+      "visible": "public"
+    }
+  ],
+  "volunteering": [],
+  "photos": []
+}
