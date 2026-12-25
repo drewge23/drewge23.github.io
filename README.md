@@ -48,4 +48,4 @@ the top of `Booking.tsx` and `MyWeek.tsx`; if Google changes its layout, adjust 
 - **A new kind of exercise:** add a player in `src/modules/exercises/players.tsx` and a kind in `Exercises.tsx`.
 - **Achievements for visitors:** `src/modules/achievements/data.ts`; their names are texts, editable in "Me" mode. Progress stays in
   the visitor's browser. Things that happen away from the site (a session, a subscription) are ticked by the visitor.
-- **Cursors:** each tab in the registry has `cursor: 'arrow'` (has an echo) or `'ball'` (changes colour); see `src/ui/cursors.tsx`.
+- **Cursors:** each tab in the registry has `cursor: 'arrow'` or `'ball'` (changes colour); both have an echo; see `src/ui/cursors.tsx`.

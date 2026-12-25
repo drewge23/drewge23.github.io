@@ -1,48 +1,38 @@
 import { useEffect } from 'react'
 import { burst, calm, COLORS } from '../core/burst'
 
-/** The arrow has an echo, the ball changes colour. Each tab picks one in the registry. */
+/** Both have an echo, and the ball changes colour. Each tab picks one in the registry. */
 export type CursorId = 'arrow' | 'ball'
 
 const S = `stroke="#111" stroke-width="2.6" stroke-linejoin="round"`
-const svg = (body: string, size = 36) =>
-  `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}">${body}</svg>`)}`
+const svg = (body: string) =>
+  `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36">${body}</svg>`)}`
 const css = (image: string, x: number, y: number, fallback: string) => `url("${image}") ${x} ${y}, ${fallback}`
 
 const arrow = (fill: string) => svg(`<path d="M7 7l23 12-11 3-5 10z" fill="#111" ${S}/><path d="M4 3l23 12-11 3-5 11z" fill="${fill}" ${S}/>`)
 const ball = (fill: string) =>
-  css(svg(`<circle cx="20" cy="20" r="11" fill="#111" ${S}/><circle cx="17" cy="17" r="11" fill="${fill}" ${S}/><circle cx="13.3" cy="13.3" r="2.2" fill="#fff"/>`), 17, 17, 'auto')
-
-/** Over things that can be pressed the ball turns into a pom-pom: rounded hairs that all lean one way. */
-function hairs(count: number, from: number, to: number, look: string, turn = 0) {
-  const at = (angle: number, r: number) => `${(22 + Math.cos(angle) * r).toFixed(1)} ${(22 + Math.sin(angle) * r).toFixed(1)}`
-  let path = ''
-  for (let i = 0; i < count; i++) {
-    const a = turn + (i * 2 * Math.PI) / count
-    const end = to + ((i * 7) % 3) * 0.9 // not all equally long
-    path += `M${at(a, from)}Q${at(a + 0.1, (from + end) / 2)} ${at(a + 0.26, end)}`
-  }
-  return `<path d="${path}" fill="none" stroke-linecap="round" ${look}/>`
-}
-const LIGHT = 'stroke="#fff" stroke-width="1.6" opacity=".75"'
-const fluff = (fill: string) =>
-  css(svg(
-    hairs(26, 8, 17, 'stroke="#111" stroke-width="5"') + `<circle cx="22" cy="22" r="13.5" fill="${fill}"/>` +
-    hairs(26, 8, 17, `stroke="${fill}" stroke-width="2.6"`) + hairs(12, 6, 12, LIGHT, 0.1) + hairs(6, 1, 5.5, LIGHT, 0.4), 44,
-  ), 22, 22, 'pointer')
-const BALLS = COLORS.map((c) => [ball(c), fluff(c)] as const)
+  svg(`<circle cx="20" cy="20" r="11" fill="#111" ${S}/><circle cx="17" cy="17" r="11" fill="${fill}" ${S}/><circle cx="13.3" cy="13.3" r="2.2" fill="#fff"/>`)
 
 const root = document.documentElement
-function wear([normal, hot]: readonly [string, string]) {
-  root.style.setProperty('--cur', normal)
-  root.style.setProperty('--cur-hot', hot)
+/** `x` and `y` are the point of the picture that presses. */
+function wear(normal: string, hot: string, x: number, y: number) {
+  root.style.setProperty('--cur', css(normal, x, y, 'auto'))
+  root.style.setProperty('--cur-hot', css(hot, x, y, 'pointer'))
+}
+function picture(src: string) {
+  const image = new Image()
+  image.src = src
+  return image
 }
 
-/** The next colour after every bit of road. */
+/** The next colour after every bit of road; the echo takes it too. */
 function rollBall() {
+  const balls = COLORS.map((c) => picture(ball(c)))
+  const put = (n: number) => wear(balls[n].src, balls[n].src, 17, 17)
   let color = 0, road = 0, changed = 0
   let last: { x: number; y: number } | null = null
-  wear(BALLS[0])
+  put(0)
+  const stop = echo(() => balls[color], 17, 17)
   const move = (e: PointerEvent) => {
     if (e.pointerType !== 'mouse') return
     if (last) road += Math.hypot(e.clientX - last.x, e.clientY - last.y)
@@ -50,19 +40,25 @@ function rollBall() {
     if (road < 110 || e.timeStamp - changed < 140 || calm.matches) return
     road = 0
     changed = e.timeStamp
-    wear(BALLS[++color % BALLS.length])
+    color = (color + 1) % balls.length
+    put(color)
   }
   addEventListener('pointermove', move)
-  return () => removeEventListener('pointermove', move)
+  return () => {
+    removeEventListener('pointermove', move)
+    stop()
+  }
 }
 
-/** Two pale copies float right behind the arrow and slowly settle under it. */
 function echoArrow() {
+  const pink = picture(arrow('#FF5FA2'))
+  wear(pink.src, arrow('#FFD23F'), 4, 3)
+  return echo(() => pink, 4, 3)
+}
+
+/** Two pale copies float right behind the cursor and slowly settle under it. */
+function echo(look: () => HTMLImageElement, x: number, y: number) {
   const COPIES = [0.32, 0.16], GAP = 13, LAZY = 130
-  const image = arrow('#FF5FA2')
-  wear([css(image, 4, 3, 'auto'), css(arrow('#FFD23F'), 4, 3, 'pointer')])
-  const copy = new Image()
-  copy.src = image
   const canvas = document.createElement('canvas')
   canvas.className = 'echo'
   canvas.setAttribute('aria-hidden', 'true')
@@ -95,7 +91,7 @@ function echoArrow() {
     if (far < 1) return void (frame = 0)
     for (let n = spots.length - 1; n >= 0; n--) {
       pen.globalAlpha = COPIES[n]
-      pen.drawImage(copy, spots[n].x - 4, spots[n].y - 3, 36, 36)
+      pen.drawImage(look(), spots[n].x - x, spots[n].y - y, 36, 36)
     }
     frame = requestAnimationFrame(draw)
   }

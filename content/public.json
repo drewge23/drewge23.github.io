@@ -215,7 +215,78 @@
       "visible": "public"
     }
   ],
-  "exercises": [],
+  "exercises": [
+    {
+      "id": "box-breathing",
+      "visible": "public",
+      "kind": "breath",
+      "minutes": 0,
+      "name": {
+        "en": "Box breathing",
+        "ru": "Дыхание по квадрату"
+      },
+      "text": {
+        "en": "Four counts in, four hold, four out, four hold. If holding feels unpleasant, just breathe normally.",
+        "ru": "Вдох на четыре счёта, пауза, выдох, пауза. Если задерживать дыхание неприятно, просто дыши как обычно."
+      }
+    },
+    {
+      "id": "five-senses",
+      "visible": "public",
+      "kind": "senses",
+      "minutes": 0,
+      "name": {
+        "en": "Five senses",
+        "ru": "Пять чувств"
+      },
+      "text": {
+        "en": "Look around and notice what is here right now, one thing at a time.",
+        "ru": "Оглянись и замечай, что есть вокруг прямо сейчас, по одной вещи."
+      }
+    },
+    {
+      "id": "knight",
+      "visible": "public",
+      "kind": "knight",
+      "minutes": 0,
+      "name": {
+        "en": "Knight and stars",
+        "ru": "Конь и звёзды"
+      },
+      "text": {
+        "en": "Move the knight to the star in as few moves as you can. Three stars.",
+        "ru": "Доведи коня до звезды за наименьшее число ходов. Всего три звезды."
+      }
+    },
+    {
+      "id": "quiet",
+      "visible": "public",
+      "kind": "timer",
+      "minutes": 3,
+      "name": {
+        "en": "Three quiet minutes",
+        "ru": "Три тихие минуты"
+      },
+      "text": {
+        "en": "Sit comfortably and follow your breath. When your mind wanders, come back.",
+        "ru": "Сядь удобно и следи за дыханием. Когда отвлечёшься, просто вернись."
+      }
+    },
+    {
+      "id": "stretch",
+      "visible": "public",
+      "kind": "steps",
+      "minutes": 0,
+      "name": {
+        "en": "Screen break",
+        "ru": "Отдых от экрана"
+      },
+      "text": {
+        "en": "Look at something far away for 20 seconds\nRoll your shoulders five times\nStand up and stretch your arms overhead\nDrink some water",
+        "ru": "Посмотри вдаль 20 секунд\nПокрути плечами пять раз\nВстань и потянись руками вверх\nВыпей воды"
+      }
+    }
+  ],
   "records": [],
   "education": [
     {
@@ -337,6 +408,363 @@
       "title": {
         "en": "Atomic Habits",
         "ru": "Атомные привычки"
+      },
+      "author": {
+        "en": "",
+        "ru": ""
+      },
+      "text": {
+        "en": "",
+        "ru": ""
+      },
+      "url": null,
+      "visible": "public"
+    },
+    {
+      "id": "ae4c5043-969d-475e-8ba7-e013544d6cf5",
+      "title": {
+        "en": "Homo Sapiens",
+        "ru": "Homo Sapiens: краткая история человечества"
+      },
+      "author": {
+        "en": "",
+        "ru": ""
+      },
+      "text": {
+        "en": "",
+        "ru": ""
+      },
+      "url": null,
+      "visible": "public"
+    },
+    {
+      "id": "658bb770-cdfa-4052-a312-a0f2cbc30081",
+      "title": {
+        "en": "Homo Deus",
+        "ru": "Homo Deus"
+      },
+      "author": {
+        "en": "",
+        "ru": ""
+      },
+      "text": {
+        "en": "",
+        "ru": ""
+      },
+      "url": null,
+      "visible": "public"
+    },
+    {
+      "id": "718fb249-1b41-4d9d-85bb-989bd0e4f932",
+      "title": {
+        "en": "Как написать гениальный роман",
+        "ru": "Как написать гениальный роман"
+      },
+      "author": {
+        "en": "",
+        "ru": ""
+      },
+      "text": {
+        "en": "",
+        "ru": ""
+      },
+      "url": null,
+      "visible": "public"
+    },
+    {
+      "id": "9c606458-c1a1-47e2-be89-0a45cf44463f",
+      "title": {
+        "en": "Махабхарата",
+        "ru": "Махабхарата"
+      },
+      "author": {
+        "en": "",
+        "ru": ""
+      },
+      "text": {
+        "en": "",
+        "ru": ""
+      },
+      "url": null,
+      "visible": "public"
+    },
+    {
+      "id": "ef2c8d5c-ea5d-4d6d-9e35-cdd4f3883f33",
+      "title": {
+        "en": "Песнь о Нибелунгах",
+        "ru": "Песнь о Нибелунгах"
+      },
+      "author": {
+        "en": "",
+        "ru": ""
+      },
+      "text": {
+        "en": "",
+        "ru": ""
+      },
+      "url": null,
+      "visible": "public"
+    },
+    {
+      "id": "7e40d3aa-b9aa-4014-8b5c-d5359050b67a",
+      "title": {
+        "en": "Игра в бисер",
+        "ru": "Игра в бисер"
+      },
+      "author": {
+        "en": "",
+        "ru": ""
+      },
+      "text": {
+        "en": "",
+        "ru": ""
+      },
+      "url": null,
+      "visible": "public"
+    },
+    {
+      "id": "e348184d-6971-4b5b-bd5f-0e2588994098",
+      "title": {
+        "en": "Рамаяна",
+        "ru": "Рамаяна"
+      },
+      "author": {
+        "en": "",
+        "ru": ""
+      },
+      "text": {
+        "en": "",
+        "ru": ""
+      },
+      "url": null,
+      "visible": "public"
+    },
+    {
+      "id": "09aeff53-e80e-4c1d-a47c-540e3aa2a806",
+      "title": {
+        "en": "Библия",
+        "ru": "Библия"
+      },
+      "author": {
+        "en": "",
+        "ru": ""
+      },
+      "text": {
+        "en": "",
+        "ru": ""
+      },
+      "url": null,
+      "visible": "public"
+    },
+    {
+      "id": "a34315c1-4cf8-4491-adcb-efe494e1e64c",
+      "title": {
+        "en": "Младшая Эдда",
+        "ru": "Младшая Эдда"
+      },
+      "author": {
+        "en": "",
+        "ru": ""
+      },
+      "text": {
+        "en": "",
+        "ru": ""
+      },
+      "url": null,
+      "visible": "public"
+    },
+    {
+      "id": "3711dd4e-988b-4b67-90f4-a5b1fbe34ca7",
+      "title": {
+        "en": "Илиада",
+        "ru": "Илиада"
+      },
+      "author": {
+        "en": "",
+        "ru": ""
+      },
+      "text": {
+        "en": "",
+        "ru": ""
+      },
+      "url": null,
+      "visible": "public"
+    },
+    {
+      "id": "f4658b15-e3c0-4fbe-bcbe-90ece213612f",
+      "title": {
+        "en": "Одиссея",
+        "ru": "Одиссея"
+      },
+      "author": {
+        "en": "",
+        "ru": ""
+      },
+      "text": {
+        "en": "",
+        "ru": ""
+      },
+      "url": null,
+      "visible": "public"
+    },
+    {
+      "id": "d40431b1-bb0c-4dc6-927c-861d7f7cfa99",
+      "title": {
+        "en": "21 Lessons of The Modern World",
+        "ru": "21 Lessons of The Modern World"
+      },
+      "author": {
+        "en": "",
+        "ru": ""
+      },
+      "text": {
+        "en": "",
+        "ru": ""
+      },
+      "url": null,
+      "visible": "public"
+    },
+    {
+      "id": "e9de5115-50a2-47d4-b49c-4f5d85dcb0a4",
+      "title": {
+        "en": "Избранные жития святых",
+        "ru": "Избранные жития святых"
+      },
+      "author": {
+        "en": "",
+        "ru": ""
+      },
+      "text": {
+        "en": "",
+        "ru": ""
+      },
+      "url": null,
+      "visible": "public"
+    },
+    {
+      "id": "a75f37e8-b7a8-4c22-b84b-52fc364eb64c",
+      "title": {
+        "en": "Дхаммапада",
+        "ru": "Дхаммапада"
+      },
+      "author": {
+        "en": "",
+        "ru": ""
+      },
+      "text": {
+        "en": "",
+        "ru": ""
+      },
+      "url": null,
+      "visible": "public"
+    },
+    {
+      "id": "85602f11-5edc-4fce-a51e-b82ce11ccac5",
+      "title": {
+        "en": "The Grand Design",
+        "ru": "The Grand Design"
+      },
+      "author": {
+        "en": "",
+        "ru": ""
+      },
+      "text": {
+        "en": "",
+        "ru": ""
+      },
+      "url": null,
+      "visible": "public"
+    },
+    {
+      "id": "7e36ebb3-b452-4536-ab50-8ddf7ee33dad",
+      "title": {
+        "en": "Говори красиво и уверенно",
+        "ru": "Говори красиво и уверенно"
+      },
+      "author": {
+        "en": "",
+        "ru": ""
+      },
+      "text": {
+        "en": "",
+        "ru": ""
+      },
+      "url": null,
+      "visible": "public"
+    },
+    {
+      "id": "330221cf-78de-4d45-838e-b2794cbf0eb8",
+      "title": {
+        "en": "Правильное питание как минное поле",
+        "ru": "Правильное питание как минное поле"
+      },
+      "author": {
+        "en": "",
+        "ru": ""
+      },
+      "text": {
+        "en": "",
+        "ru": ""
+      },
+      "url": null,
+      "visible": "public"
+    },
+    {
+      "id": "453a0c2b-e20d-4903-9cb5-eb862b289473",
+      "title": {
+        "en": "Гормоны правят миром",
+        "ru": "Гормоны правят миром"
+      },
+      "author": {
+        "en": "",
+        "ru": ""
+      },
+      "text": {
+        "en": "",
+        "ru": ""
+      },
+      "url": null,
+      "visible": "public"
+    },
+    {
+      "id": "64bfaf73-fb03-423d-945d-44c7fa592908",
+      "title": {
+        "en": "Фольклор в ветхом завете",
+        "ru": "Фольклор в ветхом завете"
+      },
+      "author": {
+        "en": "",
+        "ru": ""
+      },
+      "text": {
+        "en": "",
+        "ru": ""
+      },
+      "url": null,
+      "visible": "public"
+    },
+    {
+      "id": "21914da1-6cac-4274-bdeb-5d9e1328be1b",
+      "title": {
+        "en": "Мозг",
+        "ru": "Мозг"
+      },
+      "author": {
+        "en": "",
+        "ru": ""
+      },
+      "text": {
+        "en": "",
+        "ru": ""
+      },
+      "url": null,
+      "visible": "public"
+    },
+    {
+      "id": "cf02fdc1-8605-47b8-b93a-185421d777ba",
+      "title": {
+        "en": "Погребённый великан",
+        "ru": "Погребённый великан"
       },
       "author": {
         "en": "",

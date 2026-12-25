@@ -6,8 +6,6 @@ import { Text, Title } from '../../ui/bits'
 import { outside, useOwner } from '../../ui/entries'
 import { ACHIEVEMENTS, channels, type Achievement } from './data'
 
-const COLORS = ['var(--yellow)', 'var(--mint)', 'var(--pink)', 'var(--purple)', 'var(--orange)', 'var(--blue)']
-
 export function Achievements() {
   const { t } = useI18n()
   const owner = useOwner()
@@ -25,25 +23,24 @@ export function Achievements() {
         <p className="mono">{t({ en: `${won} of ${list.length} collected`, ru: `Собрано: ${won} из ${list.length}` })}</p>
       </div>
       <ul className="medals">
-        {list.map((a, i) => <Medal key={a.id} a={a} color={COLORS[i % COLORS.length]} hidden={!a.open(visitor)} />)}
+        {list.map((a) => <Medal key={a.id} a={a} hidden={!a.open(visitor)} />)}
       </ul>
       {won > 0 && <button className="link start" onClick={reset}>{t({ en: 'clear my achievements', ru: 'сбросить мои достижения' })}</button>}
     </>
   )
 }
 
-function Medal({ a, color, hidden }: { a: Achievement; color: string; hidden: boolean }) {
+function Medal({ a, hidden }: { a: Achievement; hidden: boolean }) {
   const { t } = useI18n()
   const { count, award } = useProgress()
   const n = Math.min(a.steps, count(a.counts))
   const done = n === a.steps
   return (
     <li className={done ? 'won' : ''}>
-      <svg viewBox="0 0 90 120" role="img" aria-label={done ? t({ en: 'Collected', ru: 'Получено' }) : t({ en: 'Not yet', ru: 'Ещё нет' })}>
-        <path d="M24 4h18l14 46H38zM66 4H48L34 50h18z" fill="#fff" stroke="#111" strokeWidth="2.5" strokeLinejoin="round" />
-        <circle cx="45" cy="78" r="35" fill={done ? color : 'var(--paper)'} stroke="#111" strokeWidth="3" strokeDasharray={done ? undefined : '7 6'} />
-        {done ? <path d="M30 79l11 11 20-24" fill="none" stroke="#111" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" /> : a.steps > 1 && <text x="45" y="86" textAnchor="middle">{n}/{a.steps}</text>}
-      </svg>
+      <div className="cup">
+        <span role="img" aria-label={done ? t({ en: 'Collected', ru: 'Получено' }) : t({ en: 'Not yet', ru: 'Ещё нет' })}>🏆</span>
+        {!done && a.steps > 1 && <span className="mono">{n}/{a.steps}</span>}
+      </div>
       <div>
         <h2><Text id={a.name} /></h2>
         <p><Text id={a.how} /></p>

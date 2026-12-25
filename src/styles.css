@@ -296,7 +296,10 @@ dt { font-weight: 500; } dd { margin: 0; }
 .medals { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 400px), 1fr)); gap: 40px 36px; }
 .medals li { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 22px; align-items: start; }
 .medals li > div { display: grid; gap: 10px; }
-.medals text { font: 600 22px var(--mono); } .medals h2 { font-size: 1.25rem; }
+.medals .cup { justify-items: center; gap: 4px; }
+.cup [role=img] { font-size: 60px; line-height: 1.15; }
+.medals li:not(.won) .cup [role=img] { filter: grayscale(1); opacity: .35; }
+.medals h2 { font-size: 1.25rem; }
 .medals .toolbar { gap: 10px; margin-top: 4px; }
 .project-group { display: grid; gap: 18px; }
 .project-group h2 span { display: inline-block; border: var(--line); padding: 1px 12px; margin-inline-end: 6px; }
