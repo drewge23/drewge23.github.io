@@ -96,7 +96,7 @@ function echo(look: () => HTMLImageElement, x: number, y: number) {
     frame = requestAnimationFrame(draw)
   }
   const move = (e: PointerEvent) => {
-    if (e.pointerType !== 'mouse' || calm.matches) return
+    if (e.pointerType !== 'mouse' || calm.matches || (e.target as Element).closest?.('.no-cursor')) return
     here = { x: e.clientX, y: e.clientY }
     if (!frame) {
       if (!spots.length) spots = COPIES.map(() => ({ ...here }))

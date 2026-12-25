@@ -1,7 +1,9 @@
 import type { TextId } from '../../content/site'
+import { flagsIn } from '../../games/earth.ts'
+import { span } from '../about/years.ts'
 import type { Content } from '../../core/content'
 
-type Id = 'first' | 'three' | 'session' | 'subscribe' | 'group' | 'book' | 'shapes'
+type Id = 'first' | 'three' | 'session' | 'subscribe' | 'group' | 'book' | 'shapes' | 'stack' | 'rally' | 'run' | 'globe' | 'defense' | 'poem'
 export type Achievement = {
   id: Id
   name: TextId
@@ -19,6 +21,8 @@ const make = (id: Id, counts: string, steps: number, open: Achievement['open'], 
 
 export const channels = (c: Content) => c.contacts.filter((x) => x.url && (x.id === 'telegram' || x.id === 'instagram'))
 
+const stories = (c: Content) => [c.work, c.education, c.records, c.volunteering, c.other].flat()
+
 export const ACHIEVEMENTS: Achievement[] = [
   make('first', 'exercise', 1, (c) => c.exercises.length > 0),
   make('three', 'exercise', 3, (c) => c.exercises.length > 2),
@@ -27,4 +31,10 @@ export const ACHIEVEMENTS: Achievement[] = [
   make('group', 'group', 1, (c) => c.meetings.length > 0, true),
   make('book', 'book', 1, (c) => c.books.length > 0, true),
   make('shapes', 'poke', 8, () => true),
+  make('stack', 'stack', 1, () => true),
+  make('rally', 'rally', 1, (c) => c.skills.some((p) => /badminton/i.test(p.name.en))),
+  make('run', 'run', 1, (c) => stories(c).filter((s) => span(s.years)).length > 1),
+  make('globe', 'globe', 1, (c) => stories(c).some((s) => flagsIn(s.title.en + s.place.en).length > 0)),
+  make('defense', 'defense', 1, () => true),
+  make('poem', 'poem', 1, () => true),
 ]

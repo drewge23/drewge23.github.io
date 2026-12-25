@@ -56,6 +56,8 @@ function Medal({ a, hidden }: { a: Achievement; hidden: boolean }) {
   )
 }
 
+const GAMES: Partial<Record<Achievement['id'], string>> = { rally: '/', run: '/about', globe: '/about', defense: '/exercises', poem: '/poems' }
+
 /** Where to go to earn it. */
 function Way({ id }: { id: Achievement['id'] }) {
   const { t } = useI18n()
@@ -65,5 +67,6 @@ function Way({ id }: { id: Achievement['id'] }) {
   if (id === 'group') return shown.meetings.length ? <Link className="btn" to="/mindfulness">{t({ en: 'About the group', ru: 'О группе' })}</Link> : null
   if (id === 'first' || id === 'three') return shown.exercises.length ? <Link className="btn" to="/exercises">{t({ en: 'To the exercises', ru: 'К упражнениям' })}</Link> : null
   if (id === 'book') return shown.books.length ? <Link className="btn" to="/exercises">{t({ en: 'To the shelf', ru: 'К полке' })}</Link> : null
-  return null
+  const place = GAMES[id]
+  return place ? <Link className="btn" to={place}>{t({ en: 'Play', ru: 'Играть' })}</Link> : null
 }

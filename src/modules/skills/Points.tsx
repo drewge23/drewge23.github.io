@@ -1,8 +1,14 @@
+import { lazy, useState } from 'react'
 import type { Point, Visibility } from '../../content/site'
 import { useList } from '../../core/content'
 import { useI18n } from '../../core/i18n'
 import { both, readBoth, useEditor, VISIBILITY } from '../../ui/Editor'
 import { badLink, Controls, DELETE, Empty, LINK, NEEDS_NAME, newId, outside, readLink, split, Toolbar, useOwner } from '../../ui/entries'
+import { Slot } from '../../games/Slot'
+
+const Rally = lazy(() => import('../../games/RallyGame'))
+/** This skill can be tried on the spot. */
+export const isBadminton = (p: Point) => /badminton/i.test(p.name.en)
 
 /** A list of points, each with a brief description. */
 export function Points() {
@@ -10,6 +16,7 @@ export function Points() {
   const owner = useOwner()
   const { items, put, remove } = useList('skills')
   const edit = useEditor()
+  const [court, setCourt] = useState(false)
   const open = (p?: Point) =>
     edit({
       title: p?.name ?? { en: 'Add a point', ru: 'Добавить пункт' },
@@ -33,6 +40,9 @@ export function Points() {
               <div className={p.visible === 'private' || p.draft ? 'secret' : ''}>
                 <h3 className="name">{p.url ? <a href={p.url} {...outside}>{t(p.name)}</a> : t(p.name)}</h3>
                 {t(p.text) ? <p className="prose">{t(p.text)}</p> : owner && <p className="hint">{t({ en: 'No description yet.', ru: 'Описания пока нет.' })}</p>}
+                {isBadminton(p) && (court
+                  ? <Slot><Rally /></Slot>
+                  : <button className="btn start" onClick={() => setCourt(true)}>{t({ en: 'Play a rally with me', ru: 'Сыграть со мной' })}</button>)}
                 <Controls item={p} name={t(p.name)} put={put} edit={() => open(p)} />
               </div>
             </li>

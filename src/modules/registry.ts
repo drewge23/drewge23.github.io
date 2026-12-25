@@ -44,9 +44,9 @@ const MINE: Module[] = import.meta.env.DEV ? [
 
 export const MODULES: Module[] = [
   { id: 'overview', path: '/', color: yellow, cursor: 'arrow', access: 'public', label: { en: 'Overview', ru: 'Обзор' }, Page: Overview },
-  { id: 'practice', path: '/exercises', color: orange, cursor: 'ball', access: 'public', label: { en: 'Exercises & books', ru: 'Упражнения и книги' }, Page: Practice, empty: (c) => !c.exercises.length && !c.books.length },
+  { id: 'practice', path: '/exercises', color: orange, cursor: 'ball', access: 'public', label: { en: 'Exercises & books', ru: 'Упражнения и книги' }, Page: Practice },
   { id: 'mindfulness', path: '/mindfulness', color: blue, cursor: 'arrow', access: 'public', label: { en: 'Mindfulness group', ru: 'Группа осознанности' }, short: { en: 'Mindfulness', ru: 'Осознанность' }, Page: Mindfulness, empty: (c) => !c.meetings.length },
-  { id: 'poems', path: '/poems', color: purple, cursor: 'ball', access: 'public', label: { en: 'Poems', ru: 'Стихи' }, langs: ['ru'], Page: Poems, empty: (c) => !c.poems.length },
+  { id: 'poems', path: '/poems', color: purple, cursor: 'ball', access: 'public', label: { en: 'Poems', ru: 'Стихи' }, Page: Poems },
   { id: 'about', path: '/about', color: pink, cursor: 'arrow', access: 'public', label: { en: 'About me', ru: 'Обо мне' }, Page: About, empty: (c) => ![c.work, c.education, c.records, c.other, c.volunteering, c.photos].some((l) => l.length) },
   { id: 'achievements', path: '/achievements', color: mint, cursor: 'ball', access: 'public', label: { en: 'Achievements', ru: 'Достижения' }, Page: Achievements },
   ...MINE,

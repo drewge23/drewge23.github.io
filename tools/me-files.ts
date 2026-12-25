@@ -64,7 +64,7 @@ function write(file: string, data: string | Buffer) {
   renameSync(file + '.tmp', file)
 }
 
-export function meFiles(privateDir?: string): Plugin {
+export function meFiles(privateDir?: string, home?: string): Plugin {
   let root = process.cwd()
   let dev = false
   const publicFile = () => path.join(root, 'content/public.json')
@@ -167,7 +167,7 @@ export function meFiles(privateDir?: string): Plugin {
     name: 'me-files',
     config: () => ({ server: { watch: { ignored: ['**/content/**/*.json*', '**/private/**'] } } }),
     configResolved(c) {
-      root = c.root
+      root = home ?? c.root
       dev = c.command === 'serve'
     },
     configureServer(server) {

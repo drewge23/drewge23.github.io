@@ -1,7 +1,15 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type MouseEvent } from 'react'
 import { useContent } from '../core/content'
 import { go, usePath } from '../core/router'
 import { useOwner } from './entries'
+
+/** For links with href="/#booking": goes there without loading the page anew. */
+export function toBooking(e: MouseEvent) {
+  if (e.metaKey || e.ctrlKey || e.shiftKey) return
+  e.preventDefault()
+  if (location.pathname !== '/') go('/')
+  requestAnimationFrame(() => document.getElementById('booking')?.scrollIntoView())
+}
 
 /** Always at hand for visitors, on every tab; steps aside once the booking frame is on the screen. */
 export function BookLink() {
@@ -20,16 +28,6 @@ export function BookLink() {
   }, [show, path])
   if (!show || there) return null
   return (
-    <a
-      className="btn book-link" href="/#booking"
-      onClick={(e) => {
-        if (e.metaKey || e.ctrlKey || e.shiftKey) return
-        e.preventDefault()
-        if (path !== '/') go('/')
-        requestAnimationFrame(() => document.getElementById('booking')?.scrollIntoView())
-      }}
-    >
-      {text('booking.title').replace(/[[\]]/g, '')}
-    </a>
+    <a className="btn book-link" href="/#booking" onClick={toBooking}>{text('booking.title').replace(/[[\]]/g, '')}</a>
   )
 }

@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { lazy, useState, type ReactNode } from 'react'
 import type { Photo, Story, TextId, Visibility } from '../../content/site'
 import { useContent, useList } from '../../core/content'
 import { useI18n, type L } from '../../core/i18n'
@@ -7,13 +7,20 @@ import { both, readBoth, useEditor, VISIBILITY, type Field } from '../../ui/Edit
 import { badLink, Controls, DELETE, Empty, LINK, NEEDS_NAME, newId, outside, readLink, split, useOwner } from '../../ui/entries'
 import { iconSvg } from '../../ui/icons'
 import { Adder, Gallery, YEARS } from '../photos/Photos'
+import { flagOf, flagsIn } from '../../games/earth.ts'
 import { arrange, neat } from './years'
+import { Slot } from '../../games/Slot'
+
+const Run = lazy(() => import('../../games/RunGame'))
+const Globe = lazy(() => import('../../games/GlobeGame'))
 
 type StoryList = 'work' | 'education' | 'records' | 'volunteering' | 'other'
 type Kind = StoryList | 'photos'
 const COLOR: Record<Kind, string> = {
   work: 'var(--blue)', education: 'var(--yellow)', records: 'var(--pink)', volunteering: 'var(--orange)', other: 'var(--purple)', photos: 'var(--mint)',
 }
+/** The same colours for the canvas, which doesn't know CSS variables. */
+const GAME_COLOR: Record<StoryList, string> = { work: '#4D6BFE', education: '#FFD23F', records: '#FF5FA2', volunteering: '#FF7A45', other: '#B38CFF' }
 const STORIES: { list: StoryList; add: L; name: L }[] = [
   { list: 'work', add: { en: 'Add a job', ru: 'Добавить работу' }, name: { en: 'What you did', ru: 'Кем или чем занимался' } },
   { list: 'education', add: { en: 'Add a place of study', ru: 'Добавить учёбу' }, name: { en: 'Subject', ru: 'Предмет' } },
@@ -33,6 +40,7 @@ export function About() {
   const { t } = useI18n()
   const { text, photos } = useContent()
   const owner = useOwner()
+  const [globe, setGlobe] = useState(false)
   const edit = useEditor()
   const lists = {
     work: useList('work'), education: useList('education'), records: useList('records'), volunteering: useList('volunteering'), other: useList('other'),
@@ -88,10 +96,19 @@ export function About() {
   }
   const pictures = [...groups].map(([years, items]): Row => ({ key: 'photos ' + years, kind: 'photos', years, secret: false, body: <Gallery items={items} all={inOrder} /> }))
 
+  /** A translation without the flags borrows them from the English text. */
+  const withFlags = (x: L) => (flagsIn(t(x)).length ? t(x) : [t(x), ...flagsIn(x.en).map(flagOf)].join(' '))
   const { dated, undated } = arrange([...stories, ...pictures])
+  const neatNow = (years: string) => neat(years, t({ en: 'now', ru: 'сейчас', he: 'היום' }))
+  const all = STORIES.flatMap(({ list }) => lists[list].items.map((s) => ({ ...s, list })))
+  const cards = arrange(all).dated.reverse().map((s) => ({
+    title: t(s.title), years: neatNow(s.years), color: GAME_COLOR[s.list], scene: s.list, kind: text(titleOf(s.list)), place: t(s.place), text: t(s.text),
+  }))
+  const sorted = arrange(all)
+  const trips = [...sorted.dated, ...sorted.undated].map((s) => ({ id: s.id, title: withFlags(s.title), place: withFlags(s.place), years: neatNow(s.years) }))
   const row = (r: Row) => (
     <li key={r.key}>
-      {r.years && <b>{neat(r.years, t({ en: 'now', ru: 'сейчас', he: 'היום' }))}</b>}
+      {r.years && <b>{neatNow(r.years)}</b>}
       <i aria-hidden="true" style={{ background: COLOR[r.kind] }} />
       <div className={r.secret ? 'secret' : ''}>
         <span className="tag" style={{ background: COLOR[r.kind] }}>{text(titleOf(r.kind))}</span>
@@ -119,11 +136,32 @@ export function About() {
         </section>
       )}
       <Empty show={!dated.length && !undated.length} />
+      {cards.length > 1 && (
+        <section className="part" aria-labelledby="run-h">
+          <div>
+            <h2 id="run-h"><Text id="run.title" /></h2>
+            <p><Text id="run.lead" area /></p>
+          </div>
+          <Slot><Run cards={cards} /></Slot>
+        </section>
+      )}
       {dated.length > 0 && <div className="box"><ol className="path">{dated.map(row)}</ol></div>}
       {undated.length > 0 && (
         <section className="part" aria-labelledby="undated-h">
           <h2 id="undated-h"><Text id="about.undated" /></h2>
           <div className="box"><ul className="path loose">{undated.map(row)}</ul></div>
+        </section>
+      )}
+      {trips.some((x) => flagsIn(x.title + x.place).length) && (
+        <section className="part" aria-labelledby="globe-h">
+          <div>
+            <h2 id="globe-h"><Text id="globe.title" /></h2>
+            <p><Text id="globe.lead" area /></p>
+            {owner && <p className="hint">{t({ en: 'A flag emoji in a title, a place or a photo caption puts that country on the globe.', ru: 'Флажок-эмодзи в названии, месте или подписи к фото добавляет страну на глобус.' })}</p>}
+          </div>
+          {globe
+            ? <Slot><Globe trips={trips} photos={photos} /></Slot>
+            : <button className="btn save start" onClick={() => setGlobe(true)}>{t({ en: 'Open the globe', ru: 'Открыть глобус' })}</button>}
         </section>
       )}
     </>

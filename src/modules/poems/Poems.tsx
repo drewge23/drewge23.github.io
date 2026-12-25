@@ -1,16 +1,21 @@
-import { useState } from 'react'
+import { lazy, useState } from 'react'
 import type { Poem, Visibility } from '../../content/site'
 import { useContent } from '../../core/content'
+import { useI18n } from '../../core/i18n'
 import { useSession } from '../../core/session'
 import { useProgress } from '../../core/progress'
 import { Pencil, Title } from '../../ui/bits'
 import { useEditor, VISIBILITY } from '../../ui/Editor'
+import { Slot } from '../../games/Slot'
 
-/** This tab exists in Russian only, so its labels do too. */
+const Magnets = lazy(() => import('../../games/Magnets'))
+
+/** The poems are in Russian, so their labels are too; the word magnets below speak every language. */
 const ru = (s: string) => ({ en: s, ru: s })
 const nameOf = (p: Poem) => p.title || p.text.trim().split('\n')[0].replace(/[\s.,;:—–-]+$/, '') + '…'
 
 export function Poems() {
+  const { lang, setLang, t } = useI18n()
   const { role } = useSession()
   const { say } = useProgress()
   const { poems, update } = useContent()
@@ -53,8 +58,14 @@ export function Poems() {
     <>
       <Title id="poems.title" fill="var(--purple)" />
       {owner && <button className="btn save start" onClick={() => open()}>Добавить стихотворение +</button>}
-      {!poem && <p className="note">Стихов пока нет. Пока их нет, гости эту вкладку не видят.</p>}
-      {poem && (
+      {!poem && owner && <p className="note">Стихов пока нет. Гости видят здесь только магниты со словами.</p>}
+      {poem && lang !== 'ru' && !owner && (
+        <div className="box soon">
+          <p>{t({ en: 'My poems are in Russian.', ru: '' })}</p>
+          <button className="btn" onClick={() => setLang('ru')}>{t({ en: 'Read them in Russian', ru: '' })}</button>
+        </div>
+      )}
+      {poem && (lang === 'ru' || owner) && (
         <div className={'poems' + (poems.length > 1 ? '' : ' single')}>
           {poems.length > 1 && (
             <ul className="contents" aria-label="Все стихи">
@@ -76,6 +87,7 @@ export function Poems() {
           </article>
         </div>
       )}
+      <Slot><Magnets poems={poems.map((p) => p.text)} /></Slot>
     </>
   )
 }

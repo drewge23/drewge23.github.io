@@ -49,3 +49,13 @@ the top of `Booking.tsx` and `MyWeek.tsx`; if Google changes its layout, adjust 
 - **Achievements for visitors:** `src/modules/achievements/data.ts`; their names are texts, editable in "Me" mode. Progress stays in
   the visitor's browser. Things that happen away from the site (a session, a subscription) are ticked by the visitor.
 - **Cursors:** each tab in the registry has `cursor: 'arrow'` or `'ball'` (changes colour); both have an echo; see `src/ui/cursors.tsx`.
+
+## Games
+Six small games, all in `src/games` (rules in the `.ts` files, what you see in the `.tsx` files, tests in `tools/games.test.ts`). They load only on their own tab and use no libraries.
+
+- **Badminton** opens from the skill whose English name contains "Badminton".
+- **The run** in About me builds its platforms from everything on the timeline that has a year.
+- **The globe** shows every country whose flag emoji is in a title, a place or a photo caption in About me. The map is drawn by hand in `earth.ts`.
+- **Hold the board** follows chess rules; prices and waves are at the top of `defense.ts`.
+- **Word magnets** use the words in `words.ts`, plus words from published poems in Russian.
+- **Loose shapes** can be dragged, thrown and piled up on every tab.
