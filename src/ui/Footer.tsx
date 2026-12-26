@@ -1,11 +1,12 @@
-import type { Contact, Visibility } from '../content/site'
+import { TEXTS, type Contact, type Visibility } from '../content/site'
 import { useContent } from '../core/content'
 import { useI18n } from '../core/i18n'
 import { useProgress } from '../core/progress'
 import { useSession } from '../core/session'
 import { toLink } from '../modules/overview/link'
-import { Text } from './bits'
+import { Pencil, Text } from './bits'
 import { useEditor, VISIBILITY } from './Editor'
+import { useOwner } from './entries'
 
 const ICONS: Record<string, string> = {
   telegram: 'M3 15L29 4l-5 23-8-6-5 5-1-8 14-11L8 17z',
@@ -17,7 +18,7 @@ const ICONS: Record<string, string> = {
 }
 const LINK_ICON = 'M13 19l6-6M14 9l4-4a6 6 0 019 9l-4 4M18 23l-4 4a6 6 0 01-9-9l4-4'
 
-/** At the bottom of every tab: where to find Andrei. */
+/** At the bottom of the overview: where to find Andrei, and how much helping there has been. */
 export function Footer() {
   const { t } = useI18n()
   const { role } = useSession()
@@ -25,7 +26,6 @@ export function Footer() {
   const { contacts, update } = useContent()
   const edit = useEditor()
   const owner = role === 'owner'
-  if (!contacts.length && !owner) return null
 
   const open = (c: Contact, isNew = false) =>
     edit({
@@ -55,7 +55,7 @@ export function Footer() {
     })
 
   return (
-    <footer className="foot"><section aria-labelledby="contacts-h">
+    <footer className="foot">{(contacts.length > 0 || owner) && <section aria-labelledby="contacts-h">
       <h2 id="contacts-h"><Text id="overview.contacts" /></h2>
       <ul className="contacts">
         {contacts.map((c) => {
@@ -83,6 +83,36 @@ export function Footer() {
           </li>
         )}
       </ul>
-    </section></footer>
+    </section>}<Helped /></footer>
+  )
+}
+
+const COUNTS = ['helped.people', 'helped.hours'] as const
+/** Two numbers Andrei types in. A visitor sees only the ones that are filled in. */
+function Helped() {
+  const { t } = useI18n()
+  const { text, update } = useContent()
+  const owner = useOwner()
+  const edit = useEditor()
+  const shown = COUNTS.filter((id) => owner || text(`${id}.number`))
+  if (!shown.length) return null
+  const open = () =>
+    edit({
+      title: { en: 'People and hours', ru: 'Люди и часы' },
+      values: { people: text('helped.people.number'), hours: text('helped.hours.number') },
+      fields: () => [
+        { key: 'people', label: TEXTS['helped.people'], hint: { en: 'A number, or something like 100+. Empty = visitors don’t see it.', ru: 'Число или, например, 100+. Если пусто, гости этого не видят.' } },
+        { key: 'hours', label: TEXTS['helped.hours'] },
+      ],
+      onSave: (v) => {
+        const same = (s: string) => ({ en: s.trim(), ru: s.trim() })
+        update((c) => ({ texts: { ...c.texts, 'helped.people.number': same(v.people), 'helped.hours.number': same(v.hours) } }))
+      },
+    })
+  return (
+    <dl className="helped">
+      {shown.map((id) => <div key={id}><dt>{text(id)}</dt><dd>{text(`${id}.number`) || '…'}</dd></div>)}
+      {owner && <Pencil label={t({ en: 'the numbers', ru: 'числа' })} onClick={open} />}
+    </dl>
   )
 }

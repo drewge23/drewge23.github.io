@@ -28,7 +28,7 @@ Git keeps history: something published once stays in the repository's history ev
 ## Your book
 Poems, “My book”: visitors see it once there is a link to the file. GitHub refuses files over 100 MB in the site itself, so either
 make the PDF smaller and put it in `public/uploads/` (link: `/uploads/name.pdf`), or attach the big one to a release of the
-repository on GitHub and paste that link.
+repository on GitHub and paste that link. A Google Drive link works too. The button opens the link in a new tab.
 
 ## Calendar
 Two Google frames on the main page, both set with **Calendar settings** in "Me" mode:
@@ -51,18 +51,21 @@ the top of `Booking.tsx` and `MyWeek.tsx`; if Google changes its layout, adjust 
 - **A new content list:** add it to `Content`, `START` and `forVisitor` in `src/core/content.tsx`, and in `tools/me-files.ts` to
   `LISTS` (can be published) or `NEVER` (always private). `useList('name')` gives add, change, delete and undo.
 - **A new kind of exercise:** add a player in `src/modules/exercises/players.tsx` and a kind in `Exercises.tsx`.
+- **Tags on “Exercises & books”:** `src/modules/practice/groups.ts`. Each tag has its own address (`/exercises#math`). An exercise is shown under the tag chosen in its edit window; games are listed per tag in `Practice.tsx`. Visitors don't see empty tags.
+- **People helped, hours:** press the pencil under “Find me” on the overview. Visitors see a number once it is filled in.
 - **Achievements for visitors:** `src/modules/achievements/data.ts`; their names are texts, editable in "Me" mode. Progress stays in
   the visitor's browser. Things that happen away from the site (a session, a subscription) are ticked by the visitor.
 - **Cursors:** each tab in the registry has `cursor: 'arrow'` or `'ball'` (changes colour); both have an echo; see `src/ui/cursors.tsx`.
 
 ## Games
-Five small games, mate in one, a breathing garden, a terminal and a sparrow, all in `src/games` (rules in the `.ts` files, what you see in the `.tsx` files, tests in `tools/games.test.ts` and `tools/chess.test.ts`). The games load only on their own tab and use no libraries.
+Small games, chess puzzles, a breathing garden, a terminal and a sparrow, all in `src/games` (rules in the `.ts` files, what you see in the `.tsx` files, tests in `tools/games.test.ts`, `chess.test.ts`, `math.test.ts` and `words.test.ts`). The games load only on their own tab and use no libraries.
 
-- **Mate in one:** in “Me” mode press the pencil under the board and paste positions in FEN, one per line, with `| a few words` after it if you like. Practice positions fill the list up to six.
+- **Mate in two and three:** in “Me” mode press the pencil under the board and paste positions in FEN, one per line, with `| a few words` after it if you like. Each is checked to be a forced mate in two or three. Practice positions (`PRACTICE` in `chess.ts`) fill the list up to ten.
+- **Make 24, The last stone:** `four.ts` and `nim.ts`. The site makes mistakes in The last stone until it is beaten once.
 - **Sparrow:** comes after 25 seconds without a move (`QUIET` in `Sparrow.tsx`) and leaves when the visitor scrolls or types. `sparrow` in the terminal (Overview, under Development) calls it at once, or sends it away if it is there. Solved positions, the garden and the sparrow's trust are kept in the visitor's browser.
 
 - **Badminton** opens from the skill whose English name contains "Badminton".
 - **The globe** shows every country whose flag emoji is in a title, a place or a photo caption in About me. In “Me” mode, open the globe and choose a country to add pictures from it; without a year they are shown only there. The map is drawn by hand in `earth.ts`.
 - **Hold the board** follows chess rules; prices and waves are at the top of `defense.ts`.
-- **Word magnets** use the words in `words.ts`, plus words from published poems in Russian.
+- **Word magnets** use the words in `words.ts`, plus words from published poems in Russian. The beginnings with gaps are `STARTS` in the same file.
 - **Loose shapes** can be dragged, thrown and piled up on every tab.

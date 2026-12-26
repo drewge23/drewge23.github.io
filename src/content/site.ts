@@ -16,6 +16,11 @@ export const TEXTS = {
   /** Empty = visitors don't see the block. */
   'overview.about': { en: '', ru: '' },
   'overview.contacts': { en: 'Find me', ru: 'Где меня найти' },
+  'helped.people': { en: 'People helped', ru: 'Скольким помог' },
+  'helped.hours': { en: 'Hours spent helping people', ru: 'Часов помощи людям' },
+  /** Empty = visitors don't see the number. */
+  'helped.people.number': { en: '', ru: '' },
+  'helped.hours.number': { en: '', ru: '' },
   'overview.reviews': { en: 'What students say', ru: 'Что говорят ученики' },
   'calendar.title': { en: 'My week ahead', ru: 'Моя неделя' },
   'booking.title': { en: 'Book a free meeting', ru: 'Записаться на бесплатную встречу' },
@@ -38,7 +43,7 @@ export const TEXTS = {
   'other.title': { en: 'Other', ru: 'Другое' },
   'education.title': { en: 'Education', ru: 'Образование' },
   'books.title': { en: 'Books I recommend', ru: 'Книги, которые я советую' },
-  'books.lead': { en: 'Take one off the shelf.', ru: 'Возьми любую с полки.' },
+  'books.lead': { en: 'Take any from the pile.', ru: 'Бери любую из стопки.' },
   'photos.title': { en: 'Photos', ru: 'Фотографии' },
   'volunteering.title': { en: 'Volunteering and animals', ru: 'Волонтёрство и животные' },
   'volunteering.people': { en: 'With people', ru: 'С людьми' },
@@ -56,7 +61,7 @@ export const TEXTS = {
   'achievement.group': { en: 'Part of the circle', ru: 'Свой в кругу' },
   'achievement.group.how': { en: 'Join the mindfulness group.', ru: 'Присоединиться к группе осознанности.' },
   'achievement.book': { en: 'Bookworm', ru: 'Книжный червь' },
-  'achievement.book.how': { en: 'Read a book from my shelf.', ru: 'Прочитать книгу с моей полки.' },
+  'achievement.book.how': { en: 'Read a book from my pile.', ru: 'Прочитать книгу из моей стопки.' },
   'achievement.shapes': { en: 'Nothing left standing', ru: 'Всё сдвинуто' },
   'achievement.shapes.how': { en: 'Poke all eight loose shapes in the background.', ru: 'Ткнуть все восемь фигур на фоне.' },
   'achievement.stack': { en: 'Balancing act', ru: 'Равновесие' },
@@ -70,17 +75,23 @@ export const TEXTS = {
   'achievement.poem': { en: 'Fridge poet', ru: 'Поэт у холодильника' },
   'achievement.poem.how': { en: 'Put together a poem of five words or more and save it.', ru: 'Сложить стихотворение хотя бы из пяти слов и сохранить его.' },
   'achievement.mate': { en: 'Checkmate', ru: 'Шах и мат' },
-  'achievement.mate.how': { en: 'Find mate in one in three positions.', ru: 'Найти мат в один ход в трёх позициях.' },
+  'achievement.mate.how': { en: 'Solve three mates in two or three moves.', ru: 'Решить три задачи на мат в два или три хода.' },
+  'achievement.math': { en: 'Quick with numbers', ru: 'С числами на ты' },
+  'achievement.math.how': { en: 'Make 24 out of five different sets of numbers.', ru: 'Собрать 24 из пяти разных наборов чисел.' },
   'achievement.garden': { en: 'Green fingers', ru: 'Садовник' },
   'achievement.garden.how': { en: 'Grow three plants in the breathing garden.', ru: 'Вырастить три растения в саду дыхания.' },
   'achievement.feed': { en: 'Trusted by a sparrow', ru: 'Свой для воробья' },
   'achievement.feed.how': { en: 'Feed the sparrow five times. It comes when nothing has moved for a while.', ru: 'Покормить воробья пять раз. Он прилетает, когда долго ничего не движется.' },
   'achievement.coffee': { en: 'Barista', ru: 'Бариста' },
   'achievement.coffee.how': { en: 'Get a hot drink out of the terminal under my skills. The help won’t tell you how.', ru: 'Добыть горячий напиток в терминале среди моих навыков. Справка не подскажет.' },
-  'mate.title': { en: 'Mate in one', ru: 'Мат в один ход' },
-  'mate.lead': { en: 'One move is enough. Find it.', ru: 'Хватит одного хода. Найди его.' },
+  'mate.title': { en: 'Mate in two and three', ru: 'Мат в два и в три хода' },
+  'mate.lead': { en: 'I answer as stubbornly as I can. And a pawn doesn’t have to become a queen.', ru: 'Я защищаюсь до последнего. И пешке не обязательно становиться ферзём.' },
   /** One position per line, see `readList` in games/chess.ts. */
   'mate.positions': { en: '', ru: '' },
+  'four.title': { en: 'Make 24', ru: 'Собери 24' },
+  'four.lead': { en: 'Four numbers, each used once. Press a number, a sign, then another number.', ru: 'Четыре числа, каждое по одному разу. Нажми число, знак и ещё одно число.' },
+  'nim.title': { en: 'The last stone', ru: 'Последний камень' },
+  'nim.lead': { en: 'Take any number of stones from one row. Whoever takes the very last one wins.', ru: 'Бери сколько хочешь камней, но из одного ряда. Кто взял самый последний, тот выиграл.' },
   'garden.title': { en: 'Breathing garden', ru: 'Сад дыхания' },
   'garden.lead': { en: 'Breathe with the circle for about a minute, and a plant grows. The garden stays in this browser.', ru: 'Подыши вместе с кругом около минуты, и вырастет растение. Сад хранится в этом браузере.' },
   'globe.title': { en: 'On the map', ru: 'На карте' },
@@ -88,7 +99,7 @@ export const TEXTS = {
   'defense.title': { en: 'Hold the board', ru: 'Удержи доску' },
   'defense.lead': { en: 'Tower defense by the rules of chess.', ru: 'Оборона башнями по шахматным правилам.' },
   'magnets.title': { en: 'Words on the fridge', ru: 'Слова на холодильнике' },
-  'magnets.lead': { en: 'Put together a poem of your own.', ru: 'Сложи своё стихотворение.' },
+  'magnets.lead': { en: 'Put together a poem of your own. No rhymes needed.', ru: 'Сложи своё стихотворение. Рифма не нужна.' },
 } satisfies Record<string, L>
 export type TextId = keyof typeof TEXTS
 
@@ -116,7 +127,10 @@ export type Poem = { id: string; title: string; text: string; date: string; visi
 export type Entry = { id: string; visible: Visibility; draft?: boolean }
 export type Meeting = Entry & { name: L; text: L; when: L; place: L; url: string | null }
 export type ExerciseKind = 'breath' | 'senses' | 'timer' | 'knight' | 'steps'
-export type Exercise = Entry & { kind: ExerciseKind; name: L; text: L; minutes: number }
+/** The tags of the "Exercises & books" tab. */
+export type Group = 'chess' | 'math' | 'mind' | 'body' | 'books'
+/** Without a `group` it is shown where its kind belongs. */
+export type Exercise = Entry & { kind: ExerciseKind; name: L; text: L; minutes: number; group?: Group }
 /** A skill. */
 export type Point = Entry & { name: L; text: L; url: string | null }
 /**

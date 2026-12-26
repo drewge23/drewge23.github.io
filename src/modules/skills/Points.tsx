@@ -2,6 +2,7 @@ import { lazy, useState } from 'react'
 import type { Point, Visibility } from '../../content/site'
 import { useList } from '../../core/content'
 import { useI18n } from '../../core/i18n'
+import { Link } from '../../core/router'
 import { both, readBoth, useEditor, VISIBILITY } from '../../ui/Editor'
 import { badLink, Controls, DELETE, Empty, LINK, NEEDS_NAME, newId, outside, readLink, split, Toolbar, useOwner } from '../../ui/entries'
 import { Slot } from '../../games/Slot'
@@ -11,6 +12,8 @@ const Terminal = lazy(() => import('../../games/Terminal'))
 /** These skills can be tried on the spot. */
 const isDevelopment = (p: Point) => /develop/i.test(p.name.en)
 const isBadminton = (p: Point) => /badminton/i.test(p.name.en)
+/** And these have games of their own on the exercises tab. */
+const topicOf = (p: Point) => (/chess/i.test(p.name.en) ? 'chess' : /math/i.test(p.name.en) ? 'math' : null)
 
 /** A line break after a finished sentence becomes a space, so the lines fill the whole width. An empty line still starts a paragraph. */
 const flow = (s: string) => s.replace(/([.!?…,;:)])[ \t]*\n(?!\s*\n)[ \t]*/g, '$1 ')
@@ -45,7 +48,7 @@ export function Points() {
       {items.length > 0 && (
         <ul className="points">
           {items.map((p) => {
-            const play = isBadminton(p) || isDevelopment(p), full = owner || play || !!t(p.text), on = full && p.id === shownId
+            const play = isBadminton(p) || isDevelopment(p) || !!topicOf(p), full = owner || play || !!t(p.text), on = full && p.id === shownId
             return (
               <li key={p.id} className={(on ? 'on' : '') + (p.visible === 'private' || p.draft ? ' secret' : '')}>
                 <h3 className="name">
@@ -63,6 +66,7 @@ export function Points() {
                     {isDevelopment(p) && (terminal
                       ? <Slot><Terminal close={() => setTerminal(false)} /></Slot>
                       : <button className="btn" onClick={() => setTerminal(true)}>{t({ en: 'Open the terminal', ru: 'Открыть терминал' })}</button>)}
+                    {topicOf(p) && <Link className="btn" to={'/exercises#' + topicOf(p)}>{topicOf(p) === 'chess' ? t({ en: 'Chess puzzles and games', ru: 'Шахматные задачи и игры' }) : t({ en: 'Math games', ru: 'Игры с числами' })}</Link>}
                     <Controls item={p} name={t(p.name)} put={put} edit={() => open(p)} />
                   </div>
                 )}

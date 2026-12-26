@@ -52,7 +52,7 @@ export default function Terminal({ close }: { close: () => void }) {
       case 'contact': return list(shown.contacts.map((c) => <a href={c.url!} target="_blank" rel="noreferrer">{c.label}</a>))
       case 'play': return list([
         t({ en: 'home: badminton', ru: 'home: бадминтон' }),
-        t({ en: 'exercises: mate in one, hold the board', ru: 'exercises: мат в один ход, удержи доску' }),
+        t({ en: 'exercises: mate in two and three, hold the board, make 24, the last stone', ru: 'exercises: мат в два и в три хода, удержи доску, собери 24, последний камень' }),
         t({ en: 'mindfulness: the breathing garden', ru: 'mindfulness: сад дыхания' }),
         t({ en: 'poems: words on the fridge', ru: 'poems: слова на холодильнике' }),
         t({ en: 'about: the globe', ru: 'about: глобус' }),

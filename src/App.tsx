@@ -111,7 +111,7 @@ export function App() {
         <Sparrow />
       </div>
 
-      <Footer />
+      {path === '/' && <Footer />}
       <BookLink />
       <div className="toasts" role="status">
         {toast && (

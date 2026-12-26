@@ -53,7 +53,7 @@ export const MODULES: Module[] = [
 ]
 /** Old addresses, so links to them keep working. */
 export const MOVED: Record<string, string> = {
-  '/skills': '/', '/levels': '/achievements', '/books': '/exercises',
+  '/skills': '/', '/levels': '/achievements', '/books': '/exercises#books',
   '/photos': '/about', '/education': '/about', '/records': '/about', '/volunteering': '/about',
 }
 

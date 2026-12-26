@@ -27,7 +27,7 @@ export function callSparrow() {
 type Spot = { el: Element; share: number }
 /** Edges with text right above their beginning: it keeps to the other half, so as not to stand on the words. */
 const HALF = '.playfield, .screen, .bed, .door'
-const EDGES = `.box, .boxed, .plinth, .shelf button, ${HALF}`
+const EDGES = `.box, .boxed, .plinth, .pile li:first-child .spine, ${HALF}`
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms))
 
 /** Visits while the page is quiet, and sits on the edges of headings and boxes. Nothing runs between its moves, so it costs next to nothing. */

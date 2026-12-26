@@ -4,6 +4,7 @@ import { useContent, useList } from '../../core/content'
 import { useI18n } from '../../core/i18n'
 import { Link } from '../../core/router'
 import { Slot } from '../../games/Slot'
+import { groupOf } from '../practice/groups'
 import { Text, Title } from '../../ui/bits'
 import { both, readBoth, useEditor, VISIBILITY } from '../../ui/Editor'
 import { badLink, Controls, DELETE, Empty, LINK, NEEDS_NAME, newId, outside, readLink, split, Toolbar } from '../../ui/entries'
@@ -12,7 +13,7 @@ const Garden = lazy(() => import('../../games/GardenGame'))
 
 export function Mindfulness() {
   const { t } = useI18n()
-  const { exercises } = useContent()
+  const breathing = useContent().exercises.find((e) => e.kind === 'breath')
   const { items, put, remove } = useList('meetings')
   const edit = useEditor()
 
@@ -51,7 +52,7 @@ export function Mindfulness() {
             )}
             <div className="toolbar">
               {m.url && <a className="btn save" href={m.url} {...outside}>{t({ en: 'Join', ru: 'Присоединиться' })}</a>}
-              {exercises.some((e) => e.kind === 'breath') && <Link className="btn" to="/exercises">{t({ en: 'Try a breathing exercise', ru: 'Попробовать дыхание' })}</Link>}
+              {breathing && <Link className="btn" to={'/exercises#' + groupOf(breathing)}>{t({ en: 'Try a breathing exercise', ru: 'Попробовать дыхание' })}</Link>}
             </div>
             <Controls item={m} name={t(m.name)} put={put} edit={() => open(m)} />
           </div>

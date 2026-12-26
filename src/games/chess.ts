@@ -95,7 +95,38 @@ export function moves(p: Position): Move[] {
   return out.filter((m) => !inCheck({ ...play(p, m), white: p.white }))
 }
 export const isMate = (p: Position) => inCheck(p) && !moves(p).length
-export const mates = (p: Position) => moves(p).filter((m) => isMate(play(p, m)))
+
+/** Checks first: forced mates are mostly made of them, so the search ends sooner. */
+const eager = (p: Position) =>
+  moves(p).map((m) => ({ m, next: play(p, m) })).map((x) => ({ ...x, check: inCheck(x.next) })).sort((a, b) => Number(b.check) - Number(a.check))
+
+/** Can the side to move force mate in at most `n` moves? */
+export const forces = (p: Position, n: number): boolean =>
+  eager(p).some(({ next, check }) => (n > 1 || check) && holds(next, n - 1))
+/** After a move of the winning side: does every answer still end in mate within `n` more moves? */
+export function holds(after: Position, n: number): boolean {
+  const all = moves(after)
+  if (!all.length) return inCheck(after)
+  return n > 0 && all.every((m) => forces(play(after, m), n))
+}
+/** First moves that force mate in at most `n`. */
+export const keys = (p: Position, n: number) => moves(p).filter((m) => holds(play(p, m), n - 1))
+/** In how many moves the side to move can force mate; 0 = not within `most`. */
+export function depth(p: Position, most = 3): number {
+  for (let n = 1; n <= most; n++) if (forces(p, n)) return n
+  return 0
+}
+/** The answer that holds out longest, or gets away from mate within `n` moves altogether. */
+export function defend(after: Position, n: number): Move | null {
+  const all = moves(after)
+  const free = all.find((m) => !forces(play(after, m), n))
+  if (free) return free
+  for (let k = n - 1; k > 0; k--) {
+    const long = all.find((m) => !forces(play(after, m), k))
+    if (long) return long
+  }
+  return all[0] ?? null
+}
 
 /** Why a move is not mate, with the answer that spoils it. */
 export function answer(after: Position): { why: 'quiet' | 'stalemate' | 'runs' | 'takes' | 'blocks'; at: string } {
@@ -113,19 +144,22 @@ export const readList = (text: string): Puzzle[] =>
     const [fen, ...note] = l.split('|')
     return { fen: fen.trim(), note: note.join('|').trim() }
   })
-export const isPuzzle = ({ fen }: Puzzle) => {
-  const p = readFen(fen)
-  return !!p && mates(p).length > 0
+/** 2 or 3 = mate can be forced in that many moves, and not sooner. */
+export const puzzleDepth = ({ fen }: Puzzle) => {
+  const p = readFen(fen), n = p ? depth(p) : 0
+  return n > 1 ? n : 0
 }
 
-/** Well-known textbook patterns, for as long as there are few positions from Andrei's own games. */
-export const PRACTICE = [
-  '6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1',
-  '6rk/6pp/8/6N1/8/8/6PP/6K1 w - - 0 1',
-  '7k/8/5K2/8/8/8/8/6Q1 w - - 0 1',
-  'rnbqkbnr/pppp1ppp/8/4p3/6P1/5P2/PPPPP2P/RNBQKBNR b KQkq - 0 2',
-  '2kr4/3p4/8/8/5B2/8/4B3/6K1 w - - 0 1',
-  '7k/R7/5N2/8/8/8/8/6K1 w - - 0 1',
-  'r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4',
-  'k7/2P5/1K6/8/8/8/8/8 w - - 0 1',
+/** Well-known patterns and finishes, easier ones first. `n` = mate in how many moves; the first move is always the only one (see the tests). */
+export const PRACTICE: { fen: string; n: number; en?: string; ru?: string }[] = [
+  { fen: '5r1k/4Nppp/8/8/7Q/3R4/6PP/6K1 w - - 0 1', n: 2 },
+  { fen: 'r6k/6pp/7N/8/8/1Q6/6PP/6K1 w - - 0 1', n: 2 },
+  { fen: '8/k1P5/2K5/8/8/8/8/8 w - - 0 1', n: 2 },
+  { fen: '4kb1r/p2n1ppp/4q3/4p1B1/4P3/1Q6/PPP2PPP/2KR4 w k - 0 1', n: 2, en: 'Morphy at the opera, Paris 1858.', ru: 'Морфи в опере, Париж, 1858.' },
+  { fen: '8/R4P2/7k/8/5K2/8/8/8 w - - 0 1', n: 2 },
+  { fen: 'kbK5/pp6/1P6/8/8/8/8/R7 w - - 0 1', n: 2, en: 'A problem by Paul Morphy.', ru: 'Задача Пола Морфи.' },
+  { fen: 'r1bk2nr/p2p1pNp/n2B4/1p1NP2P/6P1/3P1Q2/P1P1K3/q5b1 w - - 0 1', n: 2, en: 'Anderssen against Kieseritzky, London 1851.', ru: 'Андерсен против Кизерицкого, Лондон, 1851.' },
+  { fen: 'r5k1/5Npp/8/8/2Q5/8/6PP/6K1 w - - 0 1', n: 3 },
+  { fen: 'rnb1kb1r/pp3ppp/2p5/4q3/4n3/3Q4/PPPB1PPP/2KR1BNR w kq - 0 1', n: 3, en: 'Réti against Tartakower, Vienna 1910.', ru: 'Рети против Тартаковера, Вена, 1910.' },
+  { fen: '1r4r1/pbpknp1p/1b3P2/8/8/B1PB1q2/P4PPP/3R2K1 w - - 0 1', n: 3, en: 'Anderssen against Dufresne, Berlin 1852.', ru: 'Андерсен против Дюфреня, Берлин, 1852.' },
 ]

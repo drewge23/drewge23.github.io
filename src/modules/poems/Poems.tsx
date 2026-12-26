@@ -11,7 +11,7 @@ import { Slot } from '../../games/Slot'
 
 const Magnets = lazy(() => import('../../games/Magnets'))
 
-/** The poems are in Russian, so their labels are too; the word magnets below speak every language. */
+/** The poems are in Russian, so their labels are too; the word magnets speak every language. */
 const ru = (s: string) => ({ en: s, ru: s })
 const nameOf = (p: Poem) => p.title || p.text.trim().split('\n')[0].replace(/[\s.,;:—–-]+$/, '') + '…'
 
@@ -58,6 +58,8 @@ export function Poems() {
   return (
     <>
       <Title id="poems.title" fill="var(--purple)" />
+      <Slot><Magnets poems={poems.map((p) => p.text)} /></Slot>
+      <OwnBook />
       {owner && <button className="btn save start" onClick={() => open()}>Добавить стихотворение +</button>}
       {!poem && owner && <p className="note">Стихов пока нет. Гости видят здесь только магниты со словами.</p>}
       {poem && lang !== 'ru' && !owner && (
@@ -88,8 +90,6 @@ export function Poems() {
           </article>
         </div>
       )}
-      <OwnBook />
-      <Slot><Magnets poems={poems.map((p) => p.text)} /></Slot>
     </>
   )
 }

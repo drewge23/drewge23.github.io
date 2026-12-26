@@ -7,7 +7,7 @@ import { both, readBoth, useEditor, VISIBILITY } from '../../ui/Editor'
 import { badLink, Controls, DELETE, Empty, LINK, NEEDS_NAME, newId, outside, readLink, split, Toolbar, useOwner } from '../../ui/entries'
 
 const COVERS = ['var(--pink)', 'var(--yellow)', 'var(--mint)', 'var(--purple)', 'var(--orange)', 'var(--white)']
-/** Same book, same look, wherever it stands on the shelf. */
+/** Same book, same look, wherever it lies in the pile. */
 const hash = (s: string) => [...s].reduce((n, c) => (n * 31 + c.charCodeAt(0)) >>> 0, 7)
 
 export function Books() {
@@ -16,7 +16,6 @@ export function Books() {
   const edit = useEditor()
   const owner = useOwner()
   const [openId, setOpenId] = useState<string | null>(null)
-  const book = items.find((b) => b.id === openId) ?? items[0]
 
   const open = (b?: Book) =>
     edit({
@@ -35,7 +34,7 @@ export function Books() {
       remove: b && { label: DELETE, run: () => remove(b, b.title) },
     })
 
-  if (!items.length && !owner) return null
+  const piles = Math.min(3, Math.ceil(items.length / 8)), high = Math.ceil(items.length / piles)
   return (
     <section className="part" aria-labelledby="books-h">
       <div>
@@ -44,29 +43,29 @@ export function Books() {
       </div>
       <Toolbar><button className="btn save" onClick={() => open()}>{t({ en: 'Add a book +', ru: 'Добавить книгу +' })}</button></Toolbar>
       <Empty show={!items.length} />
-      {book && (
-        <div className="library">
-          <ul className="shelf" aria-label={t({ en: 'Shelf', ru: 'Полка' })}>
-            {items.map((b, i) => (
-              <li key={b.id}>
-                <button
-                  aria-pressed={b === book}
-                  className={b.visible === 'private' || b.draft ? 'hidden-book' : ''}
-                  style={{ background: COVERS[i % COVERS.length], '--h': 208 + (hash(b.id) % 5) * 14 + 'px' } as CSSProperties}
-                  onClick={() => setOpenId(b.id)}
-                >
-                  <span>{t(b.title)}</span>
-                </button>
-              </li>
-            ))}
-          </ul>
-          <article className="box book" aria-live="polite">
-            <h3 className="name">{t(book.title)}</h3>
-            <p>{t(book.author)}</p>
-            {t(book.text) && <p className="prose">{t(book.text)}</p>}
-            {book.url && <a href={book.url} {...outside}>{t({ en: 'More about the book', ru: 'Подробнее о книге' })}</a>}
-            <Controls item={book} name={t(book.title)} put={put} edit={() => open(book)} />
-          </article>
+      {items.length > 0 && (
+        <div className="piles">
+          {Array.from({ length: piles }, (_, n) => (
+            <ul key={n} className="pile" aria-label={`${t({ en: 'Pile', ru: 'Стопка' })} ${n + 1}`}>
+              {items.slice(n * high, (n + 1) * high).map((b, i) => {
+                // most books are just a title: there is nothing to open then
+                const more = !!t(b.text) || !!b.url, can = more || owner, on = can && b.id === openId, h = hash(b.id)
+                const name = <><b>{t(b.title)}</b>{t(b.author) && <small>{t(b.author)}</small>}</>
+                return (
+                  <li key={b.id} className={b.visible === 'private' || b.draft ? 'hidden-book' : ''} style={{ '--cover': COVERS[(n * high + i) % COVERS.length], '--w': 88 + (h % 4) * 4 + '%', '--x': ((h >> 3) % 5) * 25 + '%' } as CSSProperties}>
+                    {can ? <button className="spine" aria-expanded={on} onClick={() => setOpenId(on ? null : b.id)}>{name}</button> : <div className="spine">{name}</div>}
+                    {on && (
+                      <div className="page">
+                        {t(b.text) && <p className="prose">{t(b.text)}</p>}
+                        {b.url && <a href={b.url} {...outside}>{t({ en: 'More about the book', ru: 'Подробнее о книге' })}</a>}
+                        <Controls item={b} name={t(b.title)} put={put} edit={() => open(b)} />
+                      </div>
+                    )}
+                  </li>
+                )
+              })}
+            </ul>
+          ))}
         </div>
       )}
     </section>

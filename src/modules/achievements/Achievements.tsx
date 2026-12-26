@@ -56,7 +56,7 @@ function Medal({ a, hidden }: { a: Achievement; hidden: boolean }) {
   )
 }
 
-const GAMES: Partial<Record<Achievement['id'], string>> = { rally: '/', globe: '/about', defense: '/exercises', poem: '/poems', mate: '/exercises', garden: '/mindfulness', coffee: '/' }
+const GAMES: Partial<Record<Achievement['id'], string>> = { rally: '/', globe: '/about', defense: '/exercises#chess', poem: '/poems', mate: '/exercises#chess', math: '/exercises#math', garden: '/mindfulness', coffee: '/' }
 
 /** Where to go to earn it. */
 function Way({ id }: { id: Achievement['id'] }) {
@@ -66,7 +66,7 @@ function Way({ id }: { id: Achievement['id'] }) {
   if (id === 'subscribe') return channels(shown).map((c) => <a key={c.id} className="btn" href={c.url!} {...outside}>{c.label}</a>)
   if (id === 'group') return shown.meetings.length ? <Link className="btn" to="/mindfulness">{t({ en: 'About the group', ru: 'О группе' })}</Link> : null
   if (id === 'first' || id === 'three') return shown.exercises.length ? <Link className="btn" to="/exercises">{t({ en: 'To the exercises', ru: 'К упражнениям' })}</Link> : null
-  if (id === 'book') return shown.books.length ? <Link className="btn" to="/exercises">{t({ en: 'To the shelf', ru: 'К полке' })}</Link> : null
+  if (id === 'book') return shown.books.length ? <Link className="btn" to="/exercises#books">{t({ en: 'To the books', ru: 'К книгам' })}</Link> : null
   const place = GAMES[id]
   return place ? <Link className="btn" to={place}>{t({ en: 'Play', ru: 'Играть' })}</Link> : null
 }

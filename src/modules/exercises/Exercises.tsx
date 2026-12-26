@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import type { Exercise, ExerciseKind, Visibility } from '../../content/site'
+import type { Exercise, ExerciseKind, Group, Visibility } from '../../content/site'
 import { useContent, useList } from '../../core/content'
 import { useI18n, type L } from '../../core/i18n'
 import { useProgress } from '../../core/progress'
@@ -7,6 +7,7 @@ import { Text } from '../../ui/bits'
 import { both, readBoth, useEditor, VISIBILITY } from '../../ui/Editor'
 import { Controls, DELETE, Empty, NEEDS_NAME, newId, split, Toolbar, useOwner } from '../../ui/entries'
 import { garden, grow } from '../../games/garden.ts'
+import { GROUPS, groupOf } from '../practice/groups'
 import { PLAYERS } from './players'
 
 const KINDS: { id: ExerciseKind; label: L; color: string }[] = [
@@ -17,11 +18,13 @@ const KINDS: { id: ExerciseKind; label: L; color: string }[] = [
   { id: 'knight', label: { en: 'Knight puzzle', ru: 'Ход конём' }, color: 'var(--purple)' },
 ]
 
-export function Exercises() {
+/** The exercises of one group. */
+export function Exercises({ group }: { group: Group }) {
   const { t } = useI18n()
   const { award, say } = useProgress()
   const { meetings } = useContent()
-  const { items, put, remove } = useList('exercises')
+  const { items: all, put, remove } = useList('exercises')
+  const items = all.filter((e) => groupOf(e) === group)
   const edit = useEditor()
   const owner = useOwner()
   const [openId, setOpenId] = useState<string | null>(null)
@@ -40,12 +43,13 @@ export function Exercises() {
   const open = (e?: Exercise) =>
     edit({
       title: e?.name ?? { en: 'Add an exercise', ru: 'Добавить упражнение' },
-      values: { ...split(e?.name, 'name'), ...split(e?.text, 'text'), kind: e?.kind ?? 'steps', minutes: String(e?.minutes ?? 0), visible: e?.visible ?? 'private' },
+      values: { ...split(e?.name, 'name'), ...split(e?.text, 'text'), kind: e?.kind ?? 'steps', minutes: String(e?.minutes ?? 0), group: e ? groupOf(e) : group, visible: e?.visible ?? 'private' },
       fields: (v) => [
         ...both('name', { en: 'Name', ru: 'Название' }),
         { key: 'kind', type: 'pick', label: { en: 'Kind', ru: 'Вид' }, options: KINDS },
         ...both('text', { en: 'Text', ru: 'Текст' }, 'area', v.kind === 'steps' ? { en: 'One step per line.', ru: 'Каждый шаг с новой строки.' } : undefined),
         ...(v.kind === 'steps' || v.kind === 'timer' ? [{ key: 'minutes', label: { en: 'Timer, minutes', ru: 'Таймер, минут' }, hint: { en: '0 = no timer.', ru: '0 = без таймера.' } }] : []),
+        { key: 'group', type: 'pick', label: { en: 'Tag', ru: 'Раздел' }, options: GROUPS.filter((g) => g.id !== 'books') },
         VISIBILITY,
       ],
       check: (v) => {
@@ -55,7 +59,11 @@ export function Exercises() {
         if (v.kind === 'steps' && !readBoth(v, 'text').en) return { en: 'Write at least one step.', ru: 'Нужен хотя бы один шаг.' }
         return null
       },
-      onSave: (v) => put({ id: e?.id ?? newId(), kind: v.kind as ExerciseKind, name: readBoth(v, 'name'), text: readBoth(v, 'text'), minutes: Number(v.minutes.replace(',', '.')), visible: v.visible as Visibility }),
+      onSave: (v) => {
+        put({ id: e?.id ?? newId(), kind: v.kind as ExerciseKind, name: readBoth(v, 'name'), text: readBoth(v, 'text'), minutes: Number(v.minutes.replace(',', '.')), group: v.group as Group, visible: v.visible as Visibility })
+        // it may have just moved to another tag
+        if (v.group !== group) location.hash = v.group
+      },
       remove: e && { label: DELETE, run: () => remove(e, e.name) },
     })
 
@@ -69,8 +77,8 @@ export function Exercises() {
       <Toolbar><button className="btn save" onClick={() => open()}>{t({ en: 'Add an exercise +', ru: 'Добавить упражнение +' })}</button></Toolbar>
       <Empty show={!items.length} />
       {item && Player && (
-        <div className="split">
-          <ul className="picker" aria-label={t({ en: 'All exercises', ru: 'Все упражнения' })}>
+        <div className={items.length > 1 ? 'split' : undefined}>
+          {items.length > 1 && <ul className="picker" aria-label={t({ en: 'All exercises', ru: 'Все упражнения' })}>
             {items.map((e) => (
               <li key={e.id}>
                 <button aria-pressed={e === item} style={{ '--tab': KINDS.find((k) => k.id === e.kind)!.color } as React.CSSProperties} onClick={() => setOpenId(e.id)}>
@@ -78,7 +86,7 @@ export function Exercises() {
                 </button>
               </li>
             ))}
-          </ul>
+          </ul>}
           <article className={'box exercise' + (item.visible === 'private' || item.draft ? ' secret' : '')}>
             <h3 className="name">{t(item.name)}</h3>
             {item.kind !== 'steps' && t(item.text) && <p className="prose">{t(item.text)}</p>}

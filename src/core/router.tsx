@@ -5,7 +5,7 @@ const notify = () => subs.forEach((f) => f())
 window.addEventListener('popstate', notify)
 
 export function go(path: string) {
-  if (path !== location.pathname) history.pushState(null, '', path)
+  if (path !== location.pathname + location.hash) history.pushState(null, '', path)
   window.scrollTo(0, 0)
   notify()
 }
@@ -15,6 +15,9 @@ export const usePath = () =>
     (f) => (subs.add(f), () => subs.delete(f)),
     () => location.pathname.replace(/\/+$/, '') || '/',
   )
+
+/** What follows # in the address, for tabs that show one part of themselves at a time. */
+export const useHash = () => useSyncExternalStore((f) => (subs.add(f), () => subs.delete(f)), () => location.hash.slice(1))
 
 export function Link({ to, onClick, ...rest }: { to: string } & AnchorHTMLAttributes<HTMLAnchorElement>) {
   const click = (e: MouseEvent<HTMLAnchorElement>) => {

@@ -1,32 +1,68 @@
-import { lazy } from 'react'
+import { lazy, useState, type CSSProperties, type ReactNode } from 'react'
+import type { Group, TextId } from '../../content/site'
+import { useContent } from '../../core/content'
+import { useI18n } from '../../core/i18n'
+import { useHash } from '../../core/router'
 import { Text, Title } from '../../ui/bits'
+import { useOwner } from '../../ui/entries'
+import { Slot } from '../../games/Slot'
 import { Books } from '../books/Books'
 import { Exercises } from '../exercises/Exercises'
-import { Slot } from '../../games/Slot'
+import { GROUPS, groupOf } from './groups'
 
 const Mate = lazy(() => import('../../games/MateGame'))
 const Defense = lazy(() => import('../../games/DefenseGame'))
+const Four = lazy(() => import('../../games/FourGame'))
+const Nim = lazy(() => import('../../games/NimGame'))
 
+type Game = 'mate' | 'defense' | 'four' | 'nim'
+const GAMES: Partial<Record<Group, Game[]>> = { chess: ['mate', 'defense'], math: ['four', 'nim'] }
+const PLAY: Record<Game, ReactNode> = { mate: <Mate />, defense: <Defense />, four: <Four />, nim: <Nim /> }
+
+/** Choose a tag, see what is under it. One group at a time. */
 export function Practice() {
+  const { t } = useI18n()
+  const { exercises, books, text } = useContent()
+  const owner = useOwner()
+  const hash = useHash()
+  const [last, setLast] = useState<Group | null>(null)
+
+  const inside = (id: Group) => [
+    ...(GAMES[id] ?? []).map((g) => text(`${g}.title` as TextId)),
+    ...exercises.filter((e) => groupOf(e) === id).map((e) => t(e.name)),
+    ...(id === 'books' && books.length ? [t({ en: `${books.length} on the pile`, ru: `В стопке: ${books.length}` })] : []),
+  ]
+  const groups = GROUPS.filter((g) => owner || inside(g.id).length)
+  const asked = groups.find((g) => g.id === hash)?.id ?? null
+  // "skip to content" also changes the address; the group stays open then
+  const chosen = asked ?? (hash ? last : null)
+  if (chosen !== last) setLast(chosen)
+
   return (
     <>
       <Title id="practice.title" fill="var(--orange)" />
-      <Exercises />
-      <section className="part" aria-labelledby="mate-h">
-        <div>
-          <h2 id="mate-h"><Text id="mate.title" /></h2>
-          <p><Text id="mate.lead" area /></p>
+      <div role="navigation" className={'topics' + (chosen ? ' small' : '')} aria-label={t({ en: 'What to choose from', ru: 'Из чего выбрать' })}>
+        {groups.map((g) => (
+          <a key={g.id} href={'#' + g.id} aria-current={g.id === chosen ? 'true' : undefined} style={{ '--tab': g.color } as CSSProperties}>
+            <b>{t(g.label)}</b>
+            {!chosen && <span>{inside(g.id).slice(0, 4).join(', ') || t({ en: 'Empty so far', ru: 'Пока пусто' })}</span>}
+          </a>
+        ))}
+      </div>
+      {chosen && (
+        <div className="group" key={chosen}>
+          {(GAMES[chosen] ?? []).map((g) => (
+            <section key={g} className="part" aria-labelledby={g + '-h'}>
+              <div>
+                <h2 id={g + '-h'}><Text id={`${g}.title` as TextId} /></h2>
+                <p><Text id={`${g}.lead` as TextId} area /></p>
+              </div>
+              <Slot>{PLAY[g]}</Slot>
+            </section>
+          ))}
+          {chosen === 'books' ? <Books /> : <Exercises group={chosen} />}
         </div>
-        <Slot><Mate /></Slot>
-      </section>
-      <section className="part" aria-labelledby="defense-h">
-        <div>
-          <h2 id="defense-h"><Text id="defense.title" /></h2>
-          <p><Text id="defense.lead" area /></p>
-        </div>
-        <Slot><Defense /></Slot>
-      </section>
-      <Books />
+      )}
     </>
   )
 }

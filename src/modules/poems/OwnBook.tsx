@@ -2,7 +2,7 @@ import { useContent } from '../../core/content'
 import { useI18n } from '../../core/i18n'
 import { Pencil } from '../../ui/bits'
 import { both, readBoth, split, useEditor } from '../../ui/Editor'
-import { useOwner } from '../../ui/entries'
+import { outside, useOwner } from '../../ui/entries'
 import { toLink } from '../overview/link'
 
 /** A web address, or a file in public/uploads. */
@@ -45,7 +45,7 @@ export function OwnBook() {
         <h2 id="own-book-h">{text('book.title')}{owner && <Pencil label={text('book.title')} onClick={open} />}</h2>
         {about && <p className="prose">{about}</p>}
         {url
-          ? <a className="btn save" href={url} download rel="noreferrer">{t({ en: 'Download', ru: 'Скачать' })}{size && ` (${size})`}</a>
+          ? <a className="btn save" href={url} {...outside}>{t({ en: 'Download', ru: 'Скачать' })}{size && ` (${size})`}</a>
           : <p className="hint">{t({ en: 'No link to the file yet, so visitors don’t see this block.', ru: 'Ссылки на файл пока нет, поэтому гости этот блок не видят.' })}</p>}
       </div>
     </section>
