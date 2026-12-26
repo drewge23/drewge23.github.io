@@ -13,6 +13,51 @@ export const TEXTS = {
     ru: 'Наполовину сайт, наполовину игра. Фигуры вокруг плохо приклеены. Попробуй ткнуть.',
   },
   'portrait.text': { en: 'literally me', ru: 'буквально я' },
+  /** One per line. They come up over the photo when it is pressed. */
+  'photo.tips': {
+    en: [
+      'The shapes around here come loose. Drag them, throw them, pile them up.',
+      'Leave the mouse alone for half a minute and a sparrow may drop by.',
+      'Any achievement gets you a discount on the second session.',
+      'Every book on the pile opens.',
+      'The terminal under Development knows more than its help admits.',
+      'A pawn doesn’t have to become a queen.',
+      'Never written a poem? The fridge will give you a beginning.',
+    ].join('\n'),
+    ru: [
+      'Фигуры вокруг плохо приклеены. Их можно таскать, бросать и ставить друг на друга.',
+      'Не трогай мышку полминуты, и может прилететь воробей.',
+      'За любое достижение на вторую встречу будет скидка.',
+      'Каждая книга в стопке открывается.',
+      'Терминал под «Разработкой» умеет больше, чем признаётся.',
+      'Пешке не обязательно становиться ферзём.',
+      'Никогда не писал стихов? Холодильник даст начало.',
+    ].join('\n'),
+  },
+  'photo.facts': {
+    en: [
+      'A day on Venus is longer than its year.',
+      'The iron in your blood was made inside stars.',
+      'Sunlight is about eight minutes old when it reaches you.',
+      'There are more possible chess games than atoms in the observable universe.',
+      'Saturn is less dense than water.',
+      'A teaspoon of a neutron star would weigh about a billion tons.',
+      'Footprints on the Moon can last for millions of years.',
+      'Jupiter’s Great Red Spot is a storm wider than the Earth.',
+      'Everything we can see is only about five percent of the universe.',
+    ].join('\n'),
+    ru: [
+      'День на Венере длиннее, чем её год.',
+      'Железо в твоей крови появилось внутри звёзд.',
+      'Солнечный свет летит до тебя около восьми минут.',
+      'Возможных шахматных партий больше, чем атомов в наблюдаемой Вселенной.',
+      'Сатурн менее плотный, чем вода.',
+      'Чайная ложка нейтронной звезды весила бы около миллиарда тонн.',
+      'Следы на Луне могут сохраняться миллионы лет.',
+      'Большое красное пятно на Юпитере это буря шире Земли.',
+      'Всё, что мы можем увидеть, это лишь около пяти процентов Вселенной.',
+    ].join('\n'),
+  },
   /** Empty = visitors don't see the block. */
   'overview.about': { en: '', ru: '' },
   'overview.contacts': { en: 'Find me', ru: 'Где меня найти' },
@@ -50,6 +95,8 @@ export const TEXTS = {
   'volunteering.animals': { en: 'With animals', ru: 'С животными' },
   'achievements.title': { en: '[Achievements]', ru: '[Достижения]' },
   'achievements.lead': { en: 'Yours, not mine. They are kept only in this browser.', ru: 'Твои, а не мои. Они хранятся только в этом браузере.' },
+  'discount.offer': { en: 'The first session is free. Get any achievement, and the second one comes with a discount.', ru: 'Первая встреча бесплатная. Получи любое достижение, и на вторую будет скидка.' },
+  'discount.won': { en: 'You have an achievement, so your second session comes with a discount. Tell me about it when we meet.', ru: 'У тебя есть достижение, поэтому на вторую встречу скидка. Скажи мне об этом, когда увидимся.' },
   'achievement.first': { en: 'First exercise', ru: 'Первое упражнение' },
   'achievement.first.how': { en: 'Finish any exercise.', ru: 'Сделать любое упражнение до конца.' },
   'achievement.three': { en: 'Warmed up', ru: 'Разминка' },
@@ -138,7 +185,8 @@ export type Point = Entry & { name: L; text: L; url: string | null }
  * No year in `years` = listed under the timeline. `value` is the big number of a record.
  */
 export type Story = Entry & { title: L; place: L; years: string; text: L; url: string | null; value?: L; group?: 'people' | 'animals' }
-export type Book = Entry & { title: L; author: L; text: L; url: string | null }
+/** `tags`: see modules/books/tags.ts. */
+export type Book = Entry & { title: L; author: L; text: L; url: string | null; tags?: string[] }
 /** `country`: added on the globe. Without a year such a photo is shown only there. */
 export type Photo = Entry & { file: string; caption: L; date: string; country?: string }
 

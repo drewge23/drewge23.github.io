@@ -117,6 +117,7 @@ export function App() {
         {toast && (
           <div key={toast.key} className={'toast' + (toast.medal ? ' medal' : '')}>
             {toast.medal ? `${t({ en: 'Achievement', ru: 'Достижение' })}: ${text(toast.medal)}` : t(toast.text!)}
+            {toast.first && shown.booking && <small>{t({ en: 'And a discount on your second session', ru: 'И скидка на вторую встречу' })}</small>}
             {toast.undo && <button className="link" onClick={() => { toast.undo!(); dismiss() }}>{t({ en: 'undo', ru: 'вернуть' })}</button>}
           </div>
         )}

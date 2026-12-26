@@ -66,8 +66,11 @@ function flagArt(code: string) {
   return art
 }
 
-/** `routes`: countries in the order they were visited. */
-export function drawGlobe(pen: CanvasRenderingContext2D, size: number, view: View, codes: string[], routes: string[][], picked: string | null, opened: Set<string>) {
+/** How big a bubble is: a little bigger with every story and picture from there, up to a point. */
+export const bubble = (things: number, picked: boolean) => 11 + Math.min(9, Math.max(0, things - 1) * 2.2) + (picked ? 4 : 0)
+
+/** `routes`: countries in the order they were visited. `things`: how much there is about each country. */
+export function drawGlobe(pen: CanvasRenderingContext2D, size: number, view: View, codes: string[], routes: string[][], picked: string | null, opened: Set<string>, things: Record<string, number>) {
   const r = size * 0.39, c = size / 2
   const flat = ([x, y]: V, high: number) => [c + x * r * high, c - y * r * high] as const
   pen.clearRect(0, 0, size, size)
@@ -133,7 +136,7 @@ export function drawGlobe(pen: CanvasRenderingContext2D, size: number, view: Vie
   pins.sort((a, b) => Number(a.code === picked) - Number(b.code === picked) || a.z - b.z)
   pen.imageSmoothingQuality = 'high'
   for (const p of pins) {
-    const big = p.code === picked ? 17 : 12
+    const big = bubble(things[p.code] ?? 1, p.code === picked)
     stroke(pen, [p.foot.x, p.foot.y, p.x, p.y], 3)
     disc(pen, p.code === picked ? YELLOW : opened.has(p.code) ? PAPER : WHITE, p.x, p.y, big, 2)
     const art = flagArt(p.code)

@@ -1,10 +1,11 @@
-import { useState, type CSSProperties } from 'react'
+import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import type { Book, Visibility } from '../../content/site'
 import { useList } from '../../core/content'
 import { useI18n } from '../../core/i18n'
 import { Text } from '../../ui/bits'
 import { both, readBoth, useEditor, VISIBILITY } from '../../ui/Editor'
 import { badLink, Controls, DELETE, Empty, LINK, NEEDS_NAME, newId, outside, readLink, split, Toolbar, useOwner } from '../../ui/entries'
+import { inUse, nameOf, readTags, TAGS } from './tags'
 
 const COVERS = ['var(--pink)', 'var(--yellow)', 'var(--mint)', 'var(--purple)', 'var(--orange)', 'var(--white)']
 /** Same book, same look, wherever it lies in the pile. */
@@ -14,27 +15,39 @@ export function Books() {
   const { t } = useI18n()
   const { items, put, remove } = useList('books')
   const edit = useEditor()
-  const owner = useOwner()
   const [openId, setOpenId] = useState<string | null>(null)
+  const [wanted, setWanted] = useState<string | null>(null)
+
+  const tags = inUse(items)
+  // the last book with this tag may have just lost it
+  const tag = tags.some((x) => x.tag === wanted) ? wanted : null
+  const shown = tag ? items.filter((b) => b.tags?.includes(tag)) : items
+  const cover = (b: Book) => COVERS[items.indexOf(b) % COVERS.length]
+  const book = items.find((b) => b.id === openId)
+  const row = book && shown.includes(book) ? shown : items
 
   const open = (b?: Book) =>
     edit({
       title: b?.title ?? { en: 'Add a book', ru: 'Добавить книгу' },
-      values: { ...split(b?.title, 'title'), ...split(b?.author, 'author'), ...split(b?.text, 'text'), url: b?.url ?? '', visible: b?.visible ?? 'private' },
+      values: { ...split(b?.title, 'title'), ...split(b?.author, 'author'), ...split(b?.text, 'text'), tags: (b?.tags ?? []).map((x) => t(nameOf(x))).join(', '), url: b?.url ?? '', visible: b?.visible ?? 'private' },
       fields: () => [
         ...both('title', { en: 'Title', ru: 'Название' }), ...both('author', { en: 'Author', ru: 'Автор' }),
-        ...both('text', { en: 'Why read it', ru: 'Почему стоит читать' }, 'area'), LINK, VISIBILITY,
+        ...both('text', { en: 'Description', ru: 'Описание' }, 'area'),
+        { key: 'tags', label: { en: 'Tags', ru: 'Теги' }, hint: {
+          en: `Separated by commas. There are: ${Object.values(TAGS).map((x) => x.en).join(', ')}. You can type your own.`,
+          ru: `Через запятую. Уже есть: ${Object.values(TAGS).map((x) => x.ru).join(', ')}. Можно написать свой.`,
+        } },
+        LINK, VISIBILITY,
       ],
       check: (v) => (readBoth(v, 'title').en ? badLink(v) : NEEDS_NAME),
       onSave: (v) => {
         const id = b?.id ?? newId()
-        put({ id, title: readBoth(v, 'title'), author: readBoth(v, 'author'), text: readBoth(v, 'text'), url: readLink(v), visible: v.visible as Visibility })
-        setOpenId(id)
+        put({ id, title: readBoth(v, 'title'), author: readBoth(v, 'author'), text: readBoth(v, 'text'), tags: readTags(v.tags), url: readLink(v), visible: v.visible as Visibility })
       },
       remove: b && { label: DELETE, run: () => remove(b, b.title) },
     })
 
-  const piles = Math.min(3, Math.ceil(items.length / 8)), high = Math.ceil(items.length / piles)
+  const piles = Math.max(1, Math.min(3, Math.ceil(shown.length / 8))), high = Math.ceil(shown.length / piles)
   return (
     <section className="part" aria-labelledby="books-h">
       <div>
@@ -43,24 +56,21 @@ export function Books() {
       </div>
       <Toolbar><button className="btn save" onClick={() => open()}>{t({ en: 'Add a book +', ru: 'Добавить книгу +' })}</button></Toolbar>
       <Empty show={!items.length} />
+      {tags.length > 0 && (
+        <div className="filters" role="group" aria-label={t({ en: 'Show only', ru: 'Показать только' })}>
+          <button aria-pressed={!tag} onClick={() => setWanted(null)}>{t({ en: 'All', ru: 'Все' })} <small>{items.length}</small></button>
+          {tags.map((x) => <button key={x.tag} aria-pressed={x.tag === tag} onClick={() => setWanted(x.tag === tag ? null : x.tag)}>{t(nameOf(x.tag))} <small>{x.n}</small></button>)}
+        </div>
+      )}
       {items.length > 0 && (
         <div className="piles">
           {Array.from({ length: piles }, (_, n) => (
             <ul key={n} className="pile" aria-label={`${t({ en: 'Pile', ru: 'Стопка' })} ${n + 1}`}>
-              {items.slice(n * high, (n + 1) * high).map((b, i) => {
-                // most books are just a title: there is nothing to open then
-                const more = !!t(b.text) || !!b.url, can = more || owner, on = can && b.id === openId, h = hash(b.id)
-                const name = <><b>{t(b.title)}</b>{t(b.author) && <small>{t(b.author)}</small>}</>
+              {shown.slice(n * high, (n + 1) * high).map((b) => {
+                const h = hash(b.id)
                 return (
-                  <li key={b.id} className={b.visible === 'private' || b.draft ? 'hidden-book' : ''} style={{ '--cover': COVERS[(n * high + i) % COVERS.length], '--w': 88 + (h % 4) * 4 + '%', '--x': ((h >> 3) % 5) * 25 + '%' } as CSSProperties}>
-                    {can ? <button className="spine" aria-expanded={on} onClick={() => setOpenId(on ? null : b.id)}>{name}</button> : <div className="spine">{name}</div>}
-                    {on && (
-                      <div className="page">
-                        {t(b.text) && <p className="prose">{t(b.text)}</p>}
-                        {b.url && <a href={b.url} {...outside}>{t({ en: 'More about the book', ru: 'Подробнее о книге' })}</a>}
-                        <Controls item={b} name={t(b.title)} put={put} edit={() => open(b)} />
-                      </div>
-                    )}
+                  <li key={b.id} className={b.visible === 'private' || b.draft ? 'hidden-book' : ''} style={{ '--cover': cover(b), '--w': 88 + (h % 4) * 4 + '%', '--x': ((h >> 3) % 5) * 25 + '%' } as CSSProperties}>
+                    <button className="spine" aria-haspopup="dialog" onClick={() => setOpenId(b.id)}><b>{t(b.title)}</b>{t(b.author) && <small>{t(b.author)}</small>}</button>
                   </li>
                 )
               })}
@@ -68,6 +78,49 @@ export function Books() {
           ))}
         </div>
       )}
+      {book && (
+        <OpenBook
+          book={book} cover={cover(book)} at={row.indexOf(book) + 1} of={row.length} close={() => setOpenId(null)}
+          flip={row.length > 1 ? (step) => setOpenId(row[(row.indexOf(book) + step + row.length) % row.length].id) : undefined}
+          controls={<Controls item={book} name={t(book.title)} put={put} edit={() => open(book)} />}
+        />
+      )}
     </section>
+  )
+}
+
+/** One book in the middle of the screen, with the next and the previous one at hand. */
+function OpenBook({ book, cover, at, of, flip, close, controls }: { book: Book; cover: string; at: number; of: number; flip?: (step: number) => void; close: () => void; controls: React.ReactNode }) {
+  const { t } = useI18n()
+  const owner = useOwner()
+  const ref = useRef<HTMLDialogElement>(null)
+  useEffect(() => { ref.current!.showModal() }, [])
+  const text = t(book.text)
+  return (
+    <dialog
+      ref={ref} className="open-book" aria-labelledby="open-book-h" onClose={close}
+      onClick={(e) => { if (e.target === ref.current) ref.current!.close() }}
+      onKeyDown={(e) => {
+        const side = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0
+        if (side) flip?.(document.documentElement.dir === 'rtl' ? -side : side)
+      }}
+    >
+      <div className="leaf">
+        <button className="shut" aria-label={t({ en: 'Close', ru: 'Закрыть' })} onClick={() => ref.current!.close()}>×</button>
+        {flip && <button className="turn-back" onClick={() => flip(-1)} aria-label={t({ en: 'Previous book', ru: 'Предыдущая книга' })}><span className="arrow">←</span></button>}
+        <article key={book.id} aria-live="polite">
+          <h2 id="open-book-h" style={{ background: cover }}>{t(book.title)}</h2>
+          {t(book.author) && <p className="by">{t(book.author)}</p>}
+          {(book.tags?.length ?? 0) > 0 && <p className="labels">{book.tags!.map((x) => <span key={x}>{t(nameOf(x))}</span>)}</p>}
+          <p className={'prose' + (text ? '' : ' hint')}>{text || (owner
+            ? t({ en: 'No description yet. Press the pencil to write one.', ru: 'Описания пока нет. Нажми на карандаш, чтобы его написать.' })
+            : t({ en: 'I haven’t written about this one yet.', ru: 'Про эту книгу я пока ничего не написал.' }))}</p>
+          {book.url && <a href={book.url} {...outside}>{t({ en: 'More about the book', ru: 'Подробнее о книге' })}</a>}
+          {controls}
+        </article>
+        {flip && <button className="turn-on" onClick={() => flip(1)} aria-label={t({ en: 'Next book', ru: 'Следующая книга' })}><span className="arrow">→</span></button>}
+        <p className="mono count">{at} / {of}</p>
+      </div>
+    </dialog>
   )
 }

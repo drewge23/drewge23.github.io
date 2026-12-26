@@ -53,6 +53,9 @@ the top of `Booking.tsx` and `MyWeek.tsx`; if Google changes its layout, adjust 
 - **A new kind of exercise:** add a player in `src/modules/exercises/players.tsx` and a kind in `Exercises.tsx`.
 - **Tags on “Exercises & books”:** `src/modules/practice/groups.ts`. Each tag has its own address (`/exercises#math`). An exercise is shown under the tag chosen in its edit window; games are listed per tag in `Practice.tsx`. Visitors don't see empty tags.
 - **People helped, hours:** press the pencil under “Find me” on the overview. Visitors see a number once it is filled in.
+- **Book tags:** typed in a book's edit window, separated by commas; the ones with a translation are in `src/modules/books/tags.ts`.
+- **What the photo says:** press the pencil on the photo; one tip or fact per line.
+- **Discount for the first achievement:** two texts at the top of Achievements (before and after). The site only shows them: nothing is checked, so ask the student to show the cup.
 - **Achievements for visitors:** `src/modules/achievements/data.ts`; their names are texts, editable in "Me" mode. Progress stays in
   the visitor's browser. Things that happen away from the site (a session, a subscription) are ticked by the visitor.
 - **Cursors:** each tab in the registry has `cursor: 'arrow'` or `'ball'` (changes colour); both have an echo; see `src/ui/cursors.tsx`.
@@ -65,7 +68,7 @@ Small games, chess puzzles, a breathing garden, a terminal and a sparrow, all in
 - **Sparrow:** comes after 25 seconds without a move (`QUIET` in `Sparrow.tsx`) and leaves when the visitor scrolls or types. `sparrow` in the terminal (Overview, under Development) calls it at once, or sends it away if it is there. Solved positions, the garden and the sparrow's trust are kept in the visitor's browser.
 
 - **Badminton** opens from the skill whose English name contains "Badminton".
-- **The globe** shows every country whose flag emoji is in a title, a place or a photo caption in About me. In “Me” mode, open the globe and choose a country to add pictures from it; without a year they are shown only there. The map is drawn by hand in `earth.ts`.
+- **The globe** shows every country whose flag emoji is in a title, a place or a photo caption in About me. In “Me” mode, open the globe and choose a country to add pictures from it; without a year they are shown only there. A bubble grows with the number of stories and pictures. The map is drawn by hand in `earth.ts`.
 - **Hold the board** follows chess rules; prices and waves are at the top of `defense.ts`.
 - **Word magnets** use the words in `words.ts`, plus words from published poems in Russian. The beginnings with gaps are `STARTS` in the same file.
 - **Loose shapes** can be dragged, thrown and piled up on every tab.

@@ -111,7 +111,10 @@ function Helped() {
     })
   return (
     <dl className="helped">
-      {shown.map((id) => <div key={id}><dt>{text(id)}</dt><dd>{text(`${id}.number`) || '…'}</dd></div>)}
+      {shown.map((id) => {
+        const n = text(`${id}.number`)
+        return <div key={id} className={n ? '' : 'empty'}><dt>{text(id)}</dt><dd>{n || <button className="link" onClick={open}>{t({ en: 'add a number', ru: 'впиши число' })}</button>}</dd></div>
+      })}
       {owner && <Pencil label={t({ en: 'the numbers', ru: 'числа' })} onClick={open} />}
     </dl>
   )

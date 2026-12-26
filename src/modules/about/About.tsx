@@ -129,14 +129,6 @@ export function About() {
           </ul>
         </section>
       )}
-      <Empty show={!dated.length && !undated.length} />
-      {dated.length > 0 && <div className="box"><ol className="path">{dated.map(row)}</ol></div>}
-      {undated.length > 0 && (
-        <section className="part" aria-labelledby="undated-h">
-          <h2 id="undated-h"><Text id="about.undated" /></h2>
-          <div className="box"><ul className="path loose">{undated.map(row)}</ul></div>
-        </section>
-      )}
       {(owner || photos.some((p) => p.country) || trips.some((x) => flagsIn(x.title + x.place).length)) && (
         <section className="part" aria-labelledby="globe-h">
           <div>
@@ -147,6 +139,14 @@ export function About() {
           {globe
             ? <Slot><Globe trips={trips} photos={photos} /></Slot>
             : <button className="btn save start" onClick={() => setGlobe(true)}>{t({ en: 'Open the globe', ru: 'Открыть глобус' })}</button>}
+        </section>
+      )}
+      <Empty show={!dated.length && !undated.length} />
+      {dated.length > 0 && <div className="box"><ol className="path">{dated.map(row)}</ol></div>}
+      {undated.length > 0 && (
+        <section className="part" aria-labelledby="undated-h">
+          <h2 id="undated-h"><Text id="about.undated" /></h2>
+          <div className="box"><ul className="path loose">{undated.map(row)}</ul></div>
         </section>
       )}
     </>

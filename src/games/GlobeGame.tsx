@@ -6,7 +6,7 @@ import { useProgress } from '../core/progress'
 import { Adder, Gallery } from '../modules/photos/Photos'
 import { useOwner } from '../ui/entries'
 import { flagOf, flagsIn, PLACES } from './earth.ts'
-import { drawGlobe, pin, type View } from './globe.ts'
+import { bubble, drawGlobe, pin, type View } from './globe.ts'
 
 /** Something with flags in its text. */
 export type Trip = { id: string; title: string; place: string; years: string }
@@ -25,15 +25,17 @@ export default function Globe({ trips, photos }: { trips: Trip[]; photos: Photo[
   const flags = (x: Trip) => flagsIn(`${x.title} ${x.place}`).filter((c) => PLACES[c])
   const captions = (p: Photo) => [...(p.country ? [p.country] : []), ...flagsIn(`${p.caption.en} ${p.caption.ru} ${p.caption.he ?? ''}`)].filter((c) => PLACES[c])
   const key = JSON.stringify([trips.map(flags), photos.map(captions)])
-  const { codes, routes } = useMemo(() => {
+  const { codes, routes, things } = useMemo(() => {
     const [a, b] = JSON.parse(key) as string[][][]
-    return { codes: [...new Set([...a, ...b].flat())], routes: a.filter((r) => r.length > 1) }
+    const things: Record<string, number> = {}
+    for (const one of [...a, ...b]) for (const c of new Set(one)) things[c] = (things[c] ?? 0) + 1
+    return { codes: Object.keys(things), routes: a.filter((r) => r.length > 1), things }
   }, [key])
 
   /** What the drawing loop reads; React only hears about it when a country is opened. */
   const now = useRef({ view: { lon: 95, lat: 18 } as View, goal: null as View | null, push: 0, hand: null as null | { x: number; y: number; far: number }, free: !calm.matches })
-  const look = useRef({ codes, routes, picked, opened })
-  look.current = { codes, routes, picked, opened }
+  const look = useRef({ codes, routes, picked, opened, things })
+  look.current = { codes, routes, picked, opened, things }
 
   useEffect(() => {
     const around = canvas.current!.parentElement!
@@ -64,10 +66,10 @@ export default function Globe({ trips, photos }: { trips: Trip[]; photos: Photo[
         n.view.lon += (n.free ? 7 : 0) * dt + n.push * dt
         n.push *= Math.exp(-dt * 2.4)
       }
-      const l = look.current, state = JSON.stringify([n.view.lon.toFixed(2), n.view.lat.toFixed(2), l.picked, l.opened.size, l.codes])
+      const l = look.current, state = JSON.stringify([n.view.lon.toFixed(2), n.view.lat.toFixed(2), l.picked, l.opened.size, l.things])
       if (state === before) return
       before = state
-      drawGlobe(pen, size, n.view, l.codes, l.routes, l.picked, l.opened)
+      drawGlobe(pen, size, n.view, l.codes, l.routes, l.picked, l.opened, l.things)
     }
     frame = requestAnimationFrame(loop)
     const watch = new IntersectionObserver(([e]) => { seen = e.isIntersecting })
@@ -103,7 +105,7 @@ export default function Globe({ trips, photos }: { trips: Trip[]; photos: Photo[
     const r = canvas.current!.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top
     const near = codes.map((code) => ({ code, ...pin(code, n.view, size) })).filter((p) => p.z > 0.02)
       .map((p) => ({ ...p, d: Math.min(Math.hypot(p.x - x, p.y - y), Math.hypot(p.foot.x - x, p.foot.y - y)) })).sort((a, b) => a.d - b.d)[0]
-    if (near && near.d < 24) open(near.code)
+    if (near && near.d < bubble(things[near.code], near.code === picked) + 11) open(near.code)
   }
 
   const names = useMemo(() => new Intl.DisplayNames([lang], { type: 'region', style: 'short' }), [lang])

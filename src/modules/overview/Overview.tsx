@@ -1,12 +1,10 @@
-import { useState } from 'react'
 import { useContent } from '../../core/content'
 import { useI18n } from '../../core/i18n'
 import { useSession } from '../../core/session'
-import { EditText, Pencil, Text, Title } from '../../ui/bits'
-import { useEditor } from '../../ui/Editor'
+import { EditText, Text, Title } from '../../ui/bits'
 import { Calendar } from '../calendar/Calendar'
 import { Skills } from '../skills/Skills'
-import { Face } from './Face'
+import { Portrait } from './Portrait'
 import { Reviews } from './Reviews'
 
 export function Overview() {
@@ -41,40 +39,5 @@ function Description() {
         <EditText id="overview.about" area />
       </p>
     </div>
-  )
-}
-
-function Portrait() {
-  const { t } = useI18n()
-  const { role } = useSession()
-  const { portrait, text, update } = useContent()
-  const edit = useEditor()
-  const [seed, setSeed] = useState(5)
-  const label = t({ en: 'Portrait', ru: 'Портрет' })
-  return (
-    <figure className="portrait">
-      <div className="arch">
-        {portrait ? <img src={portrait} alt={`${label}: ${text('name')}`} /> : <Face seed={seed} />}
-      </div>
-      <figcaption className="plinth">
-        {portrait ? <span><Text id="portrait.text" /></span> : (
-          <button onClick={() => setSeed(seed + 1)}>{t({ en: 'Shuffle my face', ru: 'Перемешать лицо' })}</button>
-        )}
-      </figcaption>
-      {role === 'owner' && (
-        <Pencil
-          label={label}
-          onClick={() =>
-            edit({
-              title: { en: 'Portrait', ru: 'Портрет' },
-              values: { photo: portrait ?? '' },
-              fields: () => [{ key: 'photo', type: 'image', label: { en: 'Photo', ru: 'Фото' } }],
-              onSave: (v) => update(() => ({ portrait: v.photo || null })),
-              remove: portrait ? { label: { en: 'use the drawn portrait', ru: 'вернуть рисованный портрет' }, run: () => update(() => ({ portrait: null })) } : undefined,
-            })
-          }
-        />
-      )}
-    </figure>
   )
 }
