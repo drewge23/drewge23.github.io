@@ -4,6 +4,7 @@ import { advance, attacks, begin, busy, canPlace, COST, N, place, type Battle, t
 import { flagOf, flagsIn, LAND, PLACES } from '../src/games/earth.ts'
 import { closest } from '../src/games/commands.ts'
 import { dice as plantDice, FULL, place as bedPlace } from '../src/games/garden.ts'
+import { lost, wall } from '../src/games/lost.ts'
 import { body, round, world } from '../src/games/physics.ts'
 import { rally } from '../src/games/rally.ts'
 
@@ -153,4 +154,42 @@ test('terminal: guesses what was meant', () => {
   assert.equal(closest('whoam', ['help', 'whoami']), 'whoami')
   assert.equal(closest('banana', ['help', 'whoami', 'ls']), null)
   assert.equal(closest('xy', ['ls', 'lang']), null)
+})
+
+test('404: the wall spells the number and fits', () => {
+  for (const w of [280, 320, 640, 1100]) {
+    const all = wall(w)
+    assert.equal(all.length, 30)
+    assert.ok(all.every((b) => b.x >= 8 && b.x + b.w <= w - 8), String(w))
+  }
+})
+
+test('404: a bar under the ball always clears the wall, on any width', () => {
+  for (const w of [280, 330, 900])
+    for (let seed = 1; seed <= 12; seed++) {
+      const g = lost(w, 380, dice(seed * 101)), aim = dice(seed * 77)
+      let off = 0, t = 0
+      for (; t < 240 * 120 && !g.over; t++) {
+        if (g.ball.vy < 0) off = (aim() - 0.5) * 0.8
+        g.point(g.ball.x + off * g.bar.w)
+        g.step(1 / 120)
+        assert.ok(g.ball.x >= 0 && g.ball.x <= w && Number.isFinite(g.ball.y))
+      }
+      assert.ok(g.over, `${w}, ${seed}: ${g.bricks.length} left`)
+    }
+})
+
+test('404: a dropped ball comes back to the bar and the broken bricks stay broken', () => {
+  const g = lost(640, 380, dice(5))
+  for (let t = 0; t < 120 * 120 && g.bricks.length > 26; t++) { g.point(g.ball.x); g.step(1 / 120) }
+  const left = g.bricks.length
+  assert.ok(left <= 26)
+  let dropped = false, back = false
+  for (let t = 0; t < 30 * 120 && !back; t++) {
+    g.point(g.ball.x < 320 ? 640 : 0)
+    g.step(1 / 120)
+    if (g.ball.y > 380) dropped = true
+    else if (dropped) back = true
+  }
+  assert.ok(back && !g.over && g.bricks.length <= left)
 })

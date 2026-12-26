@@ -11,6 +11,7 @@ import { BookLink } from './ui/BookLink'
 import { Footer } from './ui/Footer'
 import { useCursor } from './ui/cursors'
 import { Memphis } from './ui/Memphis'
+import { NotFound } from './ui/NotFound'
 
 export function App() {
   const { lang, setLang, t } = useI18n()
@@ -24,12 +25,16 @@ export function App() {
   const modules = visibleModules(role, lang, shown)
   const known = MODULES.find((m) => m.path === path)
   const current = modules.find((m) => m.path === path)
+  /** The tab exists, but not in this language. */
+  const elsewhere = !current && known?.langs && !known.langs.includes(lang) && (role === 'owner' || !known.empty?.(shown))
+  const lost = !current && !elsewhere
   useCursor(current?.cursor ?? 'arrow')
 
   useEffect(() => {
-    document.title = current && current.path !== '/' ? `${t(current.label)} · ${name}` : name
+    const page = current ? current.path !== '/' && t(current.label) : lost && '404'
+    document.title = page ? `${page} · ${name}` : name
     setOpen(false)
-  }, [current?.id, lang, name]) // eslint-disable-line react-hooks/exhaustive-deps
+  }, [current?.id, path, lang, name]) // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     if (!open) return
@@ -94,17 +99,13 @@ export function App() {
         <main id="main" tabIndex={-1} key={path}>
           {current ? (
             <current.Page />
-          ) : known?.langs && !known.langs.includes(lang) && (role === 'owner' || !known.empty?.(shown)) ? (
+          ) : !lost ? (
             <div className="box soon">
               <h1>{t({ en: 'This tab only exists in Russian', ru: 'Эта вкладка на другом языке' })}</h1>
-              <button className="btn" onClick={() => setLang(known.langs![0])}>{t({ en: 'Switch to Russian', ru: 'Переключить язык' })}</button>
+              <button className="btn" onClick={() => setLang(known!.langs![0])}>{t({ en: 'Switch to Russian', ru: 'Переключить язык' })}</button>
             </div>
           ) : (
-            <div className="box soon">
-              <h1>{t({ en: 'Nothing here', ru: 'Здесь пусто' })}</h1>
-              <p>{t({ en: 'This page doesn’t exist, or it’s private.', ru: 'Такой страницы нет, или она личная.' })}</p>
-              <Link to="/" className="btn">{t({ en: 'Go to the overview', ru: 'На главную' })}</Link>
-            </div>
+            <NotFound />
           )}
         </main>
         <Memphis />
@@ -112,7 +113,7 @@ export function App() {
       </div>
 
       {path === '/' && <Footer />}
-      <BookLink />
+      {!lost && <BookLink />}
       <div className="toasts" role="status">
         {toast && (
           <div key={toast.key} className={'toast' + (toast.medal ? ' medal' : '')}>

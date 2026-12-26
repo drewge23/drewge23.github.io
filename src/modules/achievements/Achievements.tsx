@@ -3,15 +3,14 @@ import { useI18n } from '../../core/i18n'
 import { useProgress } from '../../core/progress'
 import { Link } from '../../core/router'
 import { Text, Title } from '../../ui/bits'
-import { toBooking } from '../../ui/BookLink'
 import { outside, useOwner } from '../../ui/entries'
 import { ACHIEVEMENTS, channels, type Achievement } from './data'
 
 export function Achievements() {
   const { t } = useI18n()
   const owner = useOwner()
-  const { shown, text } = useContent()
-  const { count, reset, won: any } = useProgress()
+  const { shown } = useContent()
+  const { count, reset } = useProgress()
   const visitor = forVisitor(shown)
   const list = ACHIEVEMENTS.filter((a) => owner || a.open(visitor))
   const won = list.filter((a) => count(a.counts) >= a.steps).length
@@ -23,12 +22,6 @@ export function Achievements() {
         <p className="lead"><Text id="achievements.lead" area /></p>
         <p className="mono">{t({ en: `${won} of ${list.length} collected`, ru: `Собрано: ${won} из ${list.length}` })}</p>
       </div>
-      {(owner || visitor.booking) && (
-        <div className={'box offer' + (any ? ' got' : '')}>
-          <p><Text id={any ? 'discount.won' : 'discount.offer'} area /></p>
-          {visitor.booking && <a className="btn" href="/#booking" onClick={toBooking}>{text('booking.title').replace(/[[\]]/g, '')}</a>}
-        </div>
-      )}
       <ul className="medals">
         {list.map((a) => <Medal key={a.id} a={a} hidden={!a.open(visitor)} />)}
       </ul>
