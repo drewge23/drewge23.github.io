@@ -2,7 +2,6 @@ import { useContent } from '../../core/content'
 import { useI18n } from '../../core/i18n'
 import { useSession } from '../../core/session'
 import { EditText, Text, Title } from '../../ui/bits'
-import { Shelf } from '../books/Shelf'
 import { Calendar } from '../calendar/Calendar'
 import { Skills } from '../skills/Skills'
 import { Portrait } from './Portrait'
@@ -20,7 +19,6 @@ export function Overview() {
         <Portrait />
       </div>
       <Skills />
-      <Shelf />
       <Reviews />
       <Calendar />
     </>

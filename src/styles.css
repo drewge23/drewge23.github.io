@@ -244,6 +244,16 @@ dt { font-weight: 500; } dd { margin: 0; }
 .topics a { display: grid; align-content: start; gap: 4px; padding: 16px 18px 18px; border: var(--line); background: var(--tab); box-shadow: 4px 4px 0 var(--ink); text-decoration: none; }
 .topics a:hover { background: var(--white); }
 .topics b { font: 600 1.2rem/1.3 var(--serif); } .topics span { font-size: .86rem; line-height: 1.45; }
+.topics .cupboard { --wood: #b57b49; gap: 0; padding: 0; grid-template-rows: auto 1fr; align-content: stretch; background: var(--wood); container-type: inline-size; }
+.cupboard > b { display: flex; justify-content: space-between; align-items: baseline; padding: 5px 16px 4px 18px; background: var(--tab); border-bottom: var(--line); } .cupboard small { font: 500 .86rem var(--sans); }
+.cupboard:hover > b { background: var(--white); }
+.topics .shelves { display: grid; grid-auto-rows: 1fr; gap: 5px; padding: 5px 6px 6px; }
+@container (min-width: 250px) { .topics .shelves { grid-auto-flow: column; grid-auto-columns: 1fr; } }
+.shelf { min-height: 34px; display: flex; align-items: flex-end; gap: 5px; padding: 0 6px; border: 1.5px solid var(--ink); background: #ffe3b3; overflow: hidden; }
+.shelf svg { flex: none; display: block; margin-bottom: -1px; }
+.shelf .upright { flex: 1; min-width: 0; height: 30px; padding-right: 2px; overflow: hidden; display: flex; flex-wrap: wrap; align-items: flex-end; align-content: flex-start; }
+/* with its margin every book is as high as the row, so the ones that don't fit wrap out of sight */
+.shelf i { width: 10px; height: var(--high); margin: calc(30px - var(--high)) -1.5px 0 0; border: 1.5px solid var(--ink); border-bottom: 0; background: var(--cover); }
 .topics.small { display: flex; flex-wrap: wrap; gap: 8px; }
 .topics.small a { padding: 5px 14px; border-radius: 99px; background: var(--white); box-shadow: none; }
 .topics.small b { font: 500 .94rem/1.5 var(--sans); }
@@ -309,16 +319,6 @@ dt { font-weight: 500; } dd { margin: 0; }
 .spine { width: 100%; min-height: 36px; padding: 5px 14px 6px 22px; border: 0; text-align: var(--start); background: linear-gradient(90deg, transparent 9px, var(--ink) 9px 11px, transparent 11px) var(--cover); display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; }
 .spine b { font: 600 .98rem/1.3 var(--serif); overflow-wrap: anywhere; } .spine small { font-size: .74rem; }
 .spine:hover b { text-decoration: underline; text-underline-offset: 3px; }
-.shelf-part { display: grid; gap: 20px; }
-.shelf { display: block; text-decoration: none; }
-.shelf ul { list-style: none; margin: 0; padding: 0 14px; height: 128px; overflow: hidden; display: flex; flex-wrap: wrap; justify-content: center; }
-.shelf li { height: 128px; display: flex; align-items: flex-end; margin-inline-end: -2px; }
-.shelf i { display: block; border: var(--line); border-bottom: 0; background: var(--cover); transition: translate .18s; }
-.shelf .banded { background: linear-gradient(transparent 14px, var(--ink) 14px 16px, transparent 16px 22px, var(--ink) 22px 24px, transparent 24px) var(--cover); }
-.shelf .lying { flex-direction: column; justify-content: flex-end; align-items: center; width: 186px; margin-inline: 5px 7px; }
-.shelf .lying b { border: var(--line); margin-bottom: -2px; background: var(--cover); padding: 1px 8px 2px; font: 600 .84rem/1.35 var(--serif); text-align: center; white-space: nowrap; overflow: hidden; }
-.shelf > span { display: block; border: var(--line); background: var(--yellow); box-shadow: 5px 5px 0 var(--ink); padding: 5px 16px 6px; text-align: center; font-weight: 500; font-size: .94rem; }
-.shelf:hover > span { background: var(--white); } .shelf li:hover i { translate: 0 -5px; }
 .filters { display: flex; flex-wrap: wrap; gap: 8px; pointer-events: auto; }
 .filters button { min-height: 34px; padding: 2px 11px; border: 1.5px solid var(--ink); background: none; font-size: .88rem; } .filters small { opacity: .65; }
 .filters button:hover { background: var(--white); } .filters button[aria-pressed=true] { background: var(--ink); color: var(--yellow); }

@@ -7,6 +7,7 @@ import { Text, Title } from '../../ui/bits'
 import { useOwner } from '../../ui/entries'
 import { Slot } from '../../games/Slot'
 import { Books } from '../books/Books'
+import { Cupboard } from '../books/Cupboard'
 import { Exercises } from '../exercises/Exercises'
 import { GROUPS, groupOf } from './groups'
 
@@ -42,7 +43,12 @@ export function Practice() {
     <>
       <Title id="practice.title" fill="var(--orange)" />
       <div role="navigation" className={'topics' + (chosen ? ' small' : '')} aria-label={t({ en: 'What to choose from', ru: 'Из чего выбрать' })}>
-        {groups.map((g) => (
+        {groups.map((g) => !chosen && g.id === 'books' && books.length ? (
+          <a key={g.id} href="#books" className="cupboard" style={{ '--tab': g.color } as CSSProperties}>
+            <b>{t(g.label)} <small>{books.length}</small></b>
+            <Cupboard books={books.length} />
+          </a>
+        ) : (
           <a key={g.id} href={'#' + g.id} aria-current={g.id === chosen ? 'true' : undefined} style={{ '--tab': g.color } as CSSProperties}>
             <b>{t(g.label)}</b>
             {!chosen && <span>{inside(g.id).slice(0, 4).join(', ') || t({ en: 'Empty so far', ru: 'Пока пусто' })}</span>}
