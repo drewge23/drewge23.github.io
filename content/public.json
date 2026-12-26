@@ -7,6 +7,34 @@
     "overview.lead": {
       "en": "Hi and welcome to my humble abode. Please look around and don't break anything",
       "ru": "Hi and welcome to my humble abode. Please look around and don't break anything"
+    },
+    "overview.about": {
+      "en": "I want to help you reach your goals, cause that's my goal and i'm trying to reach it. I help you you help meI want to help you reach your goals, cause that's my goal and i'm trying to reach it. I help you you help meI want to help you reach your goals, cause that's my goal and i'm trying to reach it. I help you you help meI want to help you reach your goals, cause that's my goal and i'm trying to reach it. I help you you help meI want to help you reach your goals, cause that's my goal and i'm trying to reach it. I help you you help meI want to help you reach your goals, cause that's my goal and i'm trying to reach it.",
+      "ru": "I want to help you reach your goals, cause that's my goal and i'm trying to reach it. I help you you help me"
+    },
+    "book.title": {
+      "en": "My book",
+      "ru": "Моя книга"
+    },
+    "book.text": {
+      "en": "",
+      "ru": ""
+    },
+    "book.url": {
+      "en": "https://drive.google.com/file/d/1mgStKTyTfBqGlT3lX9hWxrPWFGS-S3Xl/view?usp=sharing",
+      "ru": "https://drive.google.com/file/d/1mgStKTyTfBqGlT3lX9hWxrPWFGS-S3Xl/view?usp=sharing"
+    },
+    "book.size": {
+      "en": "PDF, 62,2 MB",
+      "ru": "PDF, 62,2 MB"
+    },
+    "helped.people.number": {
+      "en": "10928235560",
+      "ru": "10928235560"
+    },
+    "helped.hours.number": {
+      "en": "1549873625034740`82481-23091-3597342690",
+      "ru": "1549873625034740`82481-23091-3597342690"
     }
   },
   "portrait": "/uploads/portrait-04298aad.jpg",
@@ -126,6 +154,19 @@
       "visible": "public"
     },
     {
+      "id": "d1bdd298-0f6b-40f3-8b8a-6a43cdf04a96",
+      "name": {
+        "en": "Math",
+        "ru": "Математика"
+      },
+      "text": {
+        "en": "",
+        "ru": ""
+      },
+      "url": null,
+      "visible": "public"
+    },
+    {
       "id": "sample-frontend",
       "name": {
         "en": "Development",
@@ -191,7 +232,22 @@
       "visible": "public"
     }
   ],
-  "poems": [],
+  "poems": [
+    {
+      "id": "ae06b381-b7e9-43f7-97af-41ad5f004366",
+      "title": "стриж",
+      "date": "",
+      "text": "кто летит в небесных высях\nво своих потерян мыслях\nсловно демон разъярён?\nэллинических колон\nкто пикирует на дыбы\nраскидал осколков глыбы\nкрыльем хлопает как ставень\nклювом щёлкает летален\nпожирает слабых духом\nу Него поёт под ухом\nпотому гордыни полн\nон глотает всё что видит\nон снимает пену волн\n\nкрыльев огненные вихри\nразрушение несут\nу него глаза ехидны\nон пророчит страшный суд\n\nи попросит он немного\nсядет одесную бога\nв золотящейся оправе\nв серебрящемся венце\nво своей небесной славе\nв человеческом конце",
+      "visible": "public"
+    },
+    {
+      "id": "231b1434-8873-415d-81b8-b3f6a74ea14b",
+      "title": "* * *",
+      "date": "",
+      "text": "весной когда поют грачи\nзабейся в угол и молчи",
+      "visible": "public"
+    }
+  ],
   "meetings": [
     {
       "id": "group",
@@ -414,11 +470,14 @@
         "ru": ""
       },
       "text": {
-        "en": "",
-        "ru": ""
+        "en": "James Clear on how small daily changes add up: ways to build a good habit and let go of a bad one.",
+        "ru": "Джеймс Клир о том, как маленькие ежедневные перемены складываются в большие: как завести хорошую привычку и расстаться с плохой."
       },
       "url": null,
-      "visible": "public"
+      "visible": "public",
+      "tags": [
+        "psychology"
+      ]
     },
     {
       "id": "ae4c5043-969d-475e-8ba7-e013544d6cf5",
@@ -431,11 +490,15 @@
         "ru": ""
       },
       "text": {
-        "en": "",
-        "ru": ""
+        "en": "Yuval Noah Harari tells the story of our species, from the first humans to today, and asks how shared beliefs let strangers work together.",
+        "ru": "Юваль Ной Харари рассказывает историю нашего вида от первых людей до наших дней и о том, как общие идеи помогают незнакомым людям действовать вместе."
       },
       "url": null,
-      "visible": "public"
+      "visible": "public",
+      "tags": [
+        "history",
+        "science"
+      ]
     },
     {
       "id": "658bb770-cdfa-4052-a312-a0f2cbc30081",
@@ -448,11 +511,15 @@
         "ru": ""
       },
       "text": {
-        "en": "",
-        "ru": ""
+        "en": "Yuval Noah Harari looks ahead: what people may strive for next, and what algorithms and biotechnology could do to our idea of ourselves.",
+        "ru": "Юваль Ной Харари смотрит вперёд: к чему люди могут стремиться дальше и как алгоритмы и биотехнологии изменят наше представление о себе."
       },
       "url": null,
-      "visible": "public"
+      "visible": "public",
+      "tags": [
+        "history",
+        "science"
+      ]
     },
     {
       "id": "718fb249-1b41-4d9d-85bb-989bd0e4f932",
@@ -465,11 +532,14 @@
         "ru": ""
       },
       "text": {
-        "en": "",
-        "ru": ""
+        "en": "James N. Frey’s practical guide to writing fiction: characters, conflict, premise and rewriting.",
+        "ru": "Практическое руководство Джеймса Н. Фрэя о том, как писать прозу: герои, конфликт, идея и работа над черновиком."
       },
       "url": null,
-      "visible": "public"
+      "visible": "public",
+      "tags": [
+        "words"
+      ]
     },
     {
       "id": "9c606458-c1a1-47e2-be89-0a45cf44463f",
@@ -482,11 +552,15 @@
         "ru": ""
       },
       "text": {
-        "en": "",
-        "ru": ""
+        "en": "The great Indian epic about the feud between two branches of a royal family. The Bhagavad Gita is a part of it.",
+        "ru": "Великий индийский эпос о вражде двух ветвей царского рода. Частью его является «Бхагавадгита»."
       },
       "url": null,
-      "visible": "public"
+      "visible": "public",
+      "tags": [
+        "myths",
+        "spirit"
+      ]
     },
     {
       "id": "ef2c8d5c-ea5d-4d6d-9e35-cdd4f3883f33",
@@ -499,11 +573,14 @@
         "ru": ""
       },
       "text": {
-        "en": "",
-        "ru": ""
+        "en": "A medieval German epic about Siegfried, Kriemhild, betrayal and revenge.",
+        "ru": "Средневековый немецкий эпос о Зигфриде и Кримхильде, предательстве и мести."
       },
       "url": null,
-      "visible": "public"
+      "visible": "public",
+      "tags": [
+        "myths"
+      ]
     },
     {
       "id": "7e40d3aa-b9aa-4014-8b5c-d5359050b67a",
@@ -516,11 +593,14 @@
         "ru": ""
       },
       "text": {
-        "en": "",
-        "ru": ""
+        "en": "Hermann Hesse’s last novel. In a province of scholars, Joseph Knecht masters a game that joins all arts and sciences, and starts to doubt a life apart from the world.",
+        "ru": "Последний роман Германа Гессе. В провинции учёных Йозеф Кнехт осваивает игру, которая соединяет все искусства и науки, и начинает сомневаться в жизни вдали от мира."
       },
       "url": null,
-      "visible": "public"
+      "visible": "public",
+      "tags": [
+        "fiction"
+      ]
     },
     {
       "id": "e348184d-6971-4b5b-bd5f-0e2588994098",
@@ -533,11 +613,15 @@
         "ru": ""
       },
       "text": {
-        "en": "",
-        "ru": ""
+        "en": "The Indian epic about Prince Rama, his exile, and the search for his wife Sita, stolen by the demon king Ravana.",
+        "ru": "Индийский эпос о царевиче Раме, его изгнании и поисках жены Ситы, которую похитил царь демонов Равана."
       },
       "url": null,
-      "visible": "public"
+      "visible": "public",
+      "tags": [
+        "myths",
+        "spirit"
+      ]
     },
     {
       "id": "09aeff53-e80e-4c1d-a47c-540e3aa2a806",
@@ -550,11 +634,14 @@
         "ru": ""
       },
       "text": {
-        "en": "",
-        "ru": ""
+        "en": "The sacred book of Christianity; its first part goes back to the Hebrew Bible. Stories, laws, poetry, prophecies and letters written over many centuries.",
+        "ru": "Священная книга христианства, первая часть которой восходит к еврейской Библии. Истории, законы, поэзия, пророчества и письма, написанные за много веков."
       },
       "url": null,
-      "visible": "public"
+      "visible": "public",
+      "tags": [
+        "spirit"
+      ]
     },
     {
       "id": "a34315c1-4cf8-4491-adcb-efe494e1e64c",
@@ -567,11 +654,14 @@
         "ru": ""
       },
       "text": {
-        "en": "",
-        "ru": ""
+        "en": "Snorri Sturluson’s 13th-century Icelandic handbook for poets, and one of the main sources of Norse myths.",
+        "ru": "Исландский учебник для поэтов, написанный Снорри Стурлусоном в XIII веке, и один из главных источников скандинавских мифов."
       },
       "url": null,
-      "visible": "public"
+      "visible": "public",
+      "tags": [
+        "myths"
+      ]
     },
     {
       "id": "3711dd4e-988b-4b67-90f4-a5b1fbe34ca7",
@@ -584,11 +674,14 @@
         "ru": ""
       },
       "text": {
-        "en": "",
-        "ru": ""
+        "en": "Homer’s epic about a few weeks near the end of the Trojan War and the anger of Achilles.",
+        "ru": "Эпос Гомера о нескольких неделях в конце Троянской войны и о гневе Ахилла."
       },
       "url": null,
-      "visible": "public"
+      "visible": "public",
+      "tags": [
+        "myths"
+      ]
     },
     {
       "id": "f4658b15-e3c0-4fbe-bcbe-90ece213612f",
@@ -601,11 +694,14 @@
         "ru": ""
       },
       "text": {
-        "en": "",
-        "ru": ""
+        "en": "Homer’s epic about the ten years it takes Odysseus to get home from Troy.",
+        "ru": "Эпос Гомера о десяти годах, за которые Одиссей добирался домой из-под Трои."
       },
       "url": null,
-      "visible": "public"
+      "visible": "public",
+      "tags": [
+        "myths"
+      ]
     },
     {
       "id": "d40431b1-bb0c-4dc6-927c-861d7f7cfa99",
@@ -618,11 +714,14 @@
         "ru": ""
       },
       "text": {
-        "en": "",
-        "ru": ""
+        "en": "Yuval Noah Harari on the questions of today: work, freedom, fake news, religion, education and meaning.",
+        "ru": "Юваль Ной Харари о вопросах сегодняшнего дня: работа, свобода, фейковые новости, религия, образование и смысл."
       },
       "url": null,
-      "visible": "public"
+      "visible": "public",
+      "tags": [
+        "history"
+      ]
     },
     {
       "id": "e9de5115-50a2-47d4-b49c-4f5d85dcb0a4",
@@ -635,11 +734,14 @@
         "ru": ""
       },
       "text": {
-        "en": "",
-        "ru": ""
+        "en": "Selected lives of Christian saints: traditional stories of faith, trials and miracles.",
+        "ru": "Избранные жизнеописания христианских святых: традиционные рассказы о вере, испытаниях и чудесах."
       },
       "url": null,
-      "visible": "public"
+      "visible": "public",
+      "tags": [
+        "spirit"
+      ]
     },
     {
       "id": "a75f37e8-b7a8-4c22-b84b-52fc364eb64c",
@@ -652,11 +754,14 @@
         "ru": ""
       },
       "text": {
-        "en": "",
-        "ru": ""
+        "en": "Sayings of the Buddha in short verses, one of the best-known texts of early Buddhism.",
+        "ru": "Изречения Будды в коротких стихах, один из самых известных текстов раннего буддизма."
       },
       "url": null,
-      "visible": "public"
+      "visible": "public",
+      "tags": [
+        "spirit"
+      ]
     },
     {
       "id": "85602f11-5edc-4fce-a51e-b82ce11ccac5",
@@ -669,11 +774,14 @@
         "ru": ""
       },
       "text": {
-        "en": "",
-        "ru": ""
+        "en": "Stephen Hawking and Leonard Mlodinow on why the universe exists and why its laws are the way they are.",
+        "ru": "Стивен Хокинг и Леонард Млодинов о том, почему существует Вселенная и почему её законы именно такие."
       },
       "url": null,
-      "visible": "public"
+      "visible": "public",
+      "tags": [
+        "science"
+      ]
     },
     {
       "id": "7e36ebb3-b452-4536-ab50-8ddf7ee33dad",
@@ -686,11 +794,14 @@
         "ru": ""
       },
       "text": {
-        "en": "",
-        "ru": ""
+        "en": "Evgeniya Shestakova’s practical course in voice and speech, with exercises.",
+        "ru": "Практический курс Евгении Шестаковой по постановке голоса и речи, с упражнениями."
       },
       "url": null,
-      "visible": "public"
+      "visible": "public",
+      "tags": [
+        "words"
+      ]
     },
     {
       "id": "330221cf-78de-4d45-838e-b2794cbf0eb8",
@@ -703,11 +814,14 @@
         "ru": ""
       },
       "text": {
-        "en": "",
-        "ru": ""
+        "en": "Fitness trainer Irina Brekht sorts out food myths and explains calories, protein, fat and carbohydrates.",
+        "ru": "Фитнес-тренер Ирина Брехт разбирает мифы о питании и объясняет, что такое калории, белки, жиры и углеводы."
       },
       "url": null,
-      "visible": "public"
+      "visible": "public",
+      "tags": [
+        "health"
+      ]
     },
     {
       "id": "453a0c2b-e20d-4903-9cb5-eb862b289473",
@@ -720,11 +834,15 @@
         "ru": ""
       },
       "text": {
-        "en": "",
-        "ru": ""
+        "en": "Popular endocrinology by three Moscow State University physiologists: what hormones are and what they do in the body.",
+        "ru": "Популярная эндокринология от трёх физиологов МГУ: что такое гормоны и что они делают в организме."
       },
       "url": null,
-      "visible": "public"
+      "visible": "public",
+      "tags": [
+        "health",
+        "science"
+      ]
     },
     {
       "id": "64bfaf73-fb03-423d-945d-44c7fa592908",
@@ -737,11 +855,15 @@
         "ru": ""
       },
       "text": {
-        "en": "",
-        "ru": ""
+        "en": "Anthropologist James Frazer compares Old Testament stories and customs with myths and rituals of peoples around the world.",
+        "ru": "Антрополог Джеймс Фрэзер сравнивает сюжеты и обычаи Ветхого Завета с мифами и обрядами народов мира."
       },
       "url": null,
-      "visible": "public"
+      "visible": "public",
+      "tags": [
+        "myths",
+        "spirit"
+      ]
     },
     {
       "id": "21914da1-6cac-4274-bdeb-5d9e1328be1b",
@@ -758,13 +880,458 @@
         "ru": ""
       },
       "url": null,
-      "visible": "public"
+      "visible": "public",
+      "tags": [
+        "science"
+      ]
     },
     {
       "id": "cf02fdc1-8605-47b8-b93a-185421d777ba",
       "title": {
         "en": "Погребённый великан",
         "ru": "Погребённый великан"
+      },
+      "author": {
+        "en": "",
+        "ru": ""
+      },
+      "text": {
+        "en": "A novel by Kazuo Ishiguro. In a Britain after King Arthur, where a mist takes away memories, an elderly couple sets out to find their son.",
+        "ru": "Роман Кадзуо Исигуро. В Британии после короля Артура, где туман отнимает память, пожилая пара отправляется искать сына."
+      },
+      "url": null,
+      "visible": "public",
+      "tags": [
+        "fiction"
+      ]
+    },
+    {
+      "id": "0d4c2564-2bb6-4cb4-9449-32c53ae1efe3",
+      "title": {
+        "en": "6 прогулок в литературных лесах",
+        "ru": "6 прогулок в литературных лесах"
+      },
+      "author": {
+        "en": "",
+        "ru": ""
+      },
+      "text": {
+        "en": "Six lectures by Umberto Eco on how stories work and what a reader does inside them.",
+        "ru": "Шесть лекций Умберто Эко о том, как устроены истории и что внутри них делает читатель."
+      },
+      "url": null,
+      "visible": "public",
+      "tags": [
+        "words"
+      ]
+    },
+    {
+      "id": "da3c7930-9c45-4a89-94ea-def209cd1d15",
+      "title": {
+        "en": "Имя Розы",
+        "ru": "Имя Розы"
+      },
+      "author": {
+        "en": "",
+        "ru": ""
+      },
+      "text": {
+        "en": "Umberto Eco’s novel: in 1327 the monk William of Baskerville investigates deaths in an abbey with a secret library.",
+        "ru": "Роман Умберто Эко: в 1327 году монах Вильгельм Баскервильский расследует смерти в аббатстве с тайной библиотекой."
+      },
+      "url": null,
+      "visible": "public",
+      "tags": [
+        "fiction"
+      ]
+    },
+    {
+      "id": "75662705-aba5-42c8-9df5-b2aefe70957f",
+      "title": {
+        "en": "Мастер и Маргарита",
+        "ru": "Мастер и Маргарита"
+      },
+      "author": {
+        "en": "",
+        "ru": ""
+      },
+      "text": {
+        "en": "Mikhail Bulgakov’s novel: the devil visits Moscow of the 1930s, while a writer and the woman who loves him are bound to a book about Pontius Pilate.",
+        "ru": "Роман Михаила Булгакова: в Москву 1930-х приезжает дьявол, а судьбы писателя и женщины, которая его любит, связаны с книгой о Понтии Пилате."
+      },
+      "url": null,
+      "visible": "public",
+      "tags": [
+        "fiction"
+      ]
+    },
+    {
+      "id": "00b9a991-4cd9-471d-b4c2-21b606817d44",
+      "title": {
+        "en": "Сто лет одиночества",
+        "ru": "Сто лет одиночества"
+      },
+      "author": {
+        "en": "",
+        "ru": ""
+      },
+      "text": {
+        "en": "Gabriel García Márquez’s novel about seven generations of the Buendía family in the town of Macondo, where miracles are part of everyday life.",
+        "ru": "Роман Габриэля Гарсиа Маркеса о семи поколениях семьи Буэндиа в городке Макондо, где чудеса часть обычной жизни."
+      },
+      "url": null,
+      "visible": "public",
+      "tags": [
+        "fiction"
+      ]
+    },
+    {
+      "id": "e99d6be8-5c83-43ac-af42-2acfc07aa4ab",
+      "title": {
+        "en": "Несерьёзная педагогика",
+        "ru": "Несерьёзная педагогика"
+      },
+      "author": {
+        "en": "",
+        "ru": ""
+      },
+      "text": {
+        "en": "Radio talks that Janusz Korczak gave in the 1930s as the Old Doctor, about children and how to be with them.",
+        "ru": "Радиобеседы 1930-х годов, которые Януш Корчак вёл под именем Старого Доктора: о детях и о том, как быть рядом с ними."
+      },
+      "url": null,
+      "visible": "public",
+      "tags": [
+        "psychology"
+      ]
+    },
+    {
+      "id": "2f7075f2-cb0a-4b45-8fff-140b3b25c7c4",
+      "title": {
+        "en": "Будда, мозг и нейрофизиология счастья",
+        "ru": "Будда, мозг и нейрофизиология счастья"
+      },
+      "author": {
+        "en": "",
+        "ru": ""
+      },
+      "text": {
+        "en": "Tibetan teacher Yongey Mingyur Rinpoche explains meditation through both Buddhism and brain research, with simple practices.",
+        "ru": "Тибетский учитель Йонге Мингьюр Ринпоче объясняет медитацию и через буддизм, и через исследования мозга, с простыми практиками."
+      },
+      "url": null,
+      "visible": "public",
+      "tags": [
+        "psychology",
+        "spirit",
+        "science"
+      ]
+    },
+    {
+      "id": "ea73788d-0dbc-4289-acd0-2a2a74ce6436",
+      "title": {
+        "en": "Кто написал Библию?",
+        "ru": "Кто написал Библию?"
+      },
+      "author": {
+        "en": "",
+        "ru": ""
+      },
+      "text": {
+        "en": "An investigation into who wrote the books of the Bible, when, and how scholars can tell.",
+        "ru": "Расследование о том, кто и когда написал книги Библии и как учёные об этом узнают."
+      },
+      "url": null,
+      "visible": "public",
+      "tags": [
+        "history",
+        "spirit"
+      ]
+    },
+    {
+      "id": "79c16c69-6ba7-479e-b2cc-d564b25f512b",
+      "title": {
+        "en": "Фрэнни и Зуи",
+        "ru": "Фрэнни и Зуи"
+      },
+      "author": {
+        "en": "",
+        "ru": ""
+      },
+      "text": {
+        "en": "J. D. Salinger’s story of a brother and a sister from the Glass family, about a crisis of faith and a long talk that helps.",
+        "ru": "Книга Дж. Д. Сэлинджера о сестре и брате из семьи Глассов: о духовном кризисе и долгом разговоре, который помогает."
+      },
+      "url": null,
+      "visible": "public",
+      "tags": [
+        "fiction"
+      ]
+    },
+    {
+      "id": "a680112a-baed-4866-9312-df7d1e10193e",
+      "title": {
+        "en": "Гарри Поттер и методы рационального мышления",
+        "ru": "Гарри Поттер и методы рационального мышления"
+      },
+      "author": {
+        "en": "",
+        "ru": ""
+      },
+      "text": {
+        "en": "Fan fiction by Eliezer Yudkowsky in which Harry was raised by a scientist and studies magic with the scientific method.",
+        "ru": "Фанфик Элиезера Юдковского, в котором Гарри вырос в семье учёного и изучает магию научным методом."
+      },
+      "url": null,
+      "visible": "public",
+      "tags": [
+        "fiction"
+      ]
+    },
+    {
+      "id": "1366d972-7902-4ffb-9505-fd97e0accee5",
+      "title": {
+        "en": "101 дзэнская история",
+        "ru": "101 дзэнская история"
+      },
+      "author": {
+        "en": "",
+        "ru": ""
+      },
+      "text": {
+        "en": "Short stories about Chinese and Japanese Zen teachers, collected by Nyogen Senzaki and Paul Reps.",
+        "ru": "Короткие истории о китайских и японских учителях дзэн, собранные Нёгэном Сэндзаки и Полом Репсом."
+      },
+      "url": null,
+      "visible": "public",
+      "tags": [
+        "spirit"
+      ]
+    },
+    {
+      "id": "c0699016-5275-4740-a09d-6a1b1295abd3",
+      "title": {
+        "en": "Мечтают ли андроиды об электроовцах",
+        "ru": "Мечтают ли андроиды об электроовцах"
+      },
+      "author": {
+        "en": "",
+        "ru": ""
+      },
+      "text": {
+        "en": "Philip K. Dick’s novel about a hunter of runaway androids and about what makes someone human. The film Blade Runner is based on it.",
+        "ru": "Роман Филипа К. Дика об охотнике на беглых андроидов и о том, что делает человека человеком. По нему снят фильм «Бегущий по лезвию»."
+      },
+      "url": null,
+      "visible": "public",
+      "tags": [
+        "fiction"
+      ]
+    },
+    {
+      "id": "480ef8b4-20d7-4138-a43f-ea553694498e",
+      "title": {
+        "en": "Сиддхартха",
+        "ru": "Сиддхартха"
+      },
+      "author": {
+        "en": "",
+        "ru": ""
+      },
+      "text": {
+        "en": "Hermann Hesse’s short novel about a young man in ancient India who leaves home to find his own way to wisdom.",
+        "ru": "Небольшой роман Германа Гессе о юноше из древней Индии, который уходит из дома искать свой путь к мудрости."
+      },
+      "url": null,
+      "visible": "public",
+      "tags": [
+        "fiction",
+        "spirit"
+      ]
+    },
+    {
+      "id": "2195a712-08f6-4d8a-81de-b3b9b3b14cc5",
+      "title": {
+        "en": "Путешествие в Элевсин",
+        "ru": "Путешествие в Элевсин"
+      },
+      "author": {
+        "en": "",
+        "ru": ""
+      },
+      "text": {
+        "en": "Victor Pelevin’s 2023 novel set in a simulated ancient Rome, whose emperor is a literary algorithm. It continues the world of “Transhumanism Inc.” and “KGBT+”.",
+        "ru": "Роман Виктора Пелевина 2023 года: действие идёт в симуляции Древнего Рима, где император это литературный алгоритм. Продолжает мир «Transhumanism Inc.» и «KGBT+»."
+      },
+      "url": null,
+      "visible": "public",
+      "tags": [
+        "fiction"
+      ]
+    },
+    {
+      "id": "7d8a7ad2-506a-44a4-a20f-b86e97d2d753",
+      "title": {
+        "en": "Лисьи броды",
+        "ru": "Лисьи броды"
+      },
+      "author": {
+        "en": "",
+        "ru": ""
+      },
+      "text": {
+        "en": "Anna Starobinets’s adventure novel with a touch of the supernatural: 1945, a village on the Manchurian border, an escaped prisoner who has lost his memory, and fox spirits.",
+        "ru": "Приключенческий роман Анны Старобинец с мистикой: 1945 год, село на границе с Маньчжурией, беглый заключённый без памяти и лисы-оборотни."
+      },
+      "url": null,
+      "visible": "public",
+      "tags": [
+        "fiction"
+      ]
+    },
+    {
+      "id": "018c294b-d883-4c95-8e5f-9f06d9bf8cc2",
+      "title": {
+        "en": "Дом на колёсах",
+        "ru": "Дом на колёсах"
+      },
+      "author": {
+        "en": "Галина Соколинская",
+        "ru": "Галина Соколинская"
+      },
+      "text": {
+        "en": "",
+        "ru": ""
+      },
+      "url": null,
+      "visible": "public"
+    },
+    {
+      "id": "2f38c684-b1fa-40f7-8894-7790173a7202",
+      "title": {
+        "en": "Вторая жизнь Уве",
+        "ru": "Вторая жизнь Уве"
+      },
+      "author": {
+        "en": "",
+        "ru": ""
+      },
+      "text": {
+        "en": "Fredrik Backman’s novel about a grumpy widower whose plans are upset by his new neighbours.",
+        "ru": "Роман Фредрика Бакмана о ворчливом вдовце, планы которого нарушают новые соседи."
+      },
+      "url": null,
+      "visible": "public",
+      "tags": [
+        "fiction"
+      ]
+    },
+    {
+      "id": "22dbbfbe-83b8-4025-b123-f8fd28771850",
+      "title": {
+        "en": "Эпос о Гильгамеше",
+        "ru": "Эпос о Гильгамеше"
+      },
+      "author": {
+        "en": "",
+        "ru": ""
+      },
+      "text": {
+        "en": "One of the oldest works of literature: the king of Uruk loses his friend Enkidu and goes looking for immortality.",
+        "ru": "Одно из древнейших произведений литературы: царь Урука теряет друга Энкиду и отправляется искать бессмертие."
+      },
+      "url": null,
+      "visible": "public",
+      "tags": [
+        "myths"
+      ]
+    },
+    {
+      "id": "50c63dd8-55c6-4fe0-9807-aa2df9d4d0f7",
+      "title": {
+        "en": "Вглядываясь в солнце",
+        "ru": "Вглядываясь в солнце"
+      },
+      "author": {
+        "en": "",
+        "ru": ""
+      },
+      "text": {
+        "en": "Psychotherapist Irvin Yalom on the fear of death and how facing it can make life fuller.",
+        "ru": "Психотерапевт Ирвин Ялом о страхе смерти и о том, как встреча с ним может сделать жизнь полнее."
+      },
+      "url": null,
+      "visible": "public",
+      "tags": [
+        "psychology"
+      ]
+    },
+    {
+      "id": "db5fd0f8-9980-40e0-a922-90711ec4f218",
+      "title": {
+        "en": "TED talks: слова меняют мир",
+        "ru": "TED talks: слова меняют мир"
+      },
+      "author": {
+        "en": "",
+        "ru": ""
+      },
+      "text": {
+        "en": "Chris Anderson, the head of TED, on how to prepare a talk and share an idea with an audience.",
+        "ru": "Крис Андерсон, глава TED, о том, как подготовить выступление и поделиться идеей с залом."
+      },
+      "url": null,
+      "visible": "public",
+      "tags": [
+        "words"
+      ]
+    },
+    {
+      "id": "fe049d33-48f2-40e1-abb1-8402b29d68fe",
+      "title": {
+        "en": "Очаровательный кишечник",
+        "ru": "Очаровательный кишечник"
+      },
+      "author": {
+        "en": "",
+        "ru": ""
+      },
+      "text": {
+        "en": "Giulia Enders explains with humour how digestion works and how the gut affects health and mood.",
+        "ru": "Джулия Эндерс с юмором объясняет, как работает пищеварение и как кишечник влияет на здоровье и настроение."
+      },
+      "url": null,
+      "visible": "public",
+      "tags": [
+        "health",
+        "science"
+      ]
+    },
+    {
+      "id": "2a657e0f-b24a-4e07-a31d-3191af38b9ce",
+      "title": {
+        "en": "Маленький принц",
+        "ru": "Маленький принц"
+      },
+      "author": {
+        "en": "",
+        "ru": ""
+      },
+      "text": {
+        "en": "Antoine de Saint-Exupéry’s tale of a pilot in the desert and a boy from a tiny planet, about friendship, love and responsibility.",
+        "ru": "Сказка Антуана де Сент-Экзюпери о лётчике в пустыне и мальчике с крошечной планеты, о дружбе, любви и ответственности."
+      },
+      "url": null,
+      "visible": "public",
+      "tags": [
+        "fiction"
+      ]
+    },
+    {
+      "id": "983b1aa4-190a-474e-b281-5ec67dc5e5d8",
+      "title": {
+        "en": "птица воробей",
+        "ru": "птица воробей"
       },
       "author": {
         "en": "",
@@ -780,6 +1347,28 @@
   ],
   "volunteering": [],
   "photos": [
+    {
+      "id": "c9804af6-b9d6-4c64-8c8f-ccd5c28e92f1",
+      "file": "8d65286f90712a61.jpg",
+      "caption": {
+        "en": "",
+        "ru": ""
+      },
+      "date": "",
+      "visible": "public",
+      "country": "IL"
+    },
+    {
+      "id": "bddf4dc3-0ca2-460c-a41e-264c8f9417bc",
+      "file": "8dcc512edb1c48c2.jpg",
+      "caption": {
+        "en": "",
+        "ru": ""
+      },
+      "date": "",
+      "visible": "public",
+      "country": "TH"
+    },
     {
       "id": "2c02cdff-091f-4829-8d78-e18148fe0d76",
       "file": "99c0aa26dbd5ee52.jpg",
