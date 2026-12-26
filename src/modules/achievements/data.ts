@@ -3,7 +3,7 @@ import { flagsIn } from '../../games/earth.ts'
 import { span } from '../about/years.ts'
 import type { Content } from '../../core/content'
 
-type Id = 'first' | 'three' | 'session' | 'subscribe' | 'group' | 'book' | 'shapes' | 'stack' | 'rally' | 'run' | 'globe' | 'defense' | 'poem'
+type Id = 'first' | 'three' | 'session' | 'subscribe' | 'group' | 'book' | 'shapes' | 'stack' | 'rally' | 'run' | 'globe' | 'defense' | 'poem' | 'mate' | 'garden' | 'feed' | 'coffee'
 export type Achievement = {
   id: Id
   name: TextId
@@ -37,4 +37,8 @@ export const ACHIEVEMENTS: Achievement[] = [
   make('globe', 'globe', 1, (c) => stories(c).some((s) => flagsIn(s.title.en + s.place.en).length > 0)),
   make('defense', 'defense', 1, () => true),
   make('poem', 'poem', 1, () => true),
+  make('mate', 'mate', 3, () => true),
+  make('garden', 'garden', 3, (c) => c.meetings.length > 0),
+  make('feed', 'feed', 5, () => true),
+  make('coffee', 'coffee', 1, (c) => c.skills.some((p) => /develop/i.test(p.name.en))),
 ]

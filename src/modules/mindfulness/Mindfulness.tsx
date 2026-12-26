@@ -1,10 +1,14 @@
+import { lazy } from 'react'
 import type { Meeting, Visibility } from '../../content/site'
 import { useContent, useList } from '../../core/content'
 import { useI18n } from '../../core/i18n'
 import { Link } from '../../core/router'
-import { Title } from '../../ui/bits'
+import { Slot } from '../../games/Slot'
+import { Text, Title } from '../../ui/bits'
 import { both, readBoth, useEditor, VISIBILITY } from '../../ui/Editor'
 import { badLink, Controls, DELETE, Empty, LINK, NEEDS_NAME, newId, outside, readLink, split, Toolbar } from '../../ui/entries'
+
+const Garden = lazy(() => import('../../games/GardenGame'))
 
 export function Mindfulness() {
   const { t } = useI18n()
@@ -53,6 +57,13 @@ export function Mindfulness() {
           </div>
         </article>
       ))}
+      <section className="part" aria-labelledby="garden-h">
+        <div>
+          <h2 id="garden-h"><Text id="garden.title" /></h2>
+          <p><Text id="garden.lead" area /></p>
+        </div>
+        <Slot><Garden /></Slot>
+      </section>
     </>
   )
 }

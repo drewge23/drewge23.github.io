@@ -37,12 +37,15 @@ const PHASES: L[] = [
 ]
 const COUNT = 4, ROUNDS = 4
 
-function Breath({ done }: Play) {
+/** `during`: how far it is, 0–1; null while nobody is breathing. */
+export function Breath({ done, during }: { done: () => void; during?: (share: number | null) => void }) {
   const { t } = useI18n()
   const clock = useClock(COUNT * PHASES.length * ROUNDS, done)
   const running = clock.passed !== null && !clock.over
   const beat = Math.floor(clock.passed ?? 0)
   const phase = Math.floor(beat / COUNT) % PHASES.length
+  const share = running ? beat / (COUNT * PHASES.length * ROUNDS) : null
+  useEffect(() => during?.(share), [share]) // eslint-disable-line react-hooks/exhaustive-deps
   return (
     <div className="player">
       <div className="breath">

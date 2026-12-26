@@ -51,7 +51,10 @@ the top of `Booking.tsx` and `MyWeek.tsx`; if Google changes its layout, adjust 
 - **Cursors:** each tab in the registry has `cursor: 'arrow'` or `'ball'` (changes colour); both have an echo; see `src/ui/cursors.tsx`.
 
 ## Games
-Six small games, all in `src/games` (rules in the `.ts` files, what you see in the `.tsx` files, tests in `tools/games.test.ts`). They load only on their own tab and use no libraries.
+Six small games, mate in one, a breathing garden, a terminal and a sparrow, all in `src/games` (rules in the `.ts` files, what you see in the `.tsx` files, tests in `tools/games.test.ts` and `tools/chess.test.ts`). The games load only on their own tab and use no libraries.
+
+- **Mate in one:** in “Me” mode press the pencil under the board and paste positions in FEN, one per line, with `| a few words` after it if you like. Practice positions fill the list up to six.
+- **Sparrow:** type `sparrow` in the terminal (Overview, under Development) to send it away or call it back. Solved positions, the garden and the sparrow's trust are kept in the visitor's browser.
 
 - **Badminton** opens from the skill whose English name contains "Badminton".
 - **The run** in About me builds its platforms from everything on the timeline that has a year.

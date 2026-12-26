@@ -5,7 +5,7 @@ import { TOUCH, useMedia } from '../core/media'
 import { useProgress } from '../core/progress'
 import { toBooking } from '../ui/BookLink'
 import { advance, attacks, begin, busy, canPlace, COST, HEARTS, N, place, WAVES, type Battle, type Kind } from './defense.ts'
-import { PieceArt } from './pieces'
+import { boardKeys, PieceArt } from './pieces'
 
 const KINDS: { id: Kind; name: L }[] = [
   { id: 'pawn', name: { en: 'Pawn', ru: 'Пешка' } }, { id: 'knight', name: { en: 'Knight', ru: 'Конь' } },
@@ -51,17 +51,9 @@ export default function Defense() {
 
   return (
     <div className="defense" ref={box}>
-      <div className="field">
+      <div className="playfield">
         <div className="board eight" dir="ltr" role="group" aria-label={t({ en: 'Chess board', ru: 'Шахматная доска' })} onPointerLeave={() => setHere(null)}
-          onKeyDown={(e) => {
-            const step = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -N, ArrowDown: N }[e.key]
-            if (!step) return
-            e.preventDefault()
-            const to = tab + step
-            if (to < 0 || to >= N * N || (Math.abs(step) === 1 && Math.floor(to / N) !== Math.floor(tab / N))) return
-            setTab(to)
-            ;(e.currentTarget.children[to] as HTMLElement).focus()
-          }}>
+          onKeyDown={boardKeys(tab, setTab)}>
           {Array.from({ length: N * N }, (_, i) => {
             const piece = b.pieces.find((p) => p.at === i), foe = b.foes.find((f) => f.at === i)
             const what = piece ? `, ${name(piece.kind)}` : foe ? `, ${t({ en: 'black pawn', ru: 'чёрная пешка' })}` : ''

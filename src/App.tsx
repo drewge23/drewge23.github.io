@@ -6,6 +6,7 @@ import { CAN_EDIT, useSession } from './core/session'
 import { useProgress } from './core/progress'
 import { MODULES, visibleModules } from './modules/registry'
 import { EditText } from './ui/bits'
+import { Sparrow } from './games/Sparrow'
 import { BookLink } from './ui/BookLink'
 import { useCursor } from './ui/cursors'
 import { Memphis } from './ui/Memphis'
@@ -106,6 +107,7 @@ export function App() {
           )}
         </main>
         <Memphis />
+        <Sparrow />
       </div>
 
       <BookLink />

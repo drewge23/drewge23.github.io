@@ -1,11 +1,12 @@
 import { useState } from 'react'
 import type { Exercise, ExerciseKind, Visibility } from '../../content/site'
-import { useList } from '../../core/content'
+import { useContent, useList } from '../../core/content'
 import { useI18n, type L } from '../../core/i18n'
 import { useProgress } from '../../core/progress'
 import { Text } from '../../ui/bits'
 import { both, readBoth, useEditor, VISIBILITY } from '../../ui/Editor'
 import { Controls, DELETE, Empty, NEEDS_NAME, newId, split, Toolbar, useOwner } from '../../ui/entries'
+import { garden, grow } from '../../games/garden.ts'
 import { PLAYERS } from './players'
 
 const KINDS: { id: ExerciseKind; label: L; color: string }[] = [
@@ -18,13 +19,23 @@ const KINDS: { id: ExerciseKind; label: L; color: string }[] = [
 
 export function Exercises() {
   const { t } = useI18n()
-  const { award } = useProgress()
+  const { award, say } = useProgress()
+  const { meetings } = useContent()
   const { items, put, remove } = useList('exercises')
   const edit = useEditor()
   const owner = useOwner()
   const [openId, setOpenId] = useState<string | null>(null)
   const item = items.find((e) => e.id === openId) ?? items[0]
   const Player = item && PLAYERS[item.kind]
+
+  const done = (e: Exercise) => {
+    if (e.kind === 'breath') {
+      grow()
+      if (meetings.length) say({ en: 'A new plant is growing in the Mindfulness tab', ru: 'Во вкладке «Осознанность» выросло новое растение' })
+      award('garden', String(garden().length))
+    }
+    award('exercise', e.id)
+  }
 
   const open = (e?: Exercise) =>
     edit({
@@ -71,7 +82,7 @@ export function Exercises() {
           <article className={'box exercise' + (item.visible === 'private' || item.draft ? ' secret' : '')}>
             <h3 className="name">{t(item.name)}</h3>
             {item.kind !== 'steps' && t(item.text) && <p className="prose">{t(item.text)}</p>}
-            <Player key={item.id + item.kind + item.minutes} item={item} done={() => award('exercise', item.id)} />
+            <Player key={item.id + item.kind + item.minutes} item={item} done={() => done(item)} />
             <Controls item={item} name={t(item.name)} put={put} edit={() => open(item)} />
           </article>
         </div>

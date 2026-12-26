@@ -7,8 +7,10 @@ import { badLink, Controls, DELETE, Empty, LINK, NEEDS_NAME, newId, outside, rea
 import { Slot } from '../../games/Slot'
 
 const Rally = lazy(() => import('../../games/RallyGame'))
-/** This skill can be tried on the spot. */
-export const isBadminton = (p: Point) => /badminton/i.test(p.name.en)
+const Terminal = lazy(() => import('../../games/Terminal'))
+/** These skills can be tried on the spot. */
+const isDevelopment = (p: Point) => /develop/i.test(p.name.en)
+const isBadminton = (p: Point) => /badminton/i.test(p.name.en)
 
 /** A list of points, each with a brief description. */
 export function Points() {
@@ -17,6 +19,7 @@ export function Points() {
   const { items, put, remove } = useList('skills')
   const edit = useEditor()
   const [court, setCourt] = useState(false)
+  const [terminal, setTerminal] = useState(false)
   const open = (p?: Point) =>
     edit({
       title: p?.name ?? { en: 'Add a point', ru: 'Добавить пункт' },
@@ -43,6 +46,9 @@ export function Points() {
                 {isBadminton(p) && (court
                   ? <Slot><Rally /></Slot>
                   : <button className="btn start" onClick={() => setCourt(true)}>{t({ en: 'Play a rally with me', ru: 'Сыграть со мной' })}</button>)}
+                {isDevelopment(p) && (terminal
+                  ? <Slot><Terminal close={() => setTerminal(false)} /></Slot>
+                  : <button className="btn start" onClick={() => setTerminal(true)}>{t({ en: 'Open the terminal', ru: 'Открыть терминал' })}</button>)}
                 <Controls item={p} name={t(p.name)} put={put} edit={() => open(p)} />
               </div>
             </li>
