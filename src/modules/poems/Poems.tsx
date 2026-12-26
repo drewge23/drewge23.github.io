@@ -16,13 +16,16 @@ const ru = (s: string) => ({ en: s, ru: s })
 const nameOf = (p: Poem) => p.title || p.text.trim().split('\n')[0].replace(/[\s.,;:—–-]+$/, '') + '…'
 
 export function Poems() {
-  const { lang, setLang, t } = useI18n()
+  const { lang, t } = useI18n()
   const { role } = useSession()
+  const owner = role === 'owner'
   const { say } = useProgress()
   const { poems, update } = useContent()
   const edit = useEditor()
   const [openId, setOpenId] = useState<string | null>(null)
-  const owner = role === 'owner'
+  /** In the other languages the poems wait to be asked for; the site keeps its language. */
+  const [asked, setAsked] = useState(false)
+  const seen = lang === 'ru' || owner || asked
   const at = Math.max(0, poems.findIndex((p) => p.id === openId))
   const poem: Poem | undefined = poems[at]
 
@@ -62,14 +65,14 @@ export function Poems() {
       <OwnBook />
       {owner && <button className="btn save start" onClick={() => open()}>Добавить стихотворение +</button>}
       {!poem && owner && <p className="note">Стихов пока нет. Гости видят здесь только магниты со словами.</p>}
-      {poem && lang !== 'ru' && !owner && (
+      {poem && !seen && (
         <div className="box soon">
           <p>{t({ en: 'My poems are in Russian.', ru: '' })}</p>
-          <button className="btn" onClick={() => setLang('ru')}>{t({ en: 'Read them in Russian', ru: '' })}</button>
+          <button className="btn" onClick={() => setAsked(true)}>{t({ en: 'Read them in Russian', ru: '' })}</button>
         </div>
       )}
-      {poem && (lang === 'ru' || owner) && (
-        <div className={'poems' + (poems.length > 1 ? '' : ' single')}>
+      {poem && seen && (
+        <div lang="ru" dir="ltr" className={'poems' + (poems.length > 1 ? '' : ' single')}>
           {poems.length > 1 && (
             <ul className="contents" aria-label="Все стихи">
               {poems.map((p, i) => (
