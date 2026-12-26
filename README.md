@@ -52,6 +52,7 @@ the top of `Booking.tsx` and `MyWeek.tsx`; if Google changes its layout, adjust 
   `LISTS` (can be published) or `NEVER` (always private). `useList('name')` gives add, change, delete and undo.
 - **A new kind of exercise:** add a player in `src/modules/exercises/players.tsx` and a kind in `Exercises.tsx`.
 - **Tags on “Exercises & books”:** `src/modules/practice/groups.ts`. Each tag has its own address (`/exercises#math`). An exercise is shown under the tag chosen in its edit window; games are listed per tag in `Practice.tsx`. Visitors don't see empty tags.
+- **People helped, hours:** press the pencil under “Find me” on the overview. Visitors see a number once it is filled in.
 - **Book tags:** typed in a book's edit window, separated by commas; the ones with a translation are in `src/modules/books/tags.ts`.
 - **What the photo says:** press the pencil on the photo; one tip or fact per line.
 - **Discount for the first achievement:** a line in the first achievement's message (`App.tsx`) and one of the photo's tips. The site only says so: nothing is checked, so ask the student to show the cup.

@@ -61,6 +61,11 @@ export const TEXTS = {
   /** Empty = visitors don't see the block. */
   'overview.about': { en: '', ru: '' },
   'overview.contacts': { en: 'Find me', ru: 'Где меня найти' },
+  'helped.people': { en: 'People helped', ru: 'Скольким помог' },
+  'helped.hours': { en: 'Hours spent helping people', ru: 'Часов помощи людям' },
+  /** Empty = visitors don't see the number. */
+  'helped.people.number': { en: '', ru: '' },
+  'helped.hours.number': { en: '', ru: '' },
   'overview.reviews': { en: 'What students say', ru: 'Что говорят ученики' },
   'calendar.title': { en: 'My week ahead', ru: 'Моя неделя' },
   'booking.title': { en: 'Book a free meeting', ru: 'Записаться на бесплатную встречу' },
