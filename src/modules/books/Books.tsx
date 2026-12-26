@@ -5,11 +5,8 @@ import { useI18n } from '../../core/i18n'
 import { Text } from '../../ui/bits'
 import { both, readBoth, useEditor, VISIBILITY } from '../../ui/Editor'
 import { badLink, Controls, DELETE, Empty, LINK, NEEDS_NAME, newId, outside, readLink, split, Toolbar, useOwner } from '../../ui/entries'
+import { COVERS, hash } from './look'
 import { inUse, nameOf, readTags, TAGS } from './tags'
-
-const COVERS = ['var(--pink)', 'var(--yellow)', 'var(--mint)', 'var(--purple)', 'var(--orange)', 'var(--white)']
-/** Same book, same look, wherever it lies in the pile. */
-const hash = (s: string) => [...s].reduce((n, c) => (n * 31 + c.charCodeAt(0)) >>> 0, 7)
 
 export function Books() {
   const { t } = useI18n()

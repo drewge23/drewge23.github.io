@@ -309,6 +309,16 @@ dt { font-weight: 500; } dd { margin: 0; }
 .spine { width: 100%; min-height: 36px; padding: 5px 14px 6px 22px; border: 0; text-align: var(--start); background: linear-gradient(90deg, transparent 9px, var(--ink) 9px 11px, transparent 11px) var(--cover); display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; }
 .spine b { font: 600 .98rem/1.3 var(--serif); overflow-wrap: anywhere; } .spine small { font-size: .74rem; }
 .spine:hover b { text-decoration: underline; text-underline-offset: 3px; }
+.shelf-part { display: grid; gap: 20px; }
+.shelf { display: block; text-decoration: none; }
+.shelf ul { list-style: none; margin: 0; padding: 0 14px; height: 128px; overflow: hidden; display: flex; flex-wrap: wrap; justify-content: center; }
+.shelf li { height: 128px; display: flex; align-items: flex-end; margin-inline-end: -2px; }
+.shelf i { display: block; border: var(--line); border-bottom: 0; background: var(--cover); transition: translate .18s; }
+.shelf .banded { background: linear-gradient(transparent 14px, var(--ink) 14px 16px, transparent 16px 22px, var(--ink) 22px 24px, transparent 24px) var(--cover); }
+.shelf .lying { flex-direction: column; justify-content: flex-end; align-items: center; width: 186px; margin-inline: 5px 7px; }
+.shelf .lying b { border: var(--line); margin-bottom: -2px; background: var(--cover); padding: 1px 8px 2px; font: 600 .84rem/1.35 var(--serif); text-align: center; white-space: nowrap; overflow: hidden; }
+.shelf > span { display: block; border: var(--line); background: var(--yellow); box-shadow: 5px 5px 0 var(--ink); padding: 5px 16px 6px; text-align: center; font-weight: 500; font-size: .94rem; }
+.shelf:hover > span { background: var(--white); } .shelf li:hover i { translate: 0 -5px; }
 .filters { display: flex; flex-wrap: wrap; gap: 8px; pointer-events: auto; }
 .filters button { min-height: 34px; padding: 2px 11px; border: 1.5px solid var(--ink); background: none; font-size: .88rem; } .filters small { opacity: .65; }
 .filters button:hover { background: var(--white); } .filters button[aria-pressed=true] { background: var(--ink); color: var(--yellow); }
@@ -465,7 +475,7 @@ dt { font-weight: 500; } dd { margin: 0; }
 .sparrow button { --face: 1; position: absolute; left: -22px; bottom: -3px; width: 44px; height: 44px; padding: 0; border: 0; background: none; display: grid; align-items: end; justify-items: center; }
 .sparrow svg { display: block; width: 36px; overflow: visible; transform: scaleX(var(--face)); }
 .sparrow :is(.head, .body, .wing) { transform-box: fill-box; }
-.sparrow .head { transform-origin: 30% 90%; transition: rotate .12s; } .sparrow .body { transform-origin: 60% 90%; transition: rotate .12s; }
+.sparrow .head { transform-origin: 30% 90%; transition: rotate .12s; } .sparrow .body { transform-origin: 49% 97%; transition: rotate .12s; }
 .sparrow button:hover .head { rotate: -9deg; }
 .sparrow .peck .body { rotate: 34deg; } .sparrow .peck .head { rotate: 22deg; }
 .sparrow .wing { transform-origin: 100% 40%; } .sparrow .fly .wing { animation: flap .13s linear infinite alternate; } @keyframes flap { from { transform: rotate(70deg) scaleY(1.4); } to { transform: rotate(-35deg); } }

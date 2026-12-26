@@ -270,8 +270,8 @@ export function Sparrow() {
         <svg viewBox="0 0 46 42" aria-hidden="true">
           <g stroke="#111" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round">
             <path className="legs" d="M20 33v7M26 33v7M17 40h6M23 40h6" fill="none" />
-            <path d="M10 25L1 19l2 9 9 4z" fill="#7a4e2d" />
             <g className="body">
+              <path d="M10 25L1 19l2 9 9 4z" fill="#7a4e2d" />
               <path d="M8 24c0-9 7-13 14-13l8 0c5 3 6 8 5 13-1 7-6 10-13 10S8 31 8 24z" fill="#e9d3b4" />
               <g className="head">
                 <path d="M21 14a10 9.500 0 0120 0c0 5-4 9-10 9s-10-4-10-9z" fill="#fff" />
