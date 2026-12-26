@@ -34,6 +34,38 @@ export function pin(code: string, view: View, size: number, high = 0.17) {
   return { x: size / 2 + x * r * (1 + high), y: size / 2 - y * r * (1 + high), foot: { x: size / 2 + x * r, y: size / 2 - y * r }, z }
 }
 
+/** Emoji sit a little off centre in their own box, differently on every system, so each flag is drawn once and trimmed to what can be seen. */
+const trimmed = new Map<string, HTMLCanvasElement | null>()
+const EM = 64
+function flagArt(code: string) {
+  const known = trimmed.get(code)
+  if (known !== undefined) return known
+  const make = (w: number, h: number) => {
+    const el = Object.assign(document.createElement('canvas'), { width: w, height: h })
+    return [el, el.getContext('2d', { willReadFrequently: true })!] as const
+  }
+  const wide = EM * 3, [sheet, pen] = make(wide, wide)
+  pen.font = `${EM}px "Rubik Variable", sans-serif`
+  pen.textAlign = 'center'
+  pen.textBaseline = 'middle'
+  pen.fillText(flagOf(code), wide / 2, wide / 2)
+  const { data } = pen.getImageData(0, 0, wide, wide)
+  let [left, top, right, bottom] = [wide, wide, -1, -1]
+  for (let i = 0; i < wide * wide; i++) {
+    if (data[i * 4 + 3] < 40) continue
+    const x = i % wide, y = Math.floor(i / wide)
+    left = Math.min(left, x); right = Math.max(right, x); top = Math.min(top, y); bottom = Math.max(bottom, y)
+  }
+  let art: HTMLCanvasElement | null = null
+  if (right >= 0) {
+    const [el, to] = make(right - left + 1, bottom - top + 1)
+    to.drawImage(sheet, -left, -top)
+    art = el
+  }
+  trimmed.set(code, art)
+  return art
+}
+
 /** `routes`: countries in the order they were visited. */
 export function drawGlobe(pen: CanvasRenderingContext2D, size: number, view: View, codes: string[], routes: string[][], picked: string | null, opened: Set<string>) {
   const r = size * 0.39, c = size / 2
@@ -99,15 +131,14 @@ export function drawGlobe(pen: CanvasRenderingContext2D, size: number, view: Vie
 
   const pins = codes.map((code) => ({ code, ...pin(code, view, size, code === picked ? 0.24 : 0.17) })).filter((p) => p.z > 0.02)
   pins.sort((a, b) => Number(a.code === picked) - Number(b.code === picked) || a.z - b.z)
-  pen.textAlign = 'center'
-  pen.textBaseline = 'middle'
+  pen.imageSmoothingQuality = 'high'
   for (const p of pins) {
     const big = p.code === picked ? 17 : 12
     stroke(pen, [p.foot.x, p.foot.y, p.x, p.y], 3)
     disc(pen, p.code === picked ? YELLOW : opened.has(p.code) ? PAPER : WHITE, p.x, p.y, big, 2)
-    pen.font = `${big * 1.25}px "Rubik Variable", sans-serif`
-    pen.fillStyle = INK
-    pen.fillText(flagOf(p.code), p.x, p.y + 1)
+    const art = flagArt(p.code)
+    if (!art) continue
+    const k = (big * 1.25) / EM, w = art.width * k, h = art.height * k
+    pen.drawImage(art, p.x - w / 2, p.y - h / 2, w, h)
   }
-  pen.textBaseline = 'alphabetic'
 }

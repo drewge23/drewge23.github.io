@@ -85,8 +85,11 @@ main :is(h1, h2, h3, h4, p, iframe, label, img, a, button, .box, .deck, .portrai
 /* overview */
 .hero { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: clamp(40px, 8vw, 110px); align-items: center; }
 .hello { display: grid; gap: 28px; }
-.hello section { margin-top: 14px; }
-.hello h2 { font-size: 1.2rem; margin-bottom: 14px; }
+.about-me { padding: clamp(16px, 2.2vw, 24px); }
+.about-me.blank { border-style: dashed; box-shadow: none; background: none; }
+.foot { position: relative; z-index: 2; background: var(--paper); border-top: var(--line); pointer-events: auto; }
+.foot section { max-width: 1060px; margin: 0 auto; padding: 44px 40px 96px; display: grid; gap: 20px; }
+.foot h2 { font-size: 1.2rem; }
 .contacts { display: grid; grid-template-columns: repeat(auto-fill, minmax(148px, 1fr)); gap: 14px; }
 .contacts li { display: grid; }
 .contact { text-align: var(--start); background: none; display: flex; justify-content: flex-start; align-items: center; flex-wrap: wrap; gap: 0 9px; width: 100%; min-height: 48px; padding: 7px 12px; font-weight: 500; font-size: .95rem; }
@@ -119,13 +122,19 @@ main :is(h1, h2, h3, h4, p, iframe, label, img, a, button, .box, .deck, .portrai
 .skills > header { display: grid; gap: 12px; }
 .skills > header h2 { font-size: 1.9rem; line-height: 1.35; }
 .skills > .box { display: grid; gap: 28px; }
-.points { list-style: none; margin: 0; padding: 0; display: grid; gap: 24px; }
-.points li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 16px; }
-.points li > i { width: 20px; height: 20px; margin-top: 3px; border: var(--line); background: var(--mint); }
-.points li:nth-child(4n+2) > i { border-radius: 50%; background: var(--yellow); }
-.points li:nth-child(4n+3) > i { background: var(--purple); rotate: 45deg; }
-.points li:nth-child(4n) > i { border-radius: 50% 50% 0 0; background: var(--pink); }
-.points li > div { display: grid; gap: 7px; align-content: start; }
+.points { list-style: none; margin: 0; padding: 0; display: grid; }
+.points > li + li { border-top: 1.5px solid var(--ink); }
+.points > li > h3 > :is(button, .plain) { display: flex; align-items: center; gap: 16px; width: 100%; min-height: 58px; padding: 10px 6px; border: 0; background: none; font: inherit; text-align: var(--start); }
+.points > li > h3 > button:hover { background: var(--paper); }
+.points h3 i { flex: none; width: 18px; height: 18px; border: var(--line); background: var(--mint); }
+.points > li:nth-child(4n+2) > h3 i { border-radius: 50%; background: var(--yellow); }
+.points > li:nth-child(4n+3) > h3 i { background: var(--purple); rotate: 45deg; }
+.points > li:nth-child(4n) > h3 i { border-radius: 50% 50% 0 0; background: var(--pink); }
+.points .sign { flex: none; margin-inline-start: auto; width: 14px; height: 14px; background: linear-gradient(var(--ink) 0 0) center / 100% 2px no-repeat, linear-gradient(var(--ink) 0 0) center / 2px 100% no-repeat; transition: background-size .2s; }
+.points .on .sign { background-size: 100% 2px, 2px 0; }
+.points .inside { display: grid; gap: 16px; padding: 4px 6px 26px; animation: in .2s ease-out; }
+.points .inside > .prose { max-width: none; text-align: justify; text-wrap: wrap; hyphens: auto; }
+.points .more { justify-self: start; }
 .row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
 .row .mono { flex: none; }
 .secret { background: repeating-linear-gradient(-45deg, transparent 0 9px, #1111110f 9px 11px) !important; background-color: var(--white) !important; }
@@ -204,6 +213,9 @@ dialog legend, .field label { display: block; font-weight: 500; font-size: .95re
 .poem h2 { font-size: 1.7rem; margin-bottom: 22px; }
 .verse { font: 400 1.18rem/1.75 var(--serif); white-space: pre-wrap; overflow-wrap: anywhere; }
 .when { margin-top: 26px; font: italic 400 1rem var(--serif); }
+
+.own-book { display: grid; grid-template-columns: 90px minmax(0, 1fr); gap: 28px; align-items: center; }
+.own-book > div { display: grid; gap: 14px; justify-items: start; }
 
 /* page not found */
 .soon { display: grid; gap: 20px; justify-items: start; }
@@ -330,8 +342,6 @@ dt { font-weight: 500; } dd { margin: 0; }
 .pad .btn { width: 72px; min-height: 60px; font-size: 1.4rem; touch-action: none; }
 .pad .btn:last-child { margin-left: auto; width: 96px; background: var(--yellow); }
 @media (hover: none), (max-width: 599px) { .pad { display: flex; } }
-.run-card { min-height: 128px; }
-.run-card > div { display: grid; gap: 6px; justify-items: start; animation: pop .22s ease-out; }
 .points .arcade { margin: 6px 0 8px; } .points .btn { justify-self: start; }
 
 .defense { display: grid; grid-template-columns: minmax(0, 460px) minmax(0, 1fr); gap: 40px; align-items: start; }
@@ -362,8 +372,11 @@ dt { font-weight: 500; } dd { margin: 0; }
 .lands { display: grid; gap: 22px; }
 .flags { display: flex; flex-wrap: wrap; gap: 8px; }
 .flags button { border: 1.5px solid var(--ink); background: var(--white); min-height: 40px; padding: 5px 12px; font-size: .92rem; }
-.flags button:hover { background: var(--paper); } .flags button[aria-pressed=true] { background: var(--yellow); }
+.flags span { margin-inline-end: 4px; } .flags button:hover { background: var(--paper); } .flags button[aria-pressed=true] { background: var(--yellow); }
 .land { display: grid; gap: 8px; min-height: 120px; align-content: start; }
+.abroad { display: grid; gap: 10px; border-top: 1.5px solid var(--ink); padding-top: 18px; } .abroad label { font-weight: 500; }
+.abroad select { width: 100%; min-height: 44px; border: var(--line); border-radius: 0; background: var(--white); color: inherit; font: 400 1rem var(--sans); padding: 6px 10px; }
+.abroad .adding { margin-top: 8px; }
 
 .door { position: relative; border: var(--line); box-shadow: 5px 5px 0 var(--ink); background: var(--mint); overflow: hidden; }
 .door > p { position: absolute; inset: 0; display: grid; place-items: center; padding: 20px; text-align: center; }
@@ -454,6 +467,8 @@ dt { font-weight: 500; } dd { margin: 0; }
   nav a { padding: 9px 12px; font-size: 1.05rem; }
   .own { display: block; } .own h2 { margin: 16px 0 6px; padding-top: 14px; border-top: var(--line); font-size: 1.1rem; }
   main { padding: 84px 20px 250px; gap: 52px; }
+  .foot section { padding: 36px 20px 110px; }
+  .own-book { grid-template-columns: 60px minmax(0, 1fr); gap: 18px; }
   .hero { grid-template-columns: minmax(0, 1fr); gap: 52px; }
   .portrait { justify-self: center; max-width: 290px; }
   .birthdays li { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; }

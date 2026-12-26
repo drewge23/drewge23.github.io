@@ -20,6 +20,7 @@ export function Text({ id, area }: { id: TextId; area?: boolean }) {
 }
 
 export function EditText({ id, area }: { id: TextId; area?: boolean }) {
+  const { t } = useI18n()
   const { role } = useSession()
   const { raw, text, update } = useContent()
   const edit = useEditor()
@@ -28,7 +29,7 @@ export function EditText({ id, area }: { id: TextId; area?: boolean }) {
   const forget = () => update((c) => { const { [id]: _, ...texts } = c.texts; return { texts } })
   return (
     <Pencil
-      label={text(id).replace(/[[\]]/g, '')}
+      label={text(id).replace(/[[\]]/g, '') || t({ en: 'text', ru: 'текст' })}
       onClick={() =>
         edit({
           title: { en: 'Edit text', ru: 'Изменить текст' },

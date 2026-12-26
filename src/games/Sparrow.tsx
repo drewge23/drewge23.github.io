@@ -9,11 +9,16 @@ import { load, save } from '../core/storage'
 const FRIENDS = 5
 /** Close and fast enough to scare it: pixels, and pixels per millisecond. */
 const NEAR = 120, FAST = 0.75
+/** It comes after this long without a sign of the visitor, and leaves this long after they got busy again. Milliseconds. */
+const QUIET = 25_000, BUSTLE = 5_000
+/** Called from the terminal, it stays at least this long. */
+const VISIT = 20_000
 const CALL = 'me-sparrow'
+let onStage = false
 
-/** Sends the sparrow away or calls it back. true = it is coming. */
+/** Calls the sparrow at once, or sends it away for good if it is here. true = it is coming. */
 export function callSparrow() {
-  const comes = !load('sparrow', true)
+  const comes = !onStage
   save('sparrow', comes)
   dispatchEvent(new Event(CALL))
   return comes
@@ -25,12 +30,15 @@ const HALF = '.playfield, .screen, .bed, .door'
 const EDGES = `.box, .boxed, .plinth, .shelf button, ${HALF}`
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms))
 
-/** Lives on the edges of headings and boxes. Nothing runs between its moves, so it costs next to nothing. */
+/** Visits while the page is quiet, and sits on the edges of headings and boxes. Nothing runs between its moves, so it costs next to nothing. */
 export function Sparrow() {
   const { t } = useI18n()
   const { award, count } = useProgress()
   const path = usePath()
   const [here, setHere] = useState(() => load('sparrow', true))
+  /** How often it was called; the last call still has to be answered while `called` is true. */
+  const [calls, setCalls] = useState(0)
+  const called = useRef(false)
   const spot = useRef<HTMLDivElement>(null)
   const bird = useRef<HTMLButtonElement>(null)
   const feed = useRef<() => Promise<boolean>>(async () => false)
@@ -39,7 +47,13 @@ export function Sparrow() {
   friend.current = fed >= FRIENDS
 
   useEffect(() => {
-    const change = () => setHere(load('sparrow', true))
+    const change = () => {
+      const comes = load('sparrow', true)
+      setHere(comes)
+      if (!comes) return
+      called.current = true
+      setCalls((n) => n + 1)
+    }
     addEventListener(CALL, change)
     return () => removeEventListener(CALL, change)
   }, [])
@@ -50,6 +64,8 @@ export function Sparrow() {
     let gone = false, busy = false, perch: Spot | null = null
     let at = { x: 0, y: 0 }
     let mouse = { x: -999, y: -999, time: 0 }, seenAt = performance.now()
+    /** When the visitor last did something, and when that busy spell began. */
+    let last = performance.now(), began = last, stays = 0
 
     const put = (x: number, y: number) => { at = { x, y }; box.style.transform = `translate(${x}px, ${y}px)` }
     const look = (dx: number) => { if (dx) me.style.setProperty('--face', dx > 0 ? '1' : '-1') }
@@ -117,34 +133,53 @@ export function Sparrow() {
       const r = edge(el)
       return Math.hypot(r.left + 16 + (r.width - 32) * share - mouse.x, r.top - 16 - mouse.y)
     }
-    /** Off to another edge; `scared` = far from the pointer. With nowhere to go it leaves the window for a while. */
-    const leave = async (scared: boolean) => {
+    const flyOut = async () => {
+      const s = stage.getBoundingClientRect()
       busy = true
-      const options = perches().filter((el) => el !== perch?.el).map((el): Spot => ({ el, share: (el.matches(HALF) ? 0.6 : 0.1) + Math.random() * (el.matches(HALF) ? 0.35 : 0.8) }))
+      perch = null
+      onStage = false
+      await fly({ x: at.x < s.width / 2 ? -60 : s.width + 60, y: at.y - 120 })
+      box.style.visibility = 'hidden'
+      last = began = performance.now()
+      busy = false
+    }
+    /** Off to another edge; `scared` = far from the pointer. With nowhere to go it leaves the window. */
+    const move = async (scared: boolean) => {
+      const options = perches().filter((el) => el !== perch?.el)
+        .map((el): Spot => ({ el, share: (el.matches(HALF) ? 0.6 : 0.1) + Math.random() * (el.matches(HALF) ? 0.35 : 0.8) }))
         .filter((p) => !scared || distance(p.el, p.share) > 230)
-      perch = options[Math.floor(Math.random() * options.length)] ?? null
-      if (perch) {
-        box.style.visibility = ''
-        await fly(place(perch))
-      } else if (box.style.visibility !== 'hidden') {
+      const next = options[Math.floor(Math.random() * options.length)]
+      if (!next) return onStage ? flyOut() : undefined
+      busy = true
+      if (!onStage) {
         const s = stage.getBoundingClientRect()
-        await fly({ x: at.x < s.width / 2 ? -60 : s.width + 60, y: at.y - 120 })
-        box.style.visibility = 'hidden'
+        put(Math.random() < 0.5 ? -50 : s.width + 50, 130 - s.top)
+        box.style.visibility = ''
+        onStage = true
       }
+      perch = next
+      await fly(place(next))
       seenAt = performance.now()
       busy = false
     }
 
-    // The page moves under it: it stays on its edge, and leaves when the edge is gone or out of sight for long.
+    // It comes when all is quiet. The page moves under it: it stays on its edge, and leaves when the edge is gone.
     const check = () => {
       if (busy || asleep()) return
-      if (!perch) { if (performance.now() - seenAt > 4000) void leave(false); return }
-      if (!perch.el.isConnected) return void leave(false)
-      const r = edge(perch.el)
-      const p = place(perch)
+      const now = performance.now()
+      if (!perch) {
+        if (!called.current && now - last < QUIET) return
+        if (called.current) stays = now + VISIT
+        called.current = false
+        return void move(false)
+      }
+      if (!perch.el.isConnected) return void flyOut()
+      const working = now - last < 1500 && last - began > BUSTLE && distance(perch.el, perch.share) > 260
+      if (working && now > stays) return void flyOut()
+      const r = edge(perch.el), p = place(perch)
       if (Math.hypot(p.x - at.x, p.y - at.y) > 1) put(p.x, p.y)
-      if (r.top > 60 && r.top < innerHeight) seenAt = performance.now()
-      else if (performance.now() - seenAt > 2500) void leave(false)
+      if (r.top > 60 && r.top < innerHeight) seenAt = now
+      else if (now - seenAt > 1500) void flyOut()
     }
     /** Once in a while: a look around, a hop, a step towards a pointer that keeps still, rarely another edge. */
     const live = async () => {
@@ -156,15 +191,28 @@ export function Sparrow() {
         await walk((mouse.x - r.left - 16) / Math.max(1, r.width - 32), 4)
       } else if (Math.random() < 0.45) await walk(perch.share + (Math.random() - 0.5) * 0.3, 3)
       else if (Math.random() < 0.7) me.style.setProperty('--face', me.style.getPropertyValue('--face') === '1' ? '-1' : '1')
-      else { busy = false; return void leave(false) }
+      else { busy = false; return void move(false) }
       busy = false
     }
-    const move = (e: PointerEvent) => {
+    const stir = () => {
+      const now = performance.now()
+      if (now - last > 1500) began = now
+      last = now
+    }
+    /** Scrolling, typing or a press elsewhere: the visitor is back at work. Keys that lead to the sparrow don't count. */
+    const work = (e: Event) => {
+      stir()
+      if (e instanceof KeyboardEvent && ['Tab', 'Shift', 'Enter', ' '].includes(e.key)) return
+      if (e.type === 'pointerdown' && box.contains(e.target as Node)) return
+      if (perch && !busy && last > stays) void flyOut()
+    }
+    const pass = (e: PointerEvent) => {
+      stir()
       if (e.pointerType !== 'mouse') return
       const time = performance.now(), pace = Math.hypot(e.clientX - mouse.x, e.clientY - mouse.y) / Math.max(1, time - mouse.time)
       const known = time - mouse.time < 250
       mouse = { x: e.clientX, y: e.clientY, time }
-      if (known && pace > FAST && !busy && perch && !friend.current && !asleep() && distance(perch.el, perch.share) < NEAR) void leave(true)
+      if (known && pace > FAST && !busy && perch && !friend.current && !asleep() && distance(perch.el, perch.share) < NEAR) void move(true)
     }
     feed.current = async () => {
       if (busy || !perch) return false
@@ -196,21 +244,21 @@ export function Sparrow() {
 
     box.style.visibility = 'hidden'
     put(-60, 120)
-    const first = setTimeout(() => {
-      const s = stage.getBoundingClientRect()
-      put(Math.random() < 0.5 ? -50 : s.width + 50, 130 - s.top)
-      void leave(false)
-    }, 2500)
     const checks = setInterval(check, 400), lives = setInterval(() => void live(), 3800)
-    addEventListener('pointermove', move)
+    const WORK = ['scroll', 'wheel', 'keydown', 'pointerdown'] as const
+    addEventListener('pointermove', pass)
+    document.addEventListener('visibilitychange', stir)
+    for (const w of WORK) addEventListener(w, work, { passive: true })
     return () => {
       gone = true
-      clearTimeout(first)
+      onStage = false
       clearInterval(checks)
       clearInterval(lives)
-      removeEventListener('pointermove', move)
+      removeEventListener('pointermove', pass)
+      document.removeEventListener('visibilitychange', stir)
+      for (const w of WORK) removeEventListener(w, work)
     }
-  }, [here])
+  }, [here, calls])
 
   if (!here) return null
   return (

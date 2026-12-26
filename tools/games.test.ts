@@ -6,7 +6,6 @@ import { closest } from '../src/games/commands.ts'
 import { dice as plantDice, FULL, place as bedPlace } from '../src/games/garden.ts'
 import { body, round, world } from '../src/games/physics.ts'
 import { rally } from '../src/games/rally.ts'
-import { run, type Stop } from '../src/games/run.ts'
 
 /** The same dice every time. */
 const dice = (seed: number) => () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646
@@ -32,34 +31,6 @@ test('rally: the feather never goes through the net', () => {
     const s = g.shuttle
     if ((last.x - 320) * (s.x - 320) < 0) assert.ok(s.y < 320 - 34 - 84, String(s.y))
     last = s
-  }
-})
-
-test('run: every obstacle can be passed by running right and jumping', () => {
-  const stops = Array.from({ length: 11 }, (_, i): Stop => ({ title: 'Stop ' + i, years: '20' + i, color: '#fff', scene: 'work' }))
-  for (const w of [320, 1000]) {
-    const order: number[] = []
-    const g = run(w, 330, stops, (i) => order.push(i), 'now')
-    g.press('ArrowRight', true)
-    let jumping = 0
-    for (let t = 0; t < 180 * 120 && !g.over; t++) {
-      const { me, level } = g
-      const time = g.time, left = (p: (typeof level.ground)[number]) => p.x + (p.swing ? Math.sin(time * 1.3) * p.swing : 0)
-      const wall = level.blocks.some((b) => b.x > me.x && b.x - me.x < 42 && me.y < b.y + b.h)
-      const here = me.on && level.ground.includes(me.on) ? me.on : null
-      const edge = here && left(here) + here.w - me.x < 9
-      // waits for a moving platform to come close
-      const next = here && level.ground.filter((p) => p.x > here.x + 1).sort((a, b) => a.x - b.x)[0]
-      const far = next && here && left(here) + here.w - me.x < 32 && left(next) - (left(here) + here.w) > 100
-      g.press('ArrowRight', !far)
-      if (me.on && !far && (wall || edge)) { g.press('Space', true); jumping = 50 }
-      if (--jumping === 0) g.press('Space', false)
-      g.step(1 / 120)
-    }
-    assert.ok(g.over, `stuck at ${Math.round(g.me.x)} of ${g.level.width}`)
-    assert.deepEqual(order, stops.map((_, i) => i))
-    assert.ok(g.falls <= 2, `fell ${g.falls} times`)
-    assert.ok(g.time < 100, `took ${g.time}`)
   }
 })
 

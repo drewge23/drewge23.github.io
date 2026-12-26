@@ -1,9 +1,8 @@
 import type { TextId } from '../../content/site'
 import { flagsIn } from '../../games/earth.ts'
-import { span } from '../about/years.ts'
 import type { Content } from '../../core/content'
 
-type Id = 'first' | 'three' | 'session' | 'subscribe' | 'group' | 'book' | 'shapes' | 'stack' | 'rally' | 'run' | 'globe' | 'defense' | 'poem' | 'mate' | 'garden' | 'feed' | 'coffee'
+type Id = 'first' | 'three' | 'session' | 'subscribe' | 'group' | 'book' | 'shapes' | 'stack' | 'rally' | 'globe' | 'defense' | 'poem' | 'mate' | 'garden' | 'feed' | 'coffee'
 export type Achievement = {
   id: Id
   name: TextId
@@ -33,8 +32,7 @@ export const ACHIEVEMENTS: Achievement[] = [
   make('shapes', 'poke', 8, () => true),
   make('stack', 'stack', 1, () => true),
   make('rally', 'rally', 1, (c) => c.skills.some((p) => /badminton/i.test(p.name.en))),
-  make('run', 'run', 1, (c) => stories(c).filter((s) => span(s.years)).length > 1),
-  make('globe', 'globe', 1, (c) => stories(c).some((s) => flagsIn(s.title.en + s.place.en).length > 0)),
+  make('globe', 'globe', 1, (c) => c.photos.some((p) => p.country) || stories(c).some((s) => flagsIn(s.title.en + s.place.en).length > 0)),
   make('defense', 'defense', 1, () => true),
   make('poem', 'poem', 1, () => true),
   make('mate', 'mate', 3, () => true),

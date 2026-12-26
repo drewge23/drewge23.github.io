@@ -3,7 +3,8 @@ import type { Photo } from '../content/site'
 import { calm } from '../core/burst'
 import { useI18n } from '../core/i18n'
 import { useProgress } from '../core/progress'
-import { Gallery } from '../modules/photos/Photos'
+import { Adder, Gallery } from '../modules/photos/Photos'
+import { useOwner } from '../ui/entries'
 import { flagOf, flagsIn, PLACES } from './earth.ts'
 import { drawGlobe, pin, type View } from './globe.ts'
 
@@ -15,13 +16,14 @@ const plain = (s: string) => s.replace(/\s*[\u{1F1E6}-\u{1F1FF}]{2}/gu, '').trim
 export default function Globe({ trips, photos }: { trips: Trip[]; photos: Photo[] }) {
   const { t, lang } = useI18n()
   const { award } = useProgress()
+  const owner = useOwner()
   const canvas = useRef<HTMLCanvasElement>(null)
   const [size, setSize] = useState(0)
   const [picked, setPicked] = useState<string | null>(null)
   const [opened, setOpened] = useState<Set<string>>(new Set())
 
   const flags = (x: Trip) => flagsIn(`${x.title} ${x.place}`).filter((c) => PLACES[c])
-  const captions = (p: Photo) => flagsIn(`${p.caption.en} ${p.caption.ru} ${p.caption.he ?? ''}`).filter((c) => PLACES[c])
+  const captions = (p: Photo) => [...(p.country ? [p.country] : []), ...flagsIn(`${p.caption.en} ${p.caption.ru} ${p.caption.he ?? ''}`)].filter((c) => PLACES[c])
   const key = JSON.stringify([trips.map(flags), photos.map(captions)])
   const { codes, routes } = useMemo(() => {
     const [a, b] = JSON.parse(key) as string[][][]
@@ -80,7 +82,7 @@ export default function Globe({ trips, photos }: { trips: Trip[]; photos: Photo[
     setPicked(code)
     const next = new Set(opened).add(code)
     setOpened(next)
-    if (codes.every((c) => next.has(c))) award('globe')
+    if (codes.length && codes.every((c) => next.has(c))) award('globe')
   }
   const down = (e: PointerEvent<HTMLCanvasElement>) => {
     e.currentTarget.setPointerCapture(e.pointerId)
@@ -105,6 +107,7 @@ export default function Globe({ trips, photos }: { trips: Trip[]; photos: Photo[
   }
 
   const names = useMemo(() => new Intl.DisplayNames([lang], { type: 'region', style: 'short' }), [lang])
+  const every = useMemo(() => Object.keys(PLACES).map((code) => ({ code, name: names.of(code) ?? code })).sort((a, b) => a.name.localeCompare(b.name, lang)), [names, lang])
   const pictures = photos.filter((p) => picked && captions(p).includes(picked))
   return (
     <div className="globe">
@@ -126,6 +129,16 @@ export default function Globe({ trips, photos }: { trips: Trip[]; photos: Photo[
             </>
           ) : <p>{t({ en: 'Turn the globe and press a flag.', ru: 'Покрути глобус и нажми на флажок.' })}</p>}
         </div>
+        {owner && (
+          <div className="abroad">
+            <label htmlFor="abroad">{t({ en: 'Add pictures from', ru: 'Добавить фото из страны' })}</label>
+            <select id="abroad" value={picked ?? ''} onChange={(e) => open(e.target.value)}>
+              <option value="" disabled>{t({ en: 'Choose a country', ru: 'Выбери страну' })}</option>
+              {every.map((c) => <option key={c.code} value={c.code}>{flagOf(c.code)} {c.name}</option>)}
+            </select>
+            {picked && <Adder country={picked} />}
+          </div>
+        )}
       </div>
     </div>
   )

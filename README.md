@@ -25,6 +25,11 @@ Items marked *draft* are suggestions nobody approved yet. Pressing **Only me** o
 
 Git keeps history: something published once stays in the repository's history even after it is made private.
 
+## Your book
+Poems, “My book”: visitors see it once there is a link to the file. GitHub refuses files over 100 MB in the site itself, so either
+make the PDF smaller and put it in `public/uploads/` (link: `/uploads/name.pdf`), or attach the big one to a release of the
+repository on GitHub and paste that link.
+
 ## Calendar
 Two Google frames on the main page, both set with **Calendar settings** in "Me" mode:
 
@@ -51,14 +56,13 @@ the top of `Booking.tsx` and `MyWeek.tsx`; if Google changes its layout, adjust 
 - **Cursors:** each tab in the registry has `cursor: 'arrow'` or `'ball'` (changes colour); both have an echo; see `src/ui/cursors.tsx`.
 
 ## Games
-Six small games, mate in one, a breathing garden, a terminal and a sparrow, all in `src/games` (rules in the `.ts` files, what you see in the `.tsx` files, tests in `tools/games.test.ts` and `tools/chess.test.ts`). The games load only on their own tab and use no libraries.
+Five small games, mate in one, a breathing garden, a terminal and a sparrow, all in `src/games` (rules in the `.ts` files, what you see in the `.tsx` files, tests in `tools/games.test.ts` and `tools/chess.test.ts`). The games load only on their own tab and use no libraries.
 
 - **Mate in one:** in “Me” mode press the pencil under the board and paste positions in FEN, one per line, with `| a few words` after it if you like. Practice positions fill the list up to six.
-- **Sparrow:** type `sparrow` in the terminal (Overview, under Development) to send it away or call it back. Solved positions, the garden and the sparrow's trust are kept in the visitor's browser.
+- **Sparrow:** comes after 25 seconds without a move (`QUIET` in `Sparrow.tsx`) and leaves when the visitor scrolls or types. `sparrow` in the terminal (Overview, under Development) calls it at once, or sends it away if it is there. Solved positions, the garden and the sparrow's trust are kept in the visitor's browser.
 
 - **Badminton** opens from the skill whose English name contains "Badminton".
-- **The run** in About me builds its platforms from everything on the timeline that has a year.
-- **The globe** shows every country whose flag emoji is in a title, a place or a photo caption in About me. The map is drawn by hand in `earth.ts`.
+- **The globe** shows every country whose flag emoji is in a title, a place or a photo caption in About me. In “Me” mode, open the globe and choose a country to add pictures from it; without a year they are shown only there. The map is drawn by hand in `earth.ts`.
 - **Hold the board** follows chess rules; prices and waves are at the top of `defense.ts`.
 - **Word magnets** use the words in `words.ts`, plus words from published poems in Russian.
 - **Loose shapes** can be dragged, thrown and piled up on every tab.

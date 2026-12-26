@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type CSSProperties, type MouseEvent, type 
 import { burst } from '../core/burst'
 import { useI18n } from '../core/i18n'
 import { useProgress } from '../core/progress'
+import { usePath } from '../core/router'
 import { body, centred, round, world, type Body, type Point } from '../games/physics.ts'
 
 const line = { stroke: '#111', strokeWidth: 4, strokeLinejoin: 'round', strokeLinecap: 'round' } as const
@@ -41,6 +42,7 @@ const solidOf = (id: string) => {
 export function Memphis() {
   const { t } = useI18n()
   const { award } = useProgress()
+  const path = usePath()
   const turns = useRef<Record<string, number>>({})
   const all = useRef<Record<string, HTMLButtonElement | null>>({})
   const sim = useRef<ReturnType<typeof world> | null>(null)
@@ -109,6 +111,9 @@ export function Memphis() {
     addEventListener('resize', fit)
     return () => { removeEventListener('resize', fit); cancelAnimationFrame(frame.current); frame.current = 0 }
   }, []) // eslint-disable-line react-hooks/exhaustive-deps
+
+  // every tab starts tidy
+  useEffect(() => { if (sim.current) tidy() }, [path]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const poke = (id: string) => (e: MouseEvent<HTMLButtonElement>) => {
     if (hand.current?.far) return void (hand.current = null)

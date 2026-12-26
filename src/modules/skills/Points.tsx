@@ -12,12 +12,19 @@ const Terminal = lazy(() => import('../../games/Terminal'))
 const isDevelopment = (p: Point) => /develop/i.test(p.name.en)
 const isBadminton = (p: Point) => /badminton/i.test(p.name.en)
 
-/** A list of points, each with a brief description. */
+/** A line break after a finished sentence becomes a space, so the lines fill the whole width. An empty line still starts a paragraph. */
+const flow = (s: string) => s.replace(/([.!?…,;:)])[ \t]*\n(?!\s*\n)[ \t]*/g, '$1 ')
+
+/** What the text is really written in (it may stand in for a missing translation), so that words are split by the right rules. */
+const spoken = (s: string) => (/[а-я]/i.test(s) ? 'ru' : /[א-ת]/.test(s) ? 'he' : 'en')
+
+/** One line per point; pressing it opens the description, one at a time. */
 export function Points() {
   const { t } = useI18n()
   const owner = useOwner()
   const { items, put, remove } = useList('skills')
   const edit = useEditor()
+  const [shownId, setShownId] = useState<string | null>(null)
   const [court, setCourt] = useState(false)
   const [terminal, setTerminal] = useState(false)
   const open = (p?: Point) =>
@@ -37,22 +44,31 @@ export function Points() {
       <Empty show={!items.length} />
       {items.length > 0 && (
         <ul className="points">
-          {items.map((p) => (
-            <li key={p.id}>
-              <i aria-hidden="true" />
-              <div className={p.visible === 'private' || p.draft ? 'secret' : ''}>
-                <h3 className="name">{p.url ? <a href={p.url} {...outside}>{t(p.name)}</a> : t(p.name)}</h3>
-                {t(p.text) ? <p className="prose">{t(p.text)}</p> : owner && <p className="hint">{t({ en: 'No description yet.', ru: 'Описания пока нет.' })}</p>}
-                {isBadminton(p) && (court
-                  ? <Slot><Rally /></Slot>
-                  : <button className="btn start" onClick={() => setCourt(true)}>{t({ en: 'Play a rally with me', ru: 'Сыграть со мной' })}</button>)}
-                {isDevelopment(p) && (terminal
-                  ? <Slot><Terminal close={() => setTerminal(false)} /></Slot>
-                  : <button className="btn start" onClick={() => setTerminal(true)}>{t({ en: 'Open the terminal', ru: 'Открыть терминал' })}</button>)}
-                <Controls item={p} name={t(p.name)} put={put} edit={() => open(p)} />
-              </div>
-            </li>
-          ))}
+          {items.map((p) => {
+            const play = isBadminton(p) || isDevelopment(p), full = owner || play || !!t(p.text), on = full && p.id === shownId
+            return (
+              <li key={p.id} className={(on ? 'on' : '') + (p.visible === 'private' || p.draft ? ' secret' : '')}>
+                <h3 className="name">
+                  {full ? (
+                    <button aria-expanded={on} onClick={() => { setShownId(on ? null : p.id); setCourt(false); setTerminal(false) }}><i aria-hidden="true" />{t(p.name)}<span className="sign" aria-hidden="true" /></button>
+                  ) : <span className="plain"><i aria-hidden="true" />{p.url ? <a href={p.url} {...outside}>{t(p.name)}</a> : t(p.name)}</span>}
+                </h3>
+                {on && (
+                  <div className="inside">
+                    {t(p.text) ? <p className="prose" lang={spoken(t(p.text))}>{flow(t(p.text))}</p> : owner && <p className="hint">{t({ en: 'No description yet.', ru: 'Описания пока нет.' })}</p>}
+                    {p.url && <a className="more" href={p.url} {...outside}>{t({ en: 'More about it', ru: 'Подробнее' })}</a>}
+                    {isBadminton(p) && (court
+                      ? <Slot><Rally /></Slot>
+                      : <button className="btn" onClick={() => setCourt(true)}>{t({ en: 'Play a rally with me', ru: 'Сыграть со мной' })}</button>)}
+                    {isDevelopment(p) && (terminal
+                      ? <Slot><Terminal close={() => setTerminal(false)} /></Slot>
+                      : <button className="btn" onClick={() => setTerminal(true)}>{t({ en: 'Open the terminal', ru: 'Открыть терминал' })}</button>)}
+                    <Controls item={p} name={t(p.name)} put={put} edit={() => open(p)} />
+                  </div>
+                )}
+              </li>
+            )
+          })}
         </ul>
       )}
       <Toolbar><button className="btn save" onClick={() => open()}>{t({ en: 'Add a point +', ru: 'Добавить пункт +' })}</button></Toolbar>

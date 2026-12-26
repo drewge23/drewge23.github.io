@@ -55,7 +55,7 @@ export default function Terminal({ close }: { close: () => void }) {
         t({ en: 'exercises: mate in one, hold the board', ru: 'exercises: мат в один ход, удержи доску' }),
         t({ en: 'mindfulness: the breathing garden', ru: 'mindfulness: сад дыхания' }),
         t({ en: 'poems: words on the fridge', ru: 'poems: слова на холодильнике' }),
-        t({ en: 'about: the short version, the globe', ru: 'about: коротко обо всём, глобус' }),
+        t({ en: 'about: the globe', ru: 'about: глобус' }),
         t({ en: 'To go there: open exercises', ru: 'Чтобы перейти: open exercises' }),
       ])
       case 'ls': return tabs.map((m) => slug(m.path) + '/').join('  ')

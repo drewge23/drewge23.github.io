@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import type { Photo, Visibility } from '../../content/site'
 import { useList } from '../../core/content'
 import { useI18n } from '../../core/i18n'
@@ -14,6 +14,8 @@ export const YEARS: Field = {
   hint: { en: 'Optional. Such as 2019, 2015–2019, or 2023– if it still goes on. Without a year it goes to the list under the timeline.', ru: 'Необязательно. Например, 2019, 2015–2019 или 2023–, если это продолжается. Без года попадёт в список под лентой.' },
 }
 
+const ON_GLOBE = { en: 'Optional. With a year, the photo is on the timeline too; without one, only on the globe.', ru: 'Необязательно. С годом фото будет и на ленте, без года останется только на глобусе.' }
+
 /** A few photos; the big view leafs through `all` of them. */
 export function Gallery({ items, all }: { items: Photo[]; all: Photo[] }) {
   const { t } = useI18n()
@@ -27,7 +29,7 @@ export function Gallery({ items, all }: { items: Photo[]; all: Photo[] }) {
     edit({
       title: { en: 'Photo', ru: 'Фото' },
       values: { ...split(p.caption, 'caption'), years: p.date, visible: p.visible },
-      fields: () => [...both('caption', { en: 'Caption', ru: 'Подпись' }), YEARS, VISIBILITY],
+      fields: () => [...both('caption', { en: 'Caption', ru: 'Подпись' }), p.country ? { ...YEARS, hint: ON_GLOBE } : YEARS, VISIBILITY],
       onSave: (v) => put({ ...p, caption: readBoth(v, 'caption'), date: v.years.trim(), visible: v.visible as Visibility }),
       remove: { label: DELETE, run: () => remove(p, { en: p.caption.en || 'photo', ru: p.caption.ru || 'фото' }) },
     })
@@ -57,11 +59,12 @@ export function Gallery({ items, all }: { items: Photo[]; all: Photo[] }) {
 }
 
 /** Upload button for "me" mode. New photos stay private unless "Everyone" is chosen first. */
-export function Adder() {
+export function Adder({ country }: { country?: string }) {
   const { t } = useI18n()
   const { items: known, put } = useList('photos')
   const { say } = useProgress()
   const input = useRef<HTMLInputElement>(null)
+  const label = useId()
   const [left, setLeft] = useState(0)
   const [visible, setVisible] = useState<Visibility>('private')
 
@@ -74,8 +77,10 @@ export function Adder() {
         const res = await fetch('/__me/photo', { method: 'PUT', headers: { 'x-me': '1' }, body: await toJpeg(picture) })
         if (!res.ok) throw new Error(String(res.status))
         const { file } = (await res.json()) as { file: string }
-        if (have.has(file)) twice++
-        else put({ id: newId(), file, caption: { en: '', ru: '' }, date: '', visible }, true)
+        const old = known.find((p) => p.file === file)
+        if (country && old && old.country !== country) put({ ...old, country })
+        else if (have.has(file)) twice++
+        else put({ id: newId(), file, caption: { en: '', ru: '' }, date: '', visible, ...(country && { country }) }, true)
         have.add(file)
       } catch {
         failed++
@@ -93,8 +98,8 @@ export function Adder() {
         <button className="btn save" disabled={left > 0} onClick={() => input.current!.click()}>
           {left ? t({ en: `Adding, ${left} left`, ru: `Добавляю, осталось ${left}` }) : t({ en: 'Add photos +', ru: 'Добавить фото +' })}
         </button>
-        <span id="new-photos">{t({ en: 'New photos are for:', ru: 'Новые фото видят:' })}</span>
-        <div className="seg" role="group" aria-labelledby="new-photos">
+        <span id={label}>{t({ en: 'New photos are for:', ru: 'Новые фото видят:' })}</span>
+        <div className="seg" role="group" aria-labelledby={label}>
           {VISIBILITY.options!.map((o) => (
             <button key={o.id} aria-pressed={visible === o.id} disabled={left > 0} onClick={() => setVisible(o.id as Visibility)}>{t(o.label)}</button>
           ))}

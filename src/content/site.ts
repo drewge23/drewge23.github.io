@@ -13,6 +13,8 @@ export const TEXTS = {
     ru: 'Наполовину сайт, наполовину игра. Фигуры вокруг плохо приклеены. Попробуй ткнуть.',
   },
   'portrait.text': { en: 'literally me', ru: 'буквально я' },
+  /** Empty = visitors don't see the block. */
+  'overview.about': { en: '', ru: '' },
   'overview.contacts': { en: 'Find me', ru: 'Где меня найти' },
   'overview.reviews': { en: 'What students say', ru: 'Что говорят ученики' },
   'calendar.title': { en: 'My week ahead', ru: 'Моя неделя' },
@@ -20,6 +22,11 @@ export const TEXTS = {
   'skills.title.visitor': { en: 'I can [help you with]', ru: 'Чем я могу [помочь]' },
   'skills.title.me': { en: 'My [skills]', ru: 'Мои [навыки]' },
   'poems.title': { en: '[Poems]', ru: '[Стихи]' },
+  'book.title': { en: 'My book', ru: 'Моя книга' },
+  'book.text': { en: '', ru: '' },
+  /** Where the file is; empty = visitors don't see the book. */
+  'book.url': { en: '', ru: '' },
+  'book.size': { en: '', ru: '' },
   'mindfulness.title': { en: '[Mindfulness] group', ru: 'Группа [осознанности]' },
   'practice.title': { en: 'Things to [try and read]', ru: 'Что [попробовать и почитать]' },
   'exercises.title': { en: 'Short exercises', ru: 'Короткие упражнения' },
@@ -56,8 +63,6 @@ export const TEXTS = {
   'achievement.stack.how': { en: 'The same shapes can be dragged and thrown. Pile up three.', ru: 'Те же фигуры можно таскать и бросать. Поставь три друг на друга.' },
   'achievement.rally': { en: 'Ten in a row', ru: 'Десять подряд' },
   'achievement.rally.how': { en: 'Hit the shuttlecock ten times in one rally with me.', ru: 'Отбить волан десять раз за один розыгрыш со мной.' },
-  'achievement.run': { en: 'Up to date', ru: 'В курсе дела' },
-  'achievement.run.how': { en: 'Run through my timeline to the very end.', ru: 'Пробежать мою ленту до конца.' },
   'achievement.globe': { en: 'Around the world', ru: 'Вокруг света' },
   'achievement.globe.how': { en: 'Open every country on the globe.', ru: 'Открыть все страны на глобусе.' },
   'achievement.defense': { en: 'Fortress', ru: 'Крепость' },
@@ -69,7 +74,7 @@ export const TEXTS = {
   'achievement.garden': { en: 'Green fingers', ru: 'Садовник' },
   'achievement.garden.how': { en: 'Grow three plants in the breathing garden.', ru: 'Вырастить три растения в саду дыхания.' },
   'achievement.feed': { en: 'Trusted by a sparrow', ru: 'Свой для воробья' },
-  'achievement.feed.how': { en: 'Feed the sparrow five times. It lives here somewhere. Move slowly.', ru: 'Покормить воробья пять раз. Он живёт где-то здесь. Не делай резких движений.' },
+  'achievement.feed.how': { en: 'Feed the sparrow five times. It comes when nothing has moved for a while.', ru: 'Покормить воробья пять раз. Он прилетает, когда долго ничего не движется.' },
   'achievement.coffee': { en: 'Barista', ru: 'Бариста' },
   'achievement.coffee.how': { en: 'Get a hot drink out of the terminal under my skills. The help won’t tell you how.', ru: 'Добыть горячий напиток в терминале среди моих навыков. Справка не подскажет.' },
   'mate.title': { en: 'Mate in one', ru: 'Мат в один ход' },
@@ -78,8 +83,6 @@ export const TEXTS = {
   'mate.positions': { en: '', ru: '' },
   'garden.title': { en: 'Breathing garden', ru: 'Сад дыхания' },
   'garden.lead': { en: 'Breathe with the circle for about a minute, and a plant grows. The garden stays in this browser.', ru: 'Подыши вместе с кругом около минуты, и вырастет растение. Сад хранится в этом браузере.' },
-  'run.title': { en: 'The short version', ru: 'Коротко обо всём' },
-  'run.lead': { en: 'My whole timeline in under a minute, on foot.', ru: 'Вся моя лента меньше чем за минуту, бегом.' },
   'globe.title': { en: 'On the map', ru: 'На карте' },
   'globe.lead': { en: 'The places from this page.', ru: 'Места с этой страницы.' },
   'defense.title': { en: 'Hold the board', ru: 'Удержи доску' },
@@ -122,7 +125,8 @@ export type Point = Entry & { name: L; text: L; url: string | null }
  */
 export type Story = Entry & { title: L; place: L; years: string; text: L; url: string | null; value?: L; group?: 'people' | 'animals' }
 export type Book = Entry & { title: L; author: L; text: L; url: string | null }
-export type Photo = Entry & { file: string; caption: L; date: string }
+/** `country`: added on the globe. Without a year such a photo is shown only there. */
+export type Photo = Entry & { file: string; caption: L; date: string; country?: string }
 
 /** Private tabs: these lists are never published as a whole. */
 export type ProjectStatus = 'idea' | 'active' | 'paused' | 'done'

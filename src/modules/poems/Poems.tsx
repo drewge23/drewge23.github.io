@@ -6,6 +6,7 @@ import { useSession } from '../../core/session'
 import { useProgress } from '../../core/progress'
 import { Pencil, Title } from '../../ui/bits'
 import { useEditor, VISIBILITY } from '../../ui/Editor'
+import { OwnBook } from './OwnBook'
 import { Slot } from '../../games/Slot'
 
 const Magnets = lazy(() => import('../../games/Magnets'))
@@ -87,6 +88,7 @@ export function Poems() {
           </article>
         </div>
       )}
+      <OwnBook />
       <Slot><Magnets poems={poems.map((p) => p.text)} /></Slot>
     </>
   )

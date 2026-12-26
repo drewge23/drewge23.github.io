@@ -8,6 +8,7 @@ import { MODULES, visibleModules } from './modules/registry'
 import { EditText } from './ui/bits'
 import { Sparrow } from './games/Sparrow'
 import { BookLink } from './ui/BookLink'
+import { Footer } from './ui/Footer'
 import { useCursor } from './ui/cursors'
 import { Memphis } from './ui/Memphis'
 
@@ -110,6 +111,7 @@ export function App() {
         <Sparrow />
       </div>
 
+      <Footer />
       <BookLink />
       <div className="toasts" role="status">
         {toast && (
