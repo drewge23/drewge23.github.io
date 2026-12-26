@@ -1,4 +1,4 @@
-import { lazy, useState, type CSSProperties, type ReactNode } from 'react'
+import { lazy, useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import type { Group, TextId } from '../../content/site'
 import { useContent } from '../../core/content'
 import { useI18n } from '../../core/i18n'
@@ -39,24 +39,28 @@ export function Practice() {
   const chosen = asked ?? (hash ? last : null)
   if (chosen !== last) setLast(chosen)
 
+  const group = useRef<HTMLDivElement>(null)
+  /** On a phone the cards fill the screen, so what was chosen would open out of sight. */
+  const reveal = () => { if (matchMedia('(max-width: 560px)').matches) group.current?.scrollIntoView() }
+  useEffect(reveal, [chosen])
+
   return (
     <>
       <Title id="practice.title" fill="var(--orange)" />
-      <div role="navigation" className={'topics' + (chosen ? ' small' : '')} aria-label={t({ en: 'What to choose from', ru: 'Из чего выбрать' })}>
-        {groups.map((g) => !chosen && g.id === 'books' && books.length ? (
-          <a key={g.id} href="#books" className="cupboard" style={{ '--tab': g.color } as CSSProperties}>
-            <b>{t(g.label)} <small>{books.length}</small></b>
-            <Cupboard books={books.length} />
-          </a>
-        ) : (
-          <a key={g.id} href={'#' + g.id} aria-current={g.id === chosen ? 'true' : undefined} style={{ '--tab': g.color } as CSSProperties}>
-            <b>{t(g.label)}</b>
-            {!chosen && <span>{inside(g.id).slice(0, 4).join(', ') || t({ en: 'Empty so far', ru: 'Пока пусто' })}</span>}
-          </a>
-        ))}
+      <div role="navigation" className="topics" aria-label={t({ en: 'What to choose from', ru: 'Из чего выбрать' })}>
+        {groups.map((g) => {
+          const full = g.id === 'books' && books.length > 0
+          return (
+            <a key={g.id} href={'#' + g.id} className={full ? 'cupboard' : undefined} aria-current={g.id === chosen ? 'true' : undefined}
+              style={{ '--tab': g.color } as CSSProperties} onClick={() => g.id === chosen && reveal()}>
+              <b>{t(g.label)} {full && <small>{books.length}</small>}</b>
+              {full ? <Cupboard books={books.length} /> : <span>{inside(g.id).slice(0, 4).join(', ') || t({ en: 'Empty so far', ru: 'Пока пусто' })}</span>}
+            </a>
+          )
+        })}
       </div>
       {chosen && (
-        <div className="group" key={chosen}>
+        <div className="group" key={chosen} ref={group}>
           {(GAMES[chosen] ?? []).map((g) => (
             <section key={g} className="part" aria-labelledby={g + '-h'}>
               <div>

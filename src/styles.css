@@ -254,11 +254,8 @@ dt { font-weight: 500; } dd { margin: 0; }
 .shelf .upright { flex: 1; min-width: 0; height: 30px; padding-right: 2px; overflow: hidden; display: flex; flex-wrap: wrap; align-items: flex-end; align-content: flex-start; }
 /* with its margin every book is as high as the row, so the ones that don't fit wrap out of sight */
 .shelf i { width: 10px; height: var(--high); margin: calc(30px - var(--high)) -1.5px 0 0; border: 1.5px solid var(--ink); border-bottom: 0; background: var(--cover); }
-.topics.small { display: flex; flex-wrap: wrap; gap: 8px; }
-.topics.small a { padding: 5px 14px; border-radius: 99px; background: var(--white); box-shadow: none; }
-.topics.small b { font: 500 .94rem/1.5 var(--sans); }
-.topics.small a:hover, .topics.small a[aria-current] { background: var(--tab); } .topics.small a[aria-current] { box-shadow: 2px 2px 0 var(--ink); }
-.group { display: grid; gap: 60px; }
+.topics a[aria-current]:not(.cupboard) b { justify-self: start; margin-inline-start: -8px; padding: 0 8px; } .topics a[aria-current] b { background: var(--ink); color: var(--yellow); }
+.group { display: grid; gap: 60px; scroll-margin-top: 92px; }
 .split { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 40px; align-items: start; }
 .picker { display: grid; gap: 6px; }
 .picker button { width: 100%; display: flex; align-items: center; gap: 11px; text-align: var(--start); min-height: 44px; padding: 7px 12px; border: 2px solid transparent; background: none; }
