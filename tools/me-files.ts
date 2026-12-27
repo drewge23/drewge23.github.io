@@ -18,7 +18,7 @@ type Places = { at: number; item: Item }[]
 
 const LISTS = [
   'contacts', 'reviews', 'skills', 'poems',
-  'meetings', 'exercises', 'records', 'education', 'work', 'other', 'books', 'volunteering', 'photos',
+  'meetings', 'methods', 'exercises', 'records', 'education', 'work', 'other', 'books', 'volunteering', 'photos',
 ]
 /** Lists that are private as a whole. */
 const NEVER = ['birthdays', 'projects']

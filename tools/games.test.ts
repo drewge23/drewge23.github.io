@@ -3,7 +3,6 @@ import { test } from 'node:test'
 import { advance, attacks, begin, busy, canPlace, COST, N, place, type Battle, type Kind } from '../src/games/defense.ts'
 import { flagOf, flagsIn, LAND, PLACES } from '../src/games/earth.ts'
 import { closest } from '../src/games/commands.ts'
-import { dice as plantDice, FULL, place as bedPlace } from '../src/games/garden.ts'
 import { lost, wall } from '../src/games/lost.ts'
 import { body, round, world } from '../src/games/physics.ts'
 import { rally } from '../src/games/rally.ts'
@@ -143,12 +142,6 @@ test('globe: flags in the text become places on the map', () => {
   assert.ok(LAND.every((ring) => ring.length % 2 === 0 && ring.length > 5))
 })
 
-test('garden: plants stay inside the bed and don’t stand on each other', () => {
-  const all = Array.from({ length: FULL }, (_, i) => bedPlace(i))
-  assert.ok(all.every((p) => p.x > 0.03 && p.x < 0.97 && p.row >= 0 && p.row < 3))
-  for (let i = 0; i < 24; i++) for (let j = 0; j < i; j++) if (all[i].row === all[j].row) assert.ok(Math.abs(all[i].x - all[j].x) > 0.03, `${i} and ${j}`)
-  assert.equal(plantDice(5)(), plantDice(5)())
-})
 test('terminal: guesses what was meant', () => {
   assert.equal(closest('hepl', ['help', 'open', 'ls']), 'help')
   assert.equal(closest('whoam', ['help', 'whoami']), 'whoami')

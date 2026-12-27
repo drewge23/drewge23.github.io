@@ -5,6 +5,7 @@ import { useI18n } from '../../core/i18n'
 import { Text } from '../../ui/bits'
 import { both, readBoth, useEditor, VISIBILITY } from '../../ui/Editor'
 import { badLink, Controls, DELETE, Empty, LINK, NEEDS_NAME, newId, outside, readLink, split, Toolbar, useOwner } from '../../ui/entries'
+import { TagFilter } from '../../ui/TagFilter'
 import { inUse, nameOf, readTags, TAGS } from './tags'
 
 const COVERS = ['var(--pink)', 'var(--yellow)', 'var(--mint)', 'var(--purple)', 'var(--orange)', 'var(--white)']
@@ -56,12 +57,7 @@ export function Books() {
       </div>
       <Toolbar><button className="btn save" onClick={() => open()}>{t({ en: 'Add a book +', ru: 'Добавить книгу +' })}</button></Toolbar>
       <Empty show={!items.length} />
-      {tags.length > 0 && (
-        <div className="filters" role="group" aria-label={t({ en: 'Show only', ru: 'Показать только' })}>
-          <button aria-pressed={!tag} onClick={() => setWanted(null)}>{t({ en: 'All', ru: 'Все' })} <small>{items.length}</small></button>
-          {tags.map((x) => <button key={x.tag} aria-pressed={x.tag === tag} onClick={() => setWanted(x.tag === tag ? null : x.tag)}>{t(nameOf(x.tag))} <small>{x.n}</small></button>)}
-        </div>
-      )}
+      {tags.length > 0 && <TagFilter tags={tags} all={items.length} chosen={tag} choose={setWanted} nameOf={nameOf} />}
       {items.length > 0 && (
         <div className="piles">
           {Array.from({ length: piles }, (_, n) => (

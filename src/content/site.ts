@@ -77,7 +77,9 @@ export const TEXTS = {
   /** Where the file is; empty = visitors don't see the book. */
   'book.url': { en: '', ru: '' },
   'book.size': { en: '', ru: '' },
-  'mindfulness.title': { en: '[Mindfulness] group', ru: 'Группа [осознанности]' },
+  'mindfulness.title': { en: '[Mindfulness] & well-being', ru: '[Осознанность] и благополучие' },
+  'methods.title': { en: 'Methods that helped me', ru: 'Методики, которые мне помогли' },
+  'methods.lead': { en: 'Collected throughout life. Press one to read about it.', ru: 'Собраны за всю жизнь. Нажми на любую, чтобы прочитать.' },
   'practice.title': { en: 'Things to [try and read]', ru: 'Что [попробовать и почитать]' },
   'exercises.title': { en: 'Short exercises', ru: 'Короткие упражнения' },
   'exercises.lead': { en: 'Do them right here.', ru: 'Их можно сделать прямо здесь.' },
@@ -125,8 +127,6 @@ export const TEXTS = {
   'achievement.mate.how': { en: 'Solve three mates in two or three moves.', ru: 'Решить три задачи на мат в два или три хода.' },
   'achievement.math': { en: 'Quick with numbers', ru: 'С числами на ты' },
   'achievement.math.how': { en: 'Make 24 out of five different sets of numbers.', ru: 'Собрать 24 из пяти разных наборов чисел.' },
-  'achievement.garden': { en: 'Green fingers', ru: 'Садовник' },
-  'achievement.garden.how': { en: 'Grow three plants in the breathing garden.', ru: 'Вырастить три растения в саду дыхания.' },
   'achievement.feed': { en: 'Trusted by a sparrow', ru: 'Свой для воробья' },
   'achievement.feed.how': { en: 'Feed the sparrow five times. It comes when nothing has moved for a while.', ru: 'Покормить воробья пять раз. Он прилетает, когда долго ничего не движется.' },
   'achievement.coffee': { en: 'Barista', ru: 'Бариста' },
@@ -139,8 +139,6 @@ export const TEXTS = {
   'four.lead': { en: 'Four numbers, each used once. Press a number, a sign, then another number.', ru: 'Четыре числа, каждое по одному разу. Нажми число, знак и ещё одно число.' },
   'nim.title': { en: 'The last stone', ru: 'Последний камень' },
   'nim.lead': { en: 'Take any number of stones from one row. Whoever takes the very last one wins.', ru: 'Бери сколько хочешь камней, но из одного ряда. Кто взял самый последний, тот выиграл.' },
-  'garden.title': { en: 'Breathing garden', ru: 'Сад дыхания' },
-  'garden.lead': { en: 'Breathe with the circle for about a minute, and a plant grows. The garden stays in this browser.', ru: 'Подыши вместе с кругом около минуты, и вырастет растение. Сад хранится в этом браузере.' },
   'globe.title': { en: 'On the map', ru: 'На карте' },
   'globe.lead': { en: 'The places from this page.', ru: 'Места с этой страницы.' },
   'defense.title': { en: 'Hold the board', ru: 'Удержи доску' },
@@ -173,6 +171,8 @@ export type Poem = { id: string; title: string; text: string; date: string; visi
  */
 export type Entry = { id: string; visible: Visibility; draft?: boolean }
 export type Meeting = Entry & { name: L; text: L; when: L; place: L; url: string | null }
+/** Something that helped Andrei. `tag`: see modules/methods/tags.ts. `book` and `author` may be empty. */
+export type Method = Entry & { name: L; tag: string; text: L; book: L; author: L }
 export type ExerciseKind = 'breath' | 'senses' | 'timer' | 'knight' | 'steps'
 /** The tags of the "Exercises & books" tab. */
 export type Group = 'chess' | 'math' | 'mind' | 'body' | 'books'

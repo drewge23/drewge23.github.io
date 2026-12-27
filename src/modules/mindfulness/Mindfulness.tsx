@@ -1,18 +1,17 @@
-import { lazy } from 'react'
 import type { Meeting, Visibility } from '../../content/site'
 import { useContent, useList } from '../../core/content'
 import { useI18n } from '../../core/i18n'
 import { Link } from '../../core/router'
-import { Slot } from '../../games/Slot'
+import { Methods } from '../methods/Methods'
 import { groupOf } from '../practice/groups'
-import { Text, Title } from '../../ui/bits'
+import { Title } from '../../ui/bits'
 import { both, readBoth, useEditor, VISIBILITY } from '../../ui/Editor'
-import { badLink, Controls, DELETE, Empty, LINK, NEEDS_NAME, newId, outside, readLink, split, Toolbar } from '../../ui/entries'
+import { badLink, Controls, DELETE, Empty, LINK, NEEDS_NAME, newId, outside, readLink, split, Toolbar, useOwner } from '../../ui/entries'
 
-const Garden = lazy(() => import('../../games/GardenGame'))
 
 export function Mindfulness() {
   const { t } = useI18n()
+  const owner = useOwner()
   const breathing = useContent().exercises.find((e) => e.kind === 'breath')
   const { items, put, remove } = useList('meetings')
   const edit = useEditor()
@@ -35,7 +34,7 @@ export function Mindfulness() {
     <>
       <Title id="mindfulness.title" fill="var(--pink)" />
       <Toolbar><button className="btn save" onClick={() => open()}>{t({ en: 'Add a group +', ru: 'Добавить группу +' })}</button></Toolbar>
-      <Empty show={!items.length} />
+      <Empty show={owner && !items.length} />
       {items.map((m) => (
         <article key={m.id} className={'box meeting' + (m.visible === 'private' || m.draft ? ' secret' : '')}>
           <svg viewBox="0 0 200 200" aria-hidden="true">
@@ -58,13 +57,7 @@ export function Mindfulness() {
           </div>
         </article>
       ))}
-      <section className="part" aria-labelledby="garden-h">
-        <div>
-          <h2 id="garden-h"><Text id="garden.title" /></h2>
-          <p><Text id="garden.lead" area /></p>
-        </div>
-        <Slot><Garden /></Slot>
-      </section>
+      <Methods />
     </>
   )
 }

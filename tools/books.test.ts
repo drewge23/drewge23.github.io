@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { inUse, nameOf, readTags } from '../src/modules/books/tags.ts'
+import { readTag } from '../src/modules/methods/tags.ts'
 import { bubble } from '../src/games/globe.ts'
 
 test('tags: known ones are recognised in both languages, new ones stay as typed, none twice', () => {
@@ -16,4 +17,10 @@ test('globe: more about a country makes its bubble bigger, but only up to a poin
   assert.ok(bubble(1, false) < bubble(2, false) && bubble(2, false) < bubble(4, false))
   assert.equal(bubble(50, false), bubble(500, false))
   assert.ok(bubble(50, false) <= 20)
+})
+test('methods: one tag, known in both languages, and one already in use is not doubled', () => {
+  assert.equal(readTag(' сон '), 'sleep')
+  assert.equal(readTag('Emotions'), 'feelings')
+  assert.equal(readTag('money', ['Money']), 'Money')
+  assert.equal(readTag('Work, rest'), 'Work, rest')
 })

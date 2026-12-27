@@ -56,7 +56,7 @@ function Medal({ a, hidden }: { a: Achievement; hidden: boolean }) {
   )
 }
 
-const GAMES: Partial<Record<Achievement['id'], string>> = { rally: '/', globe: '/about', defense: '/exercises#chess', poem: '/poems', mate: '/exercises#chess', math: '/exercises#math', garden: '/mindfulness', coffee: '/' }
+const GAMES: Partial<Record<Achievement['id'], string>> = { rally: '/', globe: '/about', defense: '/exercises#chess', poem: '/poems', mate: '/exercises#chess', math: '/exercises#math', coffee: '/' }
 
 /** Where to go to earn it. */
 function Way({ id }: { id: Achievement['id'] }) {

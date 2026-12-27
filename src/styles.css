@@ -146,6 +146,9 @@ main .words { pointer-events: none; }
 .points .inside { display: grid; gap: 16px; padding: 4px 6px 26px; animation: in .2s ease-out; }
 .points .inside > .prose { max-width: none; text-align: justify; text-wrap: wrap; hyphens: auto; }
 .points .more { justify-self: start; }
+.methods .what { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; min-width: 0; overflow-wrap: anywhere; } .methods .labels span { background: var(--paper); }
+.methods .inside > .prose { text-align: var(--start); hyphens: none; }
+.source { font-size: .92rem; } .source cite { font: italic 500 1.05em var(--serif); }
 .row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
 .row .mono { flex: none; }
 .secret { background: repeating-linear-gradient(-45deg, transparent 0 9px, #1111110f 9px 11px) !important; background-color: var(--white) !important; }
@@ -459,14 +462,6 @@ dt { font-weight: 500; } dd { margin: 0; }
 .terminal .quick { display: flex; flex-wrap: wrap; gap: 8px; padding: 10px 14px 12px; border-top: 1px solid #fff1dc40; }
 .quick button { border: 1.5px solid var(--paper); background: none; color: inherit; min-height: 34px; padding: 2px 12px; } .quick button:hover { background: var(--yellow); color: var(--ink); border-color: var(--yellow); }
 
-/* breathing garden */
-.garden { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 40px; align-items: center; }
-.bed { pointer-events: auto; position: relative; border: var(--line); box-shadow: 5px 5px 0 var(--ink); background: #dfe6ff; overflow: hidden; }
-.bed svg { display: block; width: 100%; }
-.bed > p { position: absolute; inset: 22% 0 auto; text-align: center; }
-.plant { animation: sprout .7s cubic-bezier(.3, 1.6, .5, 1); } @keyframes sprout { from { scale: .2; } }
-.garden-side { display: grid; justify-items: center; gap: 4px; } .garden-side .breath { width: 220px; }
-
 /* the sparrow */
 .sparrow { position: absolute; z-index: 2; left: 0; top: 0; width: 0; height: 0; }
 .sparrow button { --face: 1; position: absolute; left: -22px; bottom: -3px; width: 44px; height: 44px; padding: 0; border: 0; background: none; display: grid; align-items: end; justify-items: center; }
@@ -532,7 +527,7 @@ dt { font-weight: 500; } dd { margin: 0; }
   .birthdays li .pencil { grid-column: 2; grid-row: 1; }
   .poems, .split, .meeting { grid-template-columns: minmax(0, 1fr); gap: 28px; }
   .meeting > svg { width: 150px; }
-  .defense, .globe, .garden { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+  .defense, .globe { grid-template-columns: minmax(0, 1fr); gap: 26px; }
   .defense .playfield { max-width: 460px; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }

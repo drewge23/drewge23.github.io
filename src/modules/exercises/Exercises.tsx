@@ -1,12 +1,11 @@
 import { useState } from 'react'
 import type { Exercise, ExerciseKind, Group, Visibility } from '../../content/site'
-import { useContent, useList } from '../../core/content'
+import { useList } from '../../core/content'
 import { useI18n, type L } from '../../core/i18n'
 import { useProgress } from '../../core/progress'
 import { Text } from '../../ui/bits'
 import { both, readBoth, useEditor, VISIBILITY } from '../../ui/Editor'
 import { Controls, DELETE, Empty, NEEDS_NAME, newId, split, Toolbar, useOwner } from '../../ui/entries'
-import { garden, grow } from '../../games/garden.ts'
 import { GROUPS, groupOf } from '../practice/groups'
 import { PLAYERS } from './players'
 
@@ -21,8 +20,7 @@ const KINDS: { id: ExerciseKind; label: L; color: string }[] = [
 /** The exercises of one group. */
 export function Exercises({ group }: { group: Group }) {
   const { t } = useI18n()
-  const { award, say } = useProgress()
-  const { meetings } = useContent()
+  const { award } = useProgress()
   const { items: all, put, remove } = useList('exercises')
   const items = all.filter((e) => groupOf(e) === group)
   const edit = useEditor()
@@ -31,14 +29,7 @@ export function Exercises({ group }: { group: Group }) {
   const item = items.find((e) => e.id === openId) ?? items[0]
   const Player = item && PLAYERS[item.kind]
 
-  const done = (e: Exercise) => {
-    if (e.kind === 'breath') {
-      grow()
-      if (meetings.length) say({ en: 'A new plant is growing in the Mindfulness tab', ru: 'Во вкладке «Осознанность» выросло новое растение' })
-      award('garden', String(garden().length))
-    }
-    award('exercise', e.id)
-  }
+  const done = (e: Exercise) => award('exercise', e.id)
 
   const open = (e?: Exercise) =>
     edit({

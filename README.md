@@ -55,6 +55,7 @@ the top of `Booking.tsx` and `MyWeek.tsx`; if Google changes its layout, adjust 
 - **People helped, hours:** press the pencil under “Find me” on the overview. Visitors see a number once it is filled in.
 - **The cupboard on the Books card:** `src/modules/books/Cupboard.tsx`; it gets fuller with the number of books.
 - **Book tags:** typed in a book's edit window, separated by commas; the ones with a translation are in `src/modules/books/tags.ts`.
+- **Methods on “Mindfulness & well-being”:** a name, one tag and a description, plus a book and an author if there are any. Tags with a translation are in `src/modules/methods/tags.ts`. Visitors see the section once one method is public.
 - **What the photo says:** press the pencil on the photo; one tip or fact per line.
 - **Discount for the first achievement:** a line in the first achievement's message (`App.tsx`) and one of the photo's tips. The site only says so: nothing is checked, so ask the student to show the cup.
 - **Achievements for visitors:** `src/modules/achievements/data.ts`; their names are texts, editable in "Me" mode. Progress stays in
@@ -62,11 +63,11 @@ the top of `Booking.tsx` and `MyWeek.tsx`; if Google changes its layout, adjust 
 - **Cursors:** each tab in the registry has `cursor: 'arrow'` or `'ball'` (changes colour); both have an echo; see `src/ui/cursors.tsx`.
 
 ## Games
-Small games, chess puzzles, a breathing garden, a terminal and a sparrow, all in `src/games` (rules in the `.ts` files, what you see in the `.tsx` files, tests in `tools/games.test.ts`, `chess.test.ts`, `math.test.ts` and `words.test.ts`). The games load only on their own tab and use no libraries.
+Small games, chess puzzles, a terminal and a sparrow, all in `src/games` (rules in the `.ts` files, what you see in the `.tsx` files, tests in `tools/games.test.ts`, `chess.test.ts`, `math.test.ts` and `words.test.ts`). The games load only on their own tab and use no libraries.
 
 - **Mate in two and three:** in “Me” mode press the pencil under the board and paste positions in FEN, one per line, with `| a few words` after it if you like. Each is checked to be a forced mate in two or three. Practice positions (`PRACTICE` in `chess.ts`) fill the list up to ten.
 - **Make 24, The last stone:** `four.ts` and `nim.ts`. The site makes mistakes in The last stone until it is beaten once.
-- **Sparrow:** comes after 25 seconds without a move (`QUIET` in `Sparrow.tsx`) and leaves when the visitor scrolls or types. `sparrow` in the terminal (Overview, under Development) calls it at once, or sends it away if it is there. Solved positions, the garden and the sparrow's trust are kept in the visitor's browser.
+- **Sparrow:** comes after 25 seconds without a move (`QUIET` in `Sparrow.tsx`) and leaves when the visitor scrolls or types. `sparrow` in the terminal (Overview, under Development) calls it at once, or sends it away if it is there. Solved positions and the sparrow's trust are kept in the visitor's browser.
 
 - **404:** an address without a page, or a private tab opened by a visitor, shows `NotFound.tsx` with a ball-and-bar game (`lost.ts`). The ball can be dropped as often as you like. Both texts are editable in “Me” mode.
 - **Badminton** opens from the skill whose English name contains "Badminton".

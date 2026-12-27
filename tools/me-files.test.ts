@@ -12,7 +12,7 @@ const doc = {
   reviews: [],
   skills: [item('s1', 'public'), item('s2', 'public', { sample: true }), item('s3')],
   poems: [item('p1', 'private'), item('p2', 'private')],
-  meetings: [item('m1', 'public', { draft: true })], exercises: [], records: [], education: [], work: [item('w1', 'private'), item('w2', 'public')], other: [item('o1')], books: [], volunteering: [], photos: [item('f1', 'private'), item('f2', 'public'), item('f3')],
+  meetings: [item('m1', 'public', { draft: true })], methods: [item('t1', 'private'), item('t2', 'public')], exercises: [], records: [], education: [], work: [item('w1', 'private'), item('w2', 'public')], other: [item('o1')], books: [], volunteering: [], photos: [item('f1', 'private'), item('f2', 'public'), item('f3')],
   birthdays: [item('b1'), item('b2', 'public')], projects: [item('x', 'public')],
 }
 
@@ -22,6 +22,7 @@ test('only explicitly public, confirmed items are published', () => {
   assert.deepEqual((open.skills as { id: string }[]).map((x) => x.id), ['s1'])
   assert.deepEqual((open.photos as { id: string }[]).map((x) => x.id), ['f2'])
   assert.deepEqual(open.poems, [])
+  assert.deepEqual((open.methods as { id: string }[]).map((x) => x.id), ['t2'])
 })
 
 test('unknown fields are not published', () => {

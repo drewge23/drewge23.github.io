@@ -2,7 +2,7 @@ import { createContext, useCallback, useContext, useMemo, useRef, useState, type
 import published from 'virtual:content'
 import {
   CONTACTS, TEXTS,
-  type Book, type Contact, type Entry, type Exercise, type Meeting, type Photo, type Poem, type Point,
+  type Book, type Contact, type Entry, type Exercise, type Meeting, type Method, type Photo, type Poem, type Point,
   type Project, type Review, type Story, type TextId,
 } from '../content/site'
 import type { MyCalendar } from '../modules/calendar/google'
@@ -19,6 +19,7 @@ export type Content = {
   skills: Point[]
   poems: Poem[]
   meetings: Meeting[]
+  methods: Method[]
   exercises: Exercise[]
   records: Story[]
   education: Story[]
@@ -43,7 +44,7 @@ export type Content = {
 }
 const START: Content = {
   texts: {}, contacts: CONTACTS, reviews: [], skills: [], poems: [],
-  meetings: [], exercises: [], records: [], education: [], work: [], other: [], books: [], volunteering: [],
+  meetings: [], methods: [], exercises: [], records: [], education: [], work: [], other: [], books: [], volunteering: [],
   birthdays: [], photos: [], projects: [],
   booking: null, bookingRows: 6, bookingWeeks: 2, myCalendar: null, portrait: null,
 }
@@ -69,6 +70,7 @@ export const forVisitor = (c: Content): Content => {
     skills: open(c.skills),
     poems: open(c.poems),
     meetings: open(c.meetings),
+    methods: open(c.methods),
     exercises: open(c.exercises),
     records: open(c.records),
     education: open(c.education),

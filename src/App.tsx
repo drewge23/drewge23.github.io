@@ -54,7 +54,7 @@ export function App() {
           aria-current={m === current ? 'page' : undefined}
           onClick={() => setOpen(false)}
         >
-          {t(m.short ?? m.label)}
+          {t(m.label)}
         </Link>
       </li>
     ))
