@@ -18,7 +18,6 @@ export const TEXTS = {
     en: [
       'The shapes around here come loose. Drag them, throw them, pile them up.',
       'Leave the mouse alone for half a minute and a sparrow may drop by.',
-      'Any achievement gets you a discount on the second session.',
       'Every book on the pile opens.',
       'The terminal among my skills knows more than its help admits.',
       'A pawn doesn’t have to become a queen.',
@@ -27,7 +26,6 @@ export const TEXTS = {
     ru: [
       'Фигуры вокруг плохо приклеены. Их можно таскать, бросать и ставить друг на друга.',
       'Не трогай мышку полминуты, и может прилететь воробей.',
-      'За любое достижение на вторую встречу будет скидка.',
       'Каждая книга в стопке открывается.',
       'Терминал среди моих навыков умеет больше, чем признаётся.',
       'Пешке не обязательно становиться ферзём.',
@@ -84,7 +82,6 @@ export const TEXTS = {
   'exercises.title': { en: 'Short exercises', ru: 'Короткие упражнения' },
   'exercises.lead': { en: 'Do them right here.', ru: 'Их можно сделать прямо здесь.' },
   'about.title': { en: 'More [about me]', ru: 'Ещё [обо мне]' },
-  'about.undated': { en: 'And also', ru: 'А ещё' },
   'records.title': { en: 'Guinness records', ru: 'Рекорды Гиннесса' },
   'work.title': { en: 'Work', ru: 'Работа' },
   'other.title': { en: 'Other', ru: 'Другое' },
@@ -93,8 +90,6 @@ export const TEXTS = {
   'books.lead': { en: 'Take any from the pile.', ru: 'Бери любую из стопки.' },
   'photos.title': { en: 'Photos', ru: 'Фотографии' },
   'volunteering.title': { en: 'Volunteering and animals', ru: 'Волонтёрство и животные' },
-  'volunteering.people': { en: 'With people', ru: 'С людьми' },
-  'volunteering.animals': { en: 'With animals', ru: 'С животными' },
   'lost.title': { en: 'This page is [lost]', ru: 'Страница [потерялась]' },
   'lost.text': { en: 'It doesn’t exist, or it’s private.', ru: 'Её нет, или она личная.' },
   'achievements.title': { en: '[Achievements]', ru: '[Достижения]' },
@@ -120,13 +115,13 @@ export const TEXTS = {
   'achievement.globe': { en: 'Around the world', ru: 'Вокруг света' },
   'achievement.globe.how': { en: 'Open every country on the globe.', ru: 'Открыть все страны на глобусе.' },
   'achievement.defense': { en: 'Fortress', ru: 'Крепость' },
-  'achievement.defense.how': { en: 'Hold the chess board through all six waves.', ru: 'Удержать шахматную доску все шесть волн.' },
+  'achievement.defense.how': { en: 'Hold the chess board through all twelve waves.', ru: 'Удержать шахматную доску все двенадцать волн.' },
   'achievement.poem': { en: 'Fridge poet', ru: 'Поэт у холодильника' },
   'achievement.poem.how': { en: 'Put together a poem of five words or more and save it.', ru: 'Сложить стихотворение хотя бы из пяти слов и сохранить его.' },
   'achievement.mate': { en: 'Checkmate', ru: 'Шах и мат' },
   'achievement.mate.how': { en: 'Solve three mates in two or three moves.', ru: 'Решить три задачи на мат в два или три хода.' },
-  'achievement.math': { en: 'Quick with numbers', ru: 'С числами на ты' },
-  'achievement.math.how': { en: 'Make 24 out of five different sets of numbers.', ru: 'Собрать 24 из пяти разных наборов чисел.' },
+  'achievement.math': { en: 'Cold logic', ru: 'Холодная логика' },
+  'achievement.math.how': { en: 'Solve three of the puzzles about coins and jugs.', ru: 'Решить три задачи про монеты и кувшины.' },
   'achievement.feed': { en: 'Trusted by a sparrow', ru: 'Свой для воробья' },
   'achievement.feed.how': { en: 'Feed the sparrow five times. It comes when nothing has moved for a while.', ru: 'Покормить воробья пять раз. Он прилетает, когда долго ничего не движется.' },
   'achievement.coffee': { en: 'Barista', ru: 'Бариста' },
@@ -135,12 +130,12 @@ export const TEXTS = {
   'mate.lead': { en: 'I answer as stubbornly as I can. And a pawn doesn’t have to become a queen.', ru: 'Я защищаюсь до последнего. И пешке не обязательно становиться ферзём.' },
   /** One position per line, see `readList` in games/chess.ts. */
   'mate.positions': { en: '', ru: '' },
-  'four.title': { en: 'Make 24', ru: 'Собери 24' },
-  'four.lead': { en: 'Four numbers, each used once. Press a number, a sign, then another number.', ru: 'Четыре числа, каждое по одному разу. Нажми число, знак и ещё одно число.' },
-  'nim.title': { en: 'The last stone', ru: 'Последний камень' },
-  'nim.lead': { en: 'Take any number of stones from one row. Whoever takes the very last one wins.', ru: 'Бери сколько хочешь камней, но из одного ряда. Кто взял самый последний, тот выиграл.' },
+  'coins.title': { en: 'The fake coin', ru: 'Фальшивая монета' },
+  'coins.lead': { en: 'A pair of scales and very few weighings.', ru: 'Чашечные весы и совсем мало взвешиваний.' },
+  'jugs.title': { en: 'Measuring water', ru: 'Переливания' },
+  'jugs.lead': { en: 'The jugs have no marks, and guessing by eye doesn’t count.', ru: 'На кувшинах нет делений, а на глаз не считается.' },
   'globe.title': { en: 'On the map', ru: 'На карте' },
-  'globe.lead': { en: 'The places from this page.', ru: 'Места с этой страницы.' },
+  'globe.lead': { en: 'Places from my life.', ru: 'Места из моей жизни.' },
   'defense.title': { en: 'Hold the board', ru: 'Удержи доску' },
   'defense.lead': { en: 'Tower defense by the rules of chess.', ru: 'Оборона башнями по шахматным правилам.' },
   'magnets.title': { en: 'Words on the fridge', ru: 'Слова на холодильнике' },
@@ -173,21 +168,20 @@ export type Entry = { id: string; visible: Visibility; draft?: boolean }
 export type Meeting = Entry & { name: L; text: L; when: L; place: L; url: string | null }
 /** Something that helped Andrei. `tag`: see modules/methods/tags.ts. `book` and `author` may be empty. */
 export type Method = Entry & { name: L; tag: string; text: L; book: L; author: L; year?: L }
-export type ExerciseKind = 'breath' | 'senses' | 'timer' | 'knight' | 'steps'
+export type ExerciseKind = 'timer' | 'steps'
 /** The tags of the "Exercises & books" tab. */
-export type Group = 'chess' | 'math' | 'mind' | 'body' | 'books'
-/** Without a `group` it is shown where its kind belongs. */
+export type Group = 'chess' | 'math' | 'books'
 export type Exercise = Entry & { kind: ExerciseKind; name: L; text: L; minutes: number; group?: Group }
 /** A skill. */
 export type Point = Entry & { name: L; text: L; url: string | null }
 /**
- * Anything on the "About me" timeline: work, education, records, volunteering, other.
- * No year in `years` = listed under the timeline. `value` is the big number of a record.
+ * Something from Andrei's life: work, education, records, volunteering, other.
+ * It is shown on the globe under every country whose flag is in its title or place.
  */
 export type Story = Entry & { title: L; place: L; years: string; text: L; url: string | null; value?: L; group?: 'people' | 'animals' }
 /** `tags`: see modules/books/tags.ts. `year`: when it first came out; words, because some are “c. 1220”. */
 export type Book = Entry & { title: L; author: L; year?: L; text: L; url: string | null; tags?: string[] }
-/** `country`: added on the globe. Without a year such a photo is shown only there. */
+/** `country`: added on the globe. Without a year such a photo is shown only there, not among the photos below. */
 export type Photo = Entry & { file: string; caption: L; date: string; country?: string }
 
 /** Private tabs: these lists are never published as a whole. */

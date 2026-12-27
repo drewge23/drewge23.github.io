@@ -5,8 +5,8 @@ import { burst } from './burst'
 import type { L } from './i18n'
 import { load, save } from './storage'
 
-/** `medal` = an achievement was just earned; its name is an editable site text. `first` = the first one ever. */
-export type Toast = { key: number; text?: L; medal?: TextId; first?: boolean; undo?: () => void }
+/** `medal` = an achievement was just earned; its name is an editable site text. */
+export type Toast = { key: number; text?: L; medal?: TextId; undo?: () => void }
 
 type Progress = {
   /** How many different things of one kind this visitor has done. */
@@ -19,7 +19,6 @@ type Progress = {
 }
 const Ctx = createContext<Progress | null>(null)
 const countIn = (done: string[], kind: string) => done.filter((d) => d.startsWith(kind + ':')).length
-const wonIn = (done: string[]) => ACHIEVEMENTS.filter((a) => countIn(done, a.counts) >= a.steps).length
 
 /** What the visitor has done, kept in their own browser, plus the small messages at the bottom. */
 export function ProgressProvider({ children }: { children: ReactNode }) {
@@ -34,7 +33,7 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     if (!toast) return
-    const id = setTimeout(dismiss, toast.undo || toast.first ? 6000 : toast.medal ? 4200 : 2000)
+    const id = setTimeout(dismiss, toast.undo ? 6000 : toast.medal ? 4200 : 2000)
     return () => clearTimeout(id)
   }, [toast, dismiss])
 
@@ -51,7 +50,7 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
     const now = countIn(latest.current, kind)
     const won = ACHIEVEMENTS.find((a) => a.counts === kind && a.steps === now)
     if (!won) return
-    show({ medal: won.name, first: wonIn(latest.current) === 1, undo: undo ? () => set(latest.current.filter((d) => d !== id)) : undefined })
+    show({ medal: won.name, undo: undo ? () => set(latest.current.filter((d) => d !== id)) : undefined })
     burst(innerWidth / 2, innerHeight - 90, 34, 260)
   }, [set, show])
 

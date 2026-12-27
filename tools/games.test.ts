@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { advance, attacks, begin, busy, canPlace, COST, N, place, type Battle, type Kind } from '../src/games/defense.ts'
+import { advance, attacks, begin, busy, canPlace, COST, N, place, spare, type Battle, type Kind } from '../src/games/defense.ts'
 import { flagOf, flagsIn, LAND, PLACES } from '../src/games/earth.ts'
 import { closest } from '../src/games/commands.ts'
 import { lost, wall } from '../src/games/lost.ts'
@@ -45,8 +45,8 @@ test('defense: pieces attack as in chess', () => {
 
 test('defense: a pawn takes diagonally, waits in front of a piece and costs a heart at the end', () => {
   const start = (foes: string[], pieces: [Kind, string][]): Battle => ({
-    ...begin(dice(1)), coming: [{ beat: 99, column: 0, quick: false, wave: 6 }],
-    foes: foes.map((f, id) => ({ id, at: at(f), quick: false })), pieces: pieces.map(([kind, p], id) => ({ id, kind, at: at(p), rest: false })),
+    ...begin(dice(1)), coming: [{ beat: 99, kind: 'pawn', column: 0, quick: false, wave: 6 }],
+    foes: foes.map((f, id) => ({ id, kind: 'pawn', at: at(f), quick: false, rest: false })), pieces: pieces.map(([kind, p], id) => ({ id, kind, at: at(p), rest: false })),
   })
   const taken = advance(start(['d5'], [['rook', 'e4']]))
   assert.deepEqual([taken.pieces.length, taken.foes[0].at], [0, at('e4')])
@@ -60,7 +60,7 @@ test('defense: a pawn takes diagonally, waits in front of a piece and costs a he
 
 /** Puts the best piece it can afford where it covers the most ground. */
 function sensible(b: Battle): Battle {
-  const kinds: Kind[] = ['rook', 'bishop', 'knight']
+  const kinds: Kind[] = ['queen', 'rook', 'bishop', 'knight', 'pawn']
   for (const kind of kinds) {
     if (b.points < COST[kind]) continue
     const covered = new Set(b.pieces.flatMap((p) => attacks(p.kind, p.at, new Set())))
@@ -71,13 +71,35 @@ function sensible(b: Battle): Battle {
   }
   return b
 }
+test('defense: big black pieces come from the fourth wave, move as in chess and rest after it', () => {
+  const plan = begin(dice(5)).coming
+  assert.deepEqual([...new Set(plan.map((c) => c.wave))].length, 12)
+  assert.equal(Math.min(...plan.filter((c) => c.kind !== 'pawn').map((c) => c.wave)), 4)
+  const one = (kind: Kind, from: string, pieces: Battle['pieces'] = []): Battle => ({
+    ...begin(dice(1)), coming: [{ beat: 99, kind: 'pawn', column: 0, quick: false, wave: 6 }], foes: [{ id: 0, kind, at: at(from), quick: false, rest: false }], pieces,
+  })
+  const rook = advance(one('rook', 'd8'))
+  assert.equal(rook.foes[0].at, at('d5'))
+  assert.equal(advance(rook).foes[0].at, at('d5'), 'rests')
+  assert.ok([at('c6'), at('e6')].includes(advance(one('knight', 'd8')).foes[0].at))
+  const taken = advance(one('bishop', 'd6', [{ id: 9, kind: 'knight', at: at('f4'), rest: true }]))
+  assert.deepEqual([taken.pieces.length, taken.foes[0].at], [0, at('f4')])
+  assert.equal(advance(one('queen', 'd3')).hearts, 2)
+  const held = { ...one('pawn', 'd5', [{ id: 9, kind: 'knight', at: at('d4'), rest: false }]), coming: [] }
+  assert.equal(advance(held).over, 'won', 'nobody can move any more')
+  assert.equal(advance(one('rook', 'd6', [{ id: 9, kind: 'rook', at: at('d4'), rest: false }])).points, 8 + 2, 'White is quicker')
+})
+
 test('defense: hopeless without pieces, winnable with sensible ones', () => {
   let won = 0, hearts = 0
+  let full = begin(dice(1))
+  for (const i of [40, 41, 42]) full = place({ ...full, points: 99 }, 'knight', i)
+  assert.deepEqual([full.pieces.length, spare(full, 'knight')], [2, 0], 'one chess set')
   for (let seed = 1; seed <= 60; seed++) {
     let idle = begin(dice(seed)), b = begin(dice(seed))
     while (!idle.over) idle = advance(idle)
     assert.equal(idle.over, 'lost')
-    for (let n = 0; n < 400 && !b.over; n++) b = advance(sensible(b))
+    for (let n = 0; n < 900 && !b.over; n++) b = advance(sensible(b))
     assert.ok(b.over, 'the game always ends')
     if (b.over === 'won') { won++; hearts += b.hearts }
   }

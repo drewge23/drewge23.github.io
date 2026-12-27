@@ -1,11 +1,10 @@
-import { lazy, useState, type ReactNode } from 'react'
-import type { Photo, Story, TextId, Visibility } from '../../content/site'
+import { lazy } from 'react'
+import type { Story, Visibility } from '../../content/site'
 import { useContent, useList } from '../../core/content'
 import { useI18n, type L } from '../../core/i18n'
 import { Text, Title } from '../../ui/bits'
-import { both, readBoth, useEditor, VISIBILITY, type Field } from '../../ui/Editor'
-import { badLink, Controls, DELETE, Empty, LINK, NEEDS_NAME, newId, outside, readLink, split, useOwner } from '../../ui/entries'
-import { iconSvg } from '../../ui/icons'
+import { both, readBoth, useEditor, VISIBILITY } from '../../ui/Editor'
+import { badLink, DELETE, Empty, LINK, NEEDS_NAME, newId, readLink, split, useOwner } from '../../ui/entries'
 import { Adder, Gallery, YEARS } from '../photos/Photos'
 import { flagOf, flagsIn } from '../../games/earth.ts'
 import { arrange, neat } from './years'
@@ -14,30 +13,18 @@ import { Slot } from '../../games/Slot'
 const Globe = lazy(() => import('../../games/GlobeGame'))
 
 type StoryList = 'work' | 'education' | 'records' | 'volunteering' | 'other'
-type Kind = StoryList | 'photos'
-const COLOR: Record<Kind, string> = {
-  work: 'var(--blue)', education: 'var(--yellow)', records: 'var(--pink)', volunteering: 'var(--orange)', other: 'var(--purple)', photos: 'var(--mint)',
-}
-const STORIES: { list: StoryList; add: L; name: L }[] = [
-  { list: 'work', add: { en: 'Add a job', ru: 'Добавить работу' }, name: { en: 'What you did', ru: 'Кем или чем занимался' } },
-  { list: 'education', add: { en: 'Add a place of study', ru: 'Добавить учёбу' }, name: { en: 'Subject', ru: 'Предмет' } },
-  { list: 'records', add: { en: 'Add a record', ru: 'Добавить рекорд' }, name: { en: 'Record', ru: 'Рекорд' } },
-  { list: 'volunteering', add: { en: 'Add volunteering', ru: 'Добавить волонтёрство' }, name: { en: 'What you did', ru: 'Что это было' } },
-  { list: 'other', add: { en: 'Add something else', ru: 'Добавить другое' }, name: { en: 'Name', ru: 'Название' } },
+const STORIES: { list: StoryList; color: string; add: L; name: L }[] = [
+  { list: 'work', color: 'var(--blue)', add: { en: 'Add a job', ru: 'Добавить работу' }, name: { en: 'What you did', ru: 'Кем или чем занимался' } },
+  { list: 'education', color: 'var(--yellow)', add: { en: 'Add a place of study', ru: 'Добавить учёбу' }, name: { en: 'Subject', ru: 'Предмет' } },
+  { list: 'records', color: 'var(--pink)', add: { en: 'Add a record', ru: 'Добавить рекорд' }, name: { en: 'Record', ru: 'Рекорд' } },
+  { list: 'volunteering', color: 'var(--orange)', add: { en: 'Add volunteering', ru: 'Добавить волонтёрство' }, name: { en: 'What you did', ru: 'Что это было' } },
+  { list: 'other', color: 'var(--purple)', add: { en: 'Add something else', ru: 'Добавить другое' }, name: { en: 'Name', ru: 'Название' } },
 ]
-const GROUPS: Field['options'] = [
-  { id: 'people', color: 'var(--yellow)', label: { en: 'With people', ru: 'С людьми' } },
-  { id: 'animals', color: 'var(--orange)', label: { en: 'With animals', ru: 'С животными' } },
-]
-
-type Row = { key: string; kind: Kind; years: string; secret: boolean; body: ReactNode }
-
-/** Everything about Andrei on one timeline, newest first. Things without a year are listed under it. */
+/** The globe with everything that has a country, then the photos. */
 export function About() {
   const { t } = useI18n()
-  const { text, photos } = useContent()
+  const { photos } = useContent()
   const owner = useOwner()
-  const [globe, setGlobe] = useState(false)
   const edit = useEditor()
   const lists = {
     work: useList('work'), education: useList('education'), records: useList('records'), volunteering: useList('volunteering'), other: useList('other'),
@@ -49,10 +36,9 @@ export function About() {
       title: s?.title ?? add,
       values: {
         ...split(s?.title, 'title'), ...split(s?.value, 'value'), ...split(s?.place, 'place'), ...split(s?.text, 'text'),
-        years: s?.years ?? '', url: s?.url ?? '', group: s?.group ?? 'people', visible: s?.visible ?? 'private',
+        years: s?.years ?? '', url: s?.url ?? '', visible: s?.visible ?? 'private',
       },
       fields: () => [
-        ...(list === 'volunteering' ? [{ key: 'group', type: 'pick', label: { en: 'Kind', ru: 'Вид' }, options: GROUPS } satisfies Field] : []),
         ...both('title', name), YEARS,
         ...(list === 'records' ? both('value', { en: 'Result', ru: 'Результат' }, 'text', { en: 'The big number, such as “1,204 people”.', ru: 'Главная цифра, например «1204 человека».' }) : []),
         ...both('place', { en: 'Where', ru: 'Где' }), ...both('text', { en: 'Details', ru: 'Подробности' }, 'area'), LINK, VISIBILITY,
@@ -61,96 +47,69 @@ export function About() {
       onSave: (v) => put({
         id: s?.id ?? newId(), title: readBoth(v, 'title'), place: readBoth(v, 'place'), text: readBoth(v, 'text'), years: v.years.trim(),
         url: readLink(v), visible: v.visible as Visibility,
-        ...(list === 'records' && { value: readBoth(v, 'value') }), ...(list === 'volunteering' && { group: v.group as Story['group'] }),
+        ...(list === 'records' && { value: readBoth(v, 'value') }), ...(s?.group && { group: s.group }),
       }),
       remove: s && { label: DELETE, run: () => remove(s, s.title) },
     })
   }
 
-  const stories = STORIES.flatMap((kind) =>
-    lists[kind.list].items.map((s): Row => ({
-      key: s.id, kind: kind.list, years: s.years, secret: s.visible === 'private' || !!s.draft,
-      body: (
-        <>
-          {s.value && t(s.value) && <p className="value">{t(s.value)}</p>}
-          <h3 className="name">{s.url ? <a href={s.url} {...outside}>{t(s.title)}</a> : t(s.title)}</h3>
-          {s.group && <p className="with"><span aria-hidden="true" dangerouslySetInnerHTML={{ __html: iconSvg(s.group === 'animals' ? 'paw' : 'star', COLOR.volunteering, 22) }} />{text(`volunteering.${s.group}`)}</p>}
-          {t(s.place) && <p>{t(s.place)}</p>}
-          {t(s.text) && <p className="prose">{t(s.text)}</p>}
-          <Controls item={s} name={t(s.title)} put={lists[kind.list].put} edit={() => open(kind, s)} />
-        </>
-      ),
-    })),
-  )
-
-  // Photos with the same years share one place on the timeline.
-  const byYears = arrange(photos.filter((p) => !p.country || p.date).map((photo) => ({ photo, years: photo.date })))
-  const inOrder = [...byYears.dated, ...byYears.undated].map((x) => x.photo)
-  const groups = new Map<string, Photo[]>()
-  for (const p of inOrder) {
-    const years = neat(p.date, '')
-    groups.set(years, [...(groups.get(years) ?? []), p])
-  }
-  const pictures = [...groups].map(([years, items]): Row => ({ key: 'photos ' + years, kind: 'photos', years, secret: false, body: <Gallery items={items} all={inOrder} /> }))
+  // A photo added on the globe is shown only there until it gets a year.
+  const inOrder = photos.filter((p) => !p.country || p.date).map((photo) => ({ photo, years: photo.date }))
+  const byYears = arrange(inOrder)
+  const pictures = [...byYears.dated, ...byYears.undated].map((x) => x.photo)
 
   /** A translation without the flags borrows them from the English text. */
   const withFlags = (x: L) => (flagsIn(t(x)).length ? t(x) : [t(x), ...flagsIn(x.en).map(flagOf)].join(' '))
-  const { dated, undated } = arrange([...stories, ...pictures])
-  const neatNow = (years: string) => neat(years, t({ en: 'now', ru: 'сейчас', he: 'היום' }))
-  const all = STORIES.flatMap(({ list }) => lists[list].items)
-  const sorted = arrange(all)
-  const trips = [...sorted.dated, ...sorted.undated].map((s) => ({ id: s.id, title: withFlags(s.title), place: withFlags(s.place), years: neatNow(s.years) }))
-  const row = (r: Row) => (
-    <li key={r.key}>
-      {r.years && <b>{neatNow(r.years)}</b>}
-      <i aria-hidden="true" style={{ background: COLOR[r.kind] }} />
-      <div className={r.secret ? 'secret' : ''}>
-        <span className="tag" style={{ background: COLOR[r.kind] }}>{text(titleOf(r.kind))}</span>
-        {r.body}
-      </div>
-    </li>
-  )
+  const sorted = arrange(STORIES.flatMap(({ list }) => lists[list].items))
+  const trips = [...sorted.dated, ...sorted.undated].map((s) => ({
+    id: s.id, title: withFlags(s.title), place: withFlags(s.place), text: [s.value && t(s.value), t(s.text)].filter(Boolean).join('\n'), url: s.url,
+    years: neat(s.years, t({ en: 'now', ru: 'сейчас', he: 'היום' })),
+  }))
+  const flagged = (s: Story) => flagsIn(s.title.en + s.place.en + s.title.ru + s.place.ru).length > 0
+  const map = owner || photos.some((p) => p.country) || trips.some((x) => flagsIn(x.title + x.place).length > 0)
   return (
     <>
       <Title id="about.title" fill="var(--pink)" />
-      {owner && (
-        <section className="box adding" aria-label={t({ en: 'Add to the timeline', ru: 'Добавить на ленту' })}>
-          <ul className="kinds">
-            {STORIES.map((k) => (
-              <li key={k.list}>
-                <span className="tag" style={{ background: COLOR[k.list] }}><Text id={titleOf(k.list)} /></span>
-                <button className="btn" onClick={() => open(k)}>{t(k.add)} +</button>
-              </li>
-            ))}
-            <li className="wide">
-              <span className="tag" style={{ background: COLOR.photos }}><Text id="photos.title" /></span>
-              <Adder />
-            </li>
-          </ul>
-        </section>
-      )}
-      {(owner || photos.some((p) => p.country) || trips.some((x) => flagsIn(x.title + x.place).length)) && (
+      {map && (
         <section className="part" aria-labelledby="globe-h">
           <div>
             <h2 id="globe-h"><Text id="globe.title" /></h2>
             <p><Text id="globe.lead" area /></p>
-            {owner && <p className="hint">{t({ en: 'A flag emoji in a title, a place or a photo caption puts that country on the globe. Open it to add pictures from any country.', ru: 'Флажок-эмодзи в названии, месте или подписи к фото добавляет страну на глобус. Открой его, чтобы добавить фото из любой страны.' })}</p>}
           </div>
-          {globe
-            ? <Slot><Globe trips={trips} photos={photos} /></Slot>
-            : <button className="btn save start" onClick={() => setGlobe(true)}>{t({ en: 'Open the globe', ru: 'Открыть глобус' })}</button>}
+          <Slot wait={<Waiting />}><Globe trips={trips} photos={photos} /></Slot>
         </section>
       )}
-      <Empty show={!dated.length && !undated.length} />
-      {dated.length > 0 && <div className="box"><ol className="path">{dated.map(row)}</ol></div>}
-      {undated.length > 0 && (
-        <section className="part" aria-labelledby="undated-h">
-          <h2 id="undated-h"><Text id="about.undated" /></h2>
-          <div className="box"><ul className="path loose">{undated.map(row)}</ul></div>
+      {owner && (
+        <section className="box adding" aria-label={t({ en: 'What is on the globe', ru: 'Что есть на глобусе' })}>
+          <p className="hint">{t({ en: 'A flag emoji in a title, a place or a photo caption puts that country on the globe. Visitors don’t see entries without a flag.', ru: 'Флажок-эмодзи в названии, месте или подписи к фото добавляет страну на глобус. Записи без флажка посетители не видят.' })}</p>
+          <ul className="kinds">
+            {STORIES.map((k) => (
+              <li key={k.list}>
+                <span className="tag" style={{ background: k.color }}><Text id={`${k.list}.title`} /></span>
+                {lists[k.list].items.map((s) => (
+                  <button key={s.id} className="link" onClick={() => open(k, s)}>
+                    {t(s.title)}{s.visible === 'private' || s.draft ? t({ en: ' (only me)', ru: ' (только я)' }) : flagged(s) ? '' : t({ en: ' (no flag)', ru: ' (без флажка)' })}
+                  </button>
+                ))}
+                <button className="btn" onClick={() => open(k)}>{t(k.add)} +</button>
+              </li>
+            ))}
+          </ul>
         </section>
       )}
+      {(owner || pictures.length > 0) && (
+        <section className="part" aria-labelledby="photos-h">
+          <h2 id="photos-h"><Text id="photos.title" /></h2>
+          {owner && <Adder />}
+          <Gallery items={pictures} all={pictures} />
+        </section>
+      )}
+      <Empty show={!map && !pictures.length} />
     </>
   )
 }
 
-const titleOf = (kind: Kind) => `${kind}.title` satisfies TextId
+function Waiting() {
+  const { t } = useI18n()
+  return <div className="globe-wait"><div className="waiting"><i /><i /><i /><p>{t({ en: 'Loading the globe', ru: 'Загружаю глобус' })}</p></div></div>
+}

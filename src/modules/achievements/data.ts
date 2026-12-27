@@ -37,7 +37,7 @@ export const ACHIEVEMENTS: Achievement[] = [
   make('defense', 'defense', 1, () => true),
   make('poem', 'poem', 1, () => true),
   make('mate', 'mate', 3, () => true),
-  make('math', 'math', 5, () => true),
+  make('math', 'logic', 3, () => true),
   make('feed', 'feed', 5, () => true),
   make('coffee', 'coffee', 1, (c) => c.skills.some((p) => isSkill(p, 'development'))),
 ]

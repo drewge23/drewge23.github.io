@@ -1,9 +1,7 @@
 import type { Meeting, Visibility } from '../../content/site'
-import { useContent, useList } from '../../core/content'
+import { useList } from '../../core/content'
 import { useI18n } from '../../core/i18n'
-import { Link } from '../../core/router'
 import { Methods } from '../methods/Methods'
-import { groupOf } from '../practice/groups'
 import { Title } from '../../ui/bits'
 import { both, readBoth, useEditor, VISIBILITY } from '../../ui/Editor'
 import { badLink, Controls, DELETE, Empty, LINK, NEEDS_NAME, newId, outside, readLink, split, Toolbar, useOwner } from '../../ui/entries'
@@ -12,7 +10,6 @@ import { badLink, Controls, DELETE, Empty, LINK, NEEDS_NAME, newId, outside, rea
 export function Mindfulness() {
   const { t } = useI18n()
   const owner = useOwner()
-  const breathing = useContent().exercises.find((e) => e.kind === 'breath')
   const { items, put, remove } = useList('meetings')
   const edit = useEditor()
 
@@ -49,10 +46,7 @@ export function Mindfulness() {
                 {t(m.place) && <><dt>{t({ en: 'Where', ru: 'Где' })}</dt><dd>{t(m.place)}</dd></>}
               </dl>
             )}
-            <div className="toolbar">
-              {m.url && <a className="btn save" href={m.url} {...outside}>{t({ en: 'Join', ru: 'Присоединиться' })}</a>}
-              {breathing && <Link className="btn" to={'/exercises#' + groupOf(breathing)}>{t({ en: 'Try a breathing exercise', ru: 'Попробовать дыхание' })}</Link>}
-            </div>
+            {m.url && <div className="toolbar"><a className="btn save" href={m.url} {...outside}>{t({ en: 'Join', ru: 'Присоединиться' })}</a></div>}
             <Controls item={m} name={t(m.name)} put={put} edit={() => open(m)} />
           </div>
         </article>

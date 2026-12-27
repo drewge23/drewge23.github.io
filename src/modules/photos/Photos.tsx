@@ -11,10 +11,10 @@ const src = (p: Photo) => (import.meta.env.DEV ? '/__me/photo/' : '/uploads/phot
 
 export const YEARS: Field = {
   key: 'years', label: { en: 'Years', ru: 'Годы' },
-  hint: { en: 'Optional. Such as 2019, 2015–2019, or 2023– if it still goes on. Without a year it goes to the list under the timeline.', ru: 'Необязательно. Например, 2019, 2015–2019 или 2023–, если это продолжается. Без года попадёт в список под лентой.' },
+  hint: { en: 'Optional. Such as 2019, 2015–2019, or 2023– if it still goes on. The newest come first.', ru: 'Необязательно. Например, 2019, 2015–2019 или 2023–, если это продолжается. Сначала показывается самое новое.' },
 }
 
-const ON_GLOBE = { en: 'Optional. With a year, the photo is on the timeline too; without one, only on the globe.', ru: 'Необязательно. С годом фото будет и на ленте, без года останется только на глобусе.' }
+const ON_GLOBE = { en: 'Optional. With a year, the photo is also under the globe; without one, only on it.', ru: 'Необязательно. С годом фото будет и под глобусом, без года останется только на нём.' }
 
 /** A few photos; the big view leafs through `all` of them. */
 export function Gallery({ items, all }: { items: Photo[]; all: Photo[] }) {

@@ -58,21 +58,20 @@ the top of `Booking.tsx` and `MyWeek.tsx`; if Google changes its layout, adjust 
 - **Book tags:** typed in a book's edit window, separated by commas; the ones with a translation are in `src/modules/books/tags.ts`.
 - **Methods on “Mindfulness & well-being”:** a name, one tag and a description, plus a book, its author and year if there are any. Tags with a translation are in `src/modules/methods/tags.ts`. The section opens on one tag (`FIRST` in `Methods.tsx`), “All” shows the rest. Visitors see it once one method is public.
 - **What the photo says:** press the pencil on the photo; one tip or fact per line.
-- **Discount for the first achievement:** a line in the first achievement's message (`App.tsx`) and one of the photo's tips. The site only says so: nothing is checked, so ask the student to show the cup.
 - **Achievements for visitors:** `src/modules/achievements/data.ts`; their names are texts, editable in "Me" mode. Progress stays in
   the visitor's browser. Things that happen away from the site (a session, a subscription) are ticked by the visitor.
 - **Cursors:** each tab in the registry has `cursor: 'arrow'` or `'ball'` (changes colour); both have an echo; see `src/ui/cursors.tsx`.
 
 ## Games
-Small games, chess puzzles, a terminal and a sparrow, all in `src/games` (rules in the `.ts` files, what you see in the `.tsx` files, tests in `tools/games.test.ts`, `chess.test.ts`, `math.test.ts` and `words.test.ts`). The games load only on their own tab and use no libraries.
+Small games, chess puzzles, a terminal and a sparrow, all in `src/games` (rules in the `.ts` files, what you see in the `.tsx` files, tests in `tools/games.test.ts`, `chess.test.ts`, `logic.test.ts` and `words.test.ts`). The games load only on their own tab and use no libraries.
 
 - **Mate in two and three:** in “Me” mode press the pencil under the board and paste positions in FEN, one per line, with `| a few words` after it if you like. Each is checked to be a forced mate in two or three. Practice positions (`PRACTICE` in `chess.ts`) fill the list up to ten.
-- **Make 24, The last stone:** `four.ts` and `nim.ts`. The site makes mistakes in The last stone until it is beaten once.
-- **Sparrow:** comes after 25 seconds without a move (`QUIET` in `Sparrow.tsx`) and leaves when the visitor scrolls or types. `sparrow` in the terminal (Overview, under Development) calls it at once, or sends it away if it is there. Solved positions and the sparrow's trust are kept in the visitor's browser.
+- **The fake coin** (`coins.ts`): nothing is chosen beforehand; every weighing gives the honest answer that helps least, so only a good method wins. **Measuring water** (`jugs.ts`): add a puzzle as a line in `LEVELS`. The number of moves needed is counted by the site.
+- **Sparrow:** comes after 25 seconds without a move (`QUIET` in `Sparrow.tsx`) and leaves when the visitor scrolls or types. `sparrow` in the terminal (Overview, among the skills) calls it at once, or sends it away if it is there. Solved positions and the sparrow's trust are kept in the visitor's browser.
 
 - **404:** an address without a page, or a private tab opened by a visitor, shows `NotFound.tsx` with a ball-and-bar game (`lost.ts`). The ball can be dropped as often as you like. Both texts are editable in “Me” mode.
 - **Badminton** and the terminal open from their skills, the math and chess links too; which skill is which is in `src/modules/skills/play.ts`, so they can be renamed.
-- **The globe** shows every country whose flag emoji is in a title, a place or a photo caption in About me. In “Me” mode, open the globe and choose a country to add pictures from it; without a year they are shown only there. A bubble grows with the number of stories and pictures. The map is drawn by hand in `earth.ts`.
-- **Hold the board** follows chess rules; prices and waves are at the top of `defense.ts`.
+- **The globe** shows every country whose flag emoji is in a title, a place or a photo caption in About me. It opens with the tab; the photos are under it. In “Me” mode, choose a country to add pictures from it; without a year they are shown only there. Jobs, studies, records and the rest are listed under the globe in “Me” mode; visitors see the ones with a flag, on the globe. A bubble grows with the number of stories and pictures. The map is drawn by hand in `earth.ts`.
+- **Hold the board** follows chess rules; prices, the twelve waves (`PLAN`) and the chess set that limits the player (`SET`) are at the top of `defense.ts`. The test plays 60 games to see that it can still be won.
 - **Word magnets** use the words in `words.ts`, plus words from published poems in Russian. The beginnings with gaps are `STARTS` in the same file.
 - **Loose shapes** can be dragged, thrown and piled up on every tab.

@@ -12,9 +12,6 @@ import { PLAYERS } from './players'
 const KINDS: { id: ExerciseKind; label: L; color: string }[] = [
   { id: 'steps', label: { en: 'My own steps', ru: 'Свои шаги' }, color: 'var(--mint)' },
   { id: 'timer', label: { en: 'Timer', ru: 'Таймер' }, color: 'var(--orange)' },
-  { id: 'breath', label: { en: 'Breathing', ru: 'Дыхание' }, color: 'var(--blue)' },
-  { id: 'senses', label: { en: 'Five senses', ru: 'Пять чувств' }, color: 'var(--yellow)' },
-  { id: 'knight', label: { en: 'Knight puzzle', ru: 'Ход конём' }, color: 'var(--purple)' },
 ]
 
 /** The exercises of one group. */
@@ -39,7 +36,7 @@ export function Exercises({ group }: { group: Group }) {
         ...both('name', { en: 'Name', ru: 'Название' }),
         { key: 'kind', type: 'pick', label: { en: 'Kind', ru: 'Вид' }, options: KINDS },
         ...both('text', { en: 'Text', ru: 'Текст' }, 'area', v.kind === 'steps' ? { en: 'One step per line.', ru: 'Каждый шаг с новой строки.' } : undefined),
-        ...(v.kind === 'steps' || v.kind === 'timer' ? [{ key: 'minutes', label: { en: 'Timer, minutes', ru: 'Таймер, минут' }, hint: { en: '0 = no timer.', ru: '0 = без таймера.' } }] : []),
+        { key: 'minutes', label: { en: 'Timer, minutes', ru: 'Таймер, минут' }, hint: { en: '0 = no timer.', ru: '0 = без таймера.' } },
         { key: 'group', type: 'pick', label: { en: 'Tag', ru: 'Раздел' }, options: GROUPS.filter((g) => g.id !== 'books') },
         VISIBILITY,
       ],

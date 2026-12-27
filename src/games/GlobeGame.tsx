@@ -4,12 +4,12 @@ import { calm } from '../core/burst'
 import { useI18n } from '../core/i18n'
 import { useProgress } from '../core/progress'
 import { Adder, Gallery } from '../modules/photos/Photos'
-import { useOwner } from '../ui/entries'
+import { outside, useOwner } from '../ui/entries'
 import { flagOf, flagsIn, PLACES } from './earth.ts'
 import { bubble, drawGlobe, pin, type View } from './globe.ts'
 
 /** Something with flags in its text. */
-export type Trip = { id: string; title: string; place: string; years: string }
+export type Trip = { id: string; title: string; place: string; text: string; url: string | null; years: string }
 
 const plain = (s: string) => s.replace(/\s*[\u{1F1E6}-\u{1F1FF}]{2}/gu, '').trim()
 
@@ -125,7 +125,10 @@ export default function Globe({ trips, photos }: { trips: Trip[]; photos: Photo[
             <>
               <h3 className="name">{names.of(picked)}</h3>
               {trips.filter((x) => flags(x).includes(picked)).map((x) => (
-                <p key={x.id}>{x.years && <b>{x.years} </b>}{[x.title, x.place].map(plain).filter(Boolean).join(', ')}</p>
+                <div key={x.id}>
+                  <p>{x.years && <b>{x.years} </b>}{x.url ? <a href={x.url} {...outside}>{plain(x.title)}</a> : plain(x.title)}{plain(x.place) && ', ' + plain(x.place)}</p>
+                  {x.text && <p className="prose">{x.text}</p>}
+                </div>
               ))}
               {pictures.length > 0 && <Gallery items={pictures} all={pictures} />}
             </>

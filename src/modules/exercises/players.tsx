@@ -1,8 +1,6 @@
 import { useEffect, useState } from 'react'
 import type { Exercise } from '../../content/site'
-import { useI18n, type L } from '../../core/i18n'
-import { iconSvg } from '../../ui/icons'
-import { distances, jumps, place, SIZE } from './knight'
+import { useI18n } from '../../core/i18n'
 
 type Play = { item: Exercise; done: () => void }
 
@@ -30,62 +28,6 @@ function StartStop({ clock }: { clock: ReturnType<typeof useClock> }) {
     </button>
   )
 }
-const DONE: L = { en: 'Done. Nice.', ru: 'Готово. Отлично.' }
-
-const PHASES: L[] = [
-  { en: 'Breathe in', ru: 'Вдох' }, { en: 'Hold', ru: 'Пауза' }, { en: 'Breathe out', ru: 'Выдох' }, { en: 'Hold', ru: 'Пауза' },
-]
-const COUNT = 4, ROUNDS = 4
-
-export function Breath({ done }: Play) {
-  const { t } = useI18n()
-  const clock = useClock(COUNT * PHASES.length * ROUNDS, done)
-  const running = clock.passed !== null && !clock.over
-  const beat = Math.floor(clock.passed ?? 0)
-  const phase = Math.floor(beat / COUNT) % PHASES.length
-  return (
-    <div className="player">
-      <div className="breath">
-        <i className={running && phase < 2 ? 'big' : ''} />
-        <p><b>{running ? t(PHASES[phase]) : clock.over ? t(DONE) : t({ en: 'Ready?', ru: 'Поехали?' })}</b>{running && <span>{COUNT - (beat % COUNT)}</span>}</p>
-      </div>
-      <p className="mono">{t({ en: 'Round', ru: 'Круг' })} {running ? Math.floor(beat / (COUNT * PHASES.length)) + 1 : clock.over ? ROUNDS : 1} / {ROUNDS}</p>
-      <StartStop clock={clock} />
-    </div>
-  )
-}
-
-const SENSES: { n: number; text: L; color: string }[] = [
-  { n: 5, color: 'var(--blue)', text: { en: 'things you can see', ru: 'вещей, которые ты видишь' } },
-  { n: 4, color: 'var(--mint)', text: { en: 'things you can touch', ru: 'вещи, которых можно коснуться' } },
-  { n: 3, color: 'var(--yellow)', text: { en: 'things you can hear', ru: 'звука, которые ты слышишь' } },
-  { n: 2, color: 'var(--orange)', text: { en: 'things you can smell', ru: 'запаха, которые ты чувствуешь' } },
-  { n: 1, color: 'var(--pink)', text: { en: 'thing you can taste', ru: 'вкус, который ты чувствуешь' } },
-]
-function Senses({ done }: Play) {
-  const { t } = useI18n()
-  const [found, setFound] = useState(0)
-  let before = 0
-  const step = SENSES.findIndex((s) => { if (found < before + s.n) return true; before += s.n; return false })
-  const s = SENSES[step]
-  const next = () => { setFound(found + 1); if (found === 14) done() }
-  return (
-    <div className="player">
-      {s ? (
-        <>
-          <p className="big-line"><b>{s.n}</b> {t(s.text)}</p>
-          <div className="senses">
-            {Array.from({ length: s.n }, (_, i) => <i key={i} style={i < found - before ? { background: s.color } : undefined} />)}
-          </div>
-          <button className="btn save" onClick={next}>{t({ en: 'Noticed one', ru: 'Есть' })} ({found - before + 1}/{s.n})</button>
-        </>
-      ) : (
-        <><p className="big-line">{t(DONE)}</p><button className="btn" onClick={() => setFound(0)}>{t({ en: 'Once more', ru: 'Ещё раз' })}</button></>
-      )}
-    </div>
-  )
-}
-
 function Timer({ item, done }: Play) {
   const { t } = useI18n()
   const total = item.minutes * 60
@@ -101,48 +43,6 @@ function Timer({ item, done }: Play) {
         <text x="100" y="110" textAnchor="middle">{clock.over ? '✓' : `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`}</text>
       </svg>
       <StartStop clock={clock} />
-    </div>
-  )
-}
-
-const LEVELS = [2, 3, 4]
-function Knight({ done }: Play) {
-  const { t } = useI18n()
-  const begin = () => { const at = 30; return { at, star: place(at, LEVELS[0]), best: LEVELS[0], moves: 0, round: 0, spare: 0 } }
-  const [g, setG] = useState(begin)
-  const over = g.round >= LEVELS.length
-  const can = over ? [] : jumps(g.at)
-  const go = (to: number) => {
-    const moves = g.moves + 1
-    if (to !== g.star) return setG({ ...g, at: to, moves })
-    const round = g.round + 1
-    const spare = g.spare + moves - g.best
-    if (round >= LEVELS.length) { setG({ ...g, at: to, moves, round, spare }); return done() }
-    const star = place(to, LEVELS[round])
-    setG({ at: to, star, best: distances(star)[to], moves: 0, round, spare })
-  }
-  const name = (i: number) => 'abcdef'[i % SIZE] + (SIZE - Math.floor(i / SIZE))
-  return (
-    <div className="player">
-      <div className="board" dir="ltr" role="group" aria-label={t({ en: 'Chess board', ru: 'Шахматная доска' })}>
-        {Array.from({ length: SIZE * SIZE }, (_, i) => {
-          const dark = (i % SIZE + Math.floor(i / SIZE)) % 2 === 1
-          const label = name(i) + (i === g.at ? `, ${t({ en: 'knight', ru: 'конь' })}` : i === g.star && !over ? `, ${t({ en: 'star', ru: 'звезда' })}` : '')
-          return (
-            <button key={i} className={dark ? 'dark' : ''} disabled={!can.includes(i)} aria-label={label} onClick={() => go(i)}>
-              {i === g.at ? <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M10 31h18c0-9 1-15-3-20-3-4-7-6-10-6l-1 3-7 9 3 4 4-2 3-1c0 4-6 6-7 13z" fill="var(--white)" stroke="#111" strokeWidth="2.4" strokeLinejoin="round" /><circle cx="17" cy="12" r="1.6" /></svg>
-                : i === g.star && !over ? <span aria-hidden="true" dangerouslySetInnerHTML={{ __html: iconSvg('star', '#FF5FA2', 30) }} />
-                : can.includes(i) ? <i /> : null}
-            </button>
-          )
-        })}
-      </div>
-      <p aria-live="polite">
-        {over
-          ? g.spare ? t({ en: `Done, with ${g.spare} extra moves. Can you do it with none?`, ru: `Готово, лишних ходов: ${g.spare}. Получится без них?` }) : t({ en: 'Done in the fewest moves possible.', ru: 'Готово, и ни одного лишнего хода.' })
-          : t({ en: `Star ${g.round + 1} of 3. Moves: ${g.moves}, possible in ${g.best}.`, ru: `Звезда ${g.round + 1} из 3. Ходов: ${g.moves}, можно за ${g.best}.` })}
-      </p>
-      <button className="btn" onClick={() => setG(begin())}>{t({ en: 'Start over', ru: 'Заново' })}</button>
     </div>
   )
 }
@@ -169,4 +69,4 @@ function Steps(p: Play) {
   )
 }
 
-export const PLAYERS = { breath: Breath, senses: Senses, timer: Timer, knight: Knight, steps: Steps }
+export const PLAYERS = { timer: Timer, steps: Steps }

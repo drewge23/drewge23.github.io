@@ -7,8 +7,8 @@ class Guard extends Component<{ children: ReactNode; instead: ReactNode }, { bro
   render() { return this.state.broken ? this.props.instead : this.props.children }
 }
 
-/** A place for a game: keeps its height while it loads, and keeps the page alive if it can't. */
-export function Slot({ children }: { children: ReactNode }) {
+/** A place for a game: keeps its height while it loads, and keeps the page alive if it can't. `wait` = something to show meanwhile. */
+export function Slot({ children, wait }: { children: ReactNode; wait?: ReactNode }) {
   const { t } = useI18n()
   const sorry = (
     <div className="box soon">
@@ -16,5 +16,5 @@ export function Slot({ children }: { children: ReactNode }) {
       <button className="btn" onClick={() => location.reload()}>{t({ en: 'Reload the page', ru: 'Обновить страницу' })}</button>
     </div>
   )
-  return <Guard instead={sorry}><Suspense fallback={<div className="arcade-gap" />}>{children}</Suspense></Guard>
+  return <Guard instead={sorry}><Suspense fallback={wait ?? <div className="arcade-gap" />}>{children}</Suspense></Guard>
 }

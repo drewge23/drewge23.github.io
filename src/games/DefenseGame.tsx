@@ -4,7 +4,7 @@ import { useI18n, type L } from '../core/i18n'
 import { TOUCH, useMedia } from '../core/media'
 import { useProgress } from '../core/progress'
 import { toBooking } from '../ui/BookLink'
-import { advance, attacks, begin, busy, canPlace, COST, HEARTS, N, place, WAVES, type Battle, type Kind } from './defense.ts'
+import { advance, attacks, begin, busy, canPlace, COST, HEARTS, N, place, spare, WAVES, type Battle, type Kind } from './defense.ts'
 import { boardKeys, PieceArt } from './pieces'
 
 const KINDS: { id: Kind; name: L }[] = [
@@ -42,11 +42,14 @@ export default function Defense() {
   useEffect(() => { if (b.over === 'won') award('defense') }, [b.over, award])
 
   const mine = here === null ? undefined : b.pieces.find((p) => p.at === here)
+  const theirs = here === null ? undefined : b.foes.find((f) => f.at === here)
   const seen = useMemo(() => {
+    if (theirs) return new Set(attacks(theirs.kind, theirs.at, busy(b), true))
     if (here === null || !on || (!mine && !canPlace({ ...b, points: 99 }, kind, here))) return new Set<number>()
     return new Set(attacks(mine?.kind ?? kind, here, busy(b)))
-  }, [b, here, mine, kind, on])
+  }, [b, here, mine, theirs, kind, on])
   const name = (k: Kind) => t(KINDS.find((x) => x.id === k)!.name)
+  const taken = <>{t({ en: `Pieces taken: ${b.taken}`, ru: `Взято фигур: ${b.taken}` })}</>
   const start = () => { if (b.over) setB(begin()); setStatus('on') }
 
   return (
@@ -56,7 +59,7 @@ export default function Defense() {
           onKeyDown={boardKeys(tab, setTab)}>
           {Array.from({ length: N * N }, (_, i) => {
             const piece = b.pieces.find((p) => p.at === i), foe = b.foes.find((f) => f.at === i)
-            const what = piece ? `, ${name(piece.kind)}` : foe ? `, ${t({ en: 'black pawn', ru: 'чёрная пешка' })}` : ''
+            const what = piece ? `, ${name(piece.kind)}` : foe ? `, ${t({ en: `black ${name(foe.kind).toLowerCase()}`, ru: `чужая фигура: ${name(foe.kind).toLowerCase()}` })}` : ''
             return (
               <button
                 key={i} tabIndex={i === tab ? 0 : -1} aria-label={square(i) + what}
@@ -69,16 +72,16 @@ export default function Defense() {
         </div>
         <div className="men" dir="ltr" aria-hidden="true">
           {b.pieces.map((p) => <span key={'p' + p.id} className={p.rest ? 'rest' : ''} style={spot(p.at)}><PieceArt kind={p.kind} /></span>)}
-          {b.foes.map((f) => <span key={'f' + f.id} className="foe" style={spot(f.at)}><PieceArt kind="pawn" dark /></span>)}
+          {b.foes.map((f) => <span key={'f' + f.id} className={f.rest ? 'foe rest' : 'foe'} style={spot(f.at)}><PieceArt kind={f.kind} dark /></span>)}
           {b.hits.map((i, n) => <i key={`${b.beat} ${n}`} style={spot(i)} />)}
         </div>
         {!on && (
           <div className="cover">
             <div role="status">
-              {b.over === 'won' ? <p><b>{t({ en: 'The board is yours.', ru: 'Доска за тобой.' })}</b><br />{t({ en: `Pawns taken: ${b.taken}`, ru: `Взято пешек: ${b.taken}` })}</p>
-                : b.over ? <p><b>{t({ en: 'They got through.', ru: 'Они прошли.' })}</b><br />{t({ en: `Pawns taken: ${b.taken}`, ru: `Взято пешек: ${b.taken}` })}</p>
+              {b.over === 'won' ? <p><b>{t({ en: 'The board is yours.', ru: 'Доска за тобой.' })}</b><br />{taken}</p>
+                : b.over ? <p><b>{t({ en: 'They got through.', ru: 'Они прошли.' })}</b><br />{taken}</p>
                 : status === 'paused' ? <p>{t({ en: 'Paused', ru: 'Пауза' })}</p>
-                : <p>{t({ en: 'Don’t let the black pawns reach your side. Buy pieces and put them on the board: each one takes what it attacks.', ru: 'Не пусти чёрные пешки на свой край. Покупай фигуры и ставь на доску: каждая бьёт то, что у неё под боем.' })}</p>}
+                : <p>{t({ en: 'Don’t let Black reach your side. Buy pieces and put them on the board: each one takes what it attacks.', ru: 'Не пусти чёрных на свой край. Покупай фигуры и ставь на доску: каждая бьёт то, что у неё под боем.' })}</p>}
             </div>
             <button className="btn save" onClick={start}>{b.over ? t({ en: 'Once more', ru: 'Ещё раз' }) : status === 'paused' ? t({ en: 'Go on', ru: 'Дальше' }) : t({ en: 'Start', ru: 'Начать' })}</button>
             {b.over && booking && <a className="btn" href="/#booking" onClick={toBooking}>{t({ en: 'Learn it with me', ru: 'Научиться со мной' })}</a>}
@@ -93,17 +96,17 @@ export default function Defense() {
         </p>
         <div className="kit" role="group" aria-label={t({ en: 'Pieces and their price', ru: 'Фигуры и цены' })}>
           {KINDS.map((k) => (
-            <button key={k.id} aria-pressed={kind === k.id} className={b.points < COST[k.id] ? 'dear' : ''} onClick={() => setKind(k.id)}>
-              <PieceArt kind={k.id} /><span>{t(k.name)}</span><b>{COST[k.id]}</b>
+            <button key={k.id} aria-pressed={kind === k.id} className={b.points < COST[k.id] || !spare(b, k.id) ? 'dear' : ''} onClick={() => setKind(k.id)}>
+              <PieceArt kind={k.id} /><span>{t(k.name)}</span><b>{COST[k.id]}</b><small>{t({ en: `${spare(b, k.id)} left`, ru: `ещё ${spare(b, k.id)}` })}</small>
             </button>
           ))}
         </div>
         <p className="hint">{t({
-          en: 'Every pawn you take brings a point. Pawns hit back diagonally, just as in chess, and stop when a piece is right in front of them. ',
-          ru: 'За каждую взятую пешку — очко. Пешки бьют в ответ по диагонали, как в шахматах, и останавливаются, если фигура стоит прямо перед ними. ',
+          en: 'You have one chess set. What you take brings points: a rook 2, a queen 3, anything else 1. Pawns hit back diagonally and stop when a piece is right in front of them. From wave 4 bigger pieces come: they take whatever is within three squares, then rest. ',
+          ru: 'У тебя один набор фигур. За взятое дают очки: за ладью 2, за ферзя 3, за остальных по одному. Пешки бьют в ответ по диагонали и останавливаются, если фигура стоит прямо перед ними. С четвёртой волны идут и другие фигуры: они бьют всё в пределах трёх клеток, а потом отдыхают. ',
         })}{touch
-          ? t({ en: 'Press one of your pieces to see what it attacks.', ru: 'Нажми на свою фигуру, чтобы увидеть, что она бьёт.' })
-          : t({ en: 'Hold the pointer over a square to see what a piece would attack from there.', ru: 'Наведи на клетку, чтобы увидеть, что фигура будет бить оттуда.' })}</p>
+          ? t({ en: 'Press any piece to see what it attacks.', ru: 'Нажми на любую фигуру, чтобы увидеть, что она бьёт.' })
+          : t({ en: 'Hold the pointer over a square or a piece to see what is attacked from there.', ru: 'Наведи на клетку или фигуру, чтобы увидеть, что оттуда под боем.' })}</p>
         {on && <button className="btn start" onClick={() => setStatus('paused')}>{t({ en: 'Pause', ru: 'Пауза' })}</button>}
       </div>
     </div>
