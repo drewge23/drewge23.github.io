@@ -4,7 +4,7 @@ import { useProgress } from '../core/progress'
 import { load, save } from '../core/storage'
 import { Text } from '../ui/bits'
 import { INK, MINT, serif, WHITE, YELLOW } from './draw.ts'
-import { KINDS, starts, STEP, tidy, words, type Kind } from './words.ts'
+import { KINDS, SIX, starts, STEP, tidy, words, type Kind } from './words.ts'
 
 /** x is a share of the width, y is in pixels, so a poem survives a narrower screen. */
 type Tile = { id: string; word: string; x: number; y: number; tilt: number; /** A gap: what can stand here. An empty word = not chosen yet. */ fits?: string[] }
@@ -35,7 +35,12 @@ export default function Magnets({ poems }: { poems: string[] }) {
   /** The gap being filled. */
   const [gapId, setGapId] = useState<string | null>(null)
   const gap = tiles.find((x) => x.id === gapId && x.fits)
-  const turn = useRef(0)
+  /** Which six of the words that fit are offered. */
+  const [page, setPage] = useState(0)
+  useEffect(() => setPage(0), [gapId])
+  const six = gap ? gap.fits!.slice(page * SIX, (page + 1) * SIX) : []
+  /** Not everybody starts with the same beginning. */
+  const turn = useRef(Math.floor(Math.random() * 100))
   const door = useRef<HTMLDivElement>(null)
   const drag = useRef<{ id: string; dx: number; dy: number; word?: string; x: number; y: number } | null>(null)
   const latest = useRef(tiles)
@@ -197,7 +202,7 @@ export default function Magnets({ poems }: { poems: string[] }) {
       {gap ? (
         <div className="tray" role="group" aria-live="polite" aria-label={t({ en: 'What fits here', ru: 'Что сюда подходит' })}>
           <div><small>{t({ en: 'What goes here?', ru: 'Что сюда поставить?' })}</small>
-            <ul>{gap.fits!.map((w) => <li key={w}><button className="word" aria-pressed={w === gap.word} onClick={() => fill(w)}>{w}</button></li>)}</ul>
+            <ul>{six.map((w) => <li key={w}><button className="word" aria-pressed={w === gap.word} onClick={() => fill(w)}>{w}</button></li>)}</ul>
           </div>
         </div>
       ) : (
@@ -213,6 +218,7 @@ export default function Magnets({ poems }: { poems: string[] }) {
         <button className="btn save" disabled={!ready.length} onClick={picture}>{t({ en: 'Save as a picture', ru: 'Сохранить картинкой' })}</button>
         {tiles.length > 0 && <button className="btn" onClick={begin}>{t({ en: 'Another beginning', ru: 'Другое начало' })}</button>}
         <button className="btn" disabled={tiles.length < 2} onClick={() => setTiles(neat(tiles))}>{t({ en: 'Straighten the lines', ru: 'Выровнять строки' })}</button>
+        {gap && gap.fits!.length > SIX && <button className="btn" onClick={() => setPage((n) => ((n + 1) * SIX < gap.fits!.length ? n + 1 : 0))}>{t({ en: 'Other words', ru: 'Другие слова' })}</button>}
         {gap ? <button className="btn" onClick={() => setGapId(null)}>{t({ en: 'All words', ru: 'Все слова' })}</button>
           : <button className="btn" onClick={() => setPool({ lang, words: words(lang, poems) })}>{t({ en: 'Other words', ru: 'Другие слова' })}</button>}
         <button className="btn" disabled={!tiles.length} onClick={clear}>{t({ en: 'Clear', ru: 'Убрать всё' })}</button>

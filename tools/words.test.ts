@@ -1,19 +1,21 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { starts, tidy, words } from '../src/games/words.ts'
+import { SIX, starts, tidy, words } from '../src/games/words.ts'
 
 test('words: sorted by kind, no word twice, poems join in Russian only', () => {
   for (const lang of ['en', 'ru', 'he', 'fr'] as const) {
     const all = Object.values(words(lang, ['Воробей на проводе, воробей'])).flat()
     assert.equal(new Set(all).size, all.length)
+    for (const group of Object.values(words(lang, [])).slice(0, 4)) assert.equal(group.length, SIX)
     assert.equal(all.includes('воробей'), lang === 'ru')
   }
 })
 test('words: every start has gaps with a choice, and nothing left of the notation', () => {
+  for (const lang of ['en', 'ru'] as const) assert.equal(starts(lang).length, 15)
   for (const lang of ['en', 'ru'] as const) for (const lines of starts(lang)) {
     const all = lines.flat()
     assert.ok(lines.length >= 3 && all.filter((p) => p.fits).length >= 3)
-    for (const p of all) assert.ok(p.fits ? p.fits.length > 2 : p.word && !/[(|)/]/.test(p.word), JSON.stringify(p))
+    for (const p of all) assert.ok(p.fits ? p.fits.length % SIX === 0 && new Set(p.fits).size === p.fits.length : p.word && !/[(|)/]/.test(p.word), JSON.stringify(p))
   }
 })
 test('words: tidying keeps the lines and their order, and nothing overlaps or sticks out', () => {
