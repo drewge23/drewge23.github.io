@@ -44,8 +44,8 @@ the top of `Booking.tsx` and `MyWeek.tsx`; if Google changes its layout, adjust 
 
 ## Extending
 - **Add a tab:** write a component and add one entry to `src/modules/registry.ts`. Tabs only for Andrei go in `MINE`.
-- **Languages:** `src/core/i18n.tsx`. Hebrew is optional everywhere: add `he: '…'` next to `en` and `ru`; until then English is
-  shown. Texts, skills and the like have a Hebrew field in "Me" mode. Poems stay Russian only.
+- **Languages:** `src/core/i18n.tsx`. Hebrew and French are optional everywhere: add `he: '…'` or `fr: '…'` next to `en` and `ru`; until then English is
+  shown. Texts, skills and the like have Hebrew and French fields in "Me" mode. Poems stay Russian only.
 - **Make something editable:** a text goes in `TEXTS` in `src/content/site.ts` and is shown with `<Text id>`;
   anything bigger calls `useEditor()` with a list of fields.
 - **A new content list:** add it to `Content`, `START` and `forVisitor` in `src/core/content.tsx`, and in `tools/me-files.ts` to
@@ -56,7 +56,7 @@ the top of `Booking.tsx` and `MyWeek.tsx`; if Google changes its layout, adjust 
 - **The cupboard on the Books card:** `src/modules/books/Cupboard.tsx`; it gets fuller with the number of books.
 - **Year of a book:** when it first came out, not the edition. It can be words, such as “c. 1220”.
 - **Book tags:** typed in a book's edit window, separated by commas; the ones with a translation are in `src/modules/books/tags.ts`.
-- **Methods on “Mindfulness & well-being”:** a name, one tag and a description, plus a book, its author and year if there are any. Tags with a translation are in `src/modules/methods/tags.ts`. Visitors see the section once one method is public.
+- **Methods on “Mindfulness & well-being”:** a name, one tag and a description, plus a book, its author and year if there are any. Tags with a translation are in `src/modules/methods/tags.ts`. The section opens on one tag (`FIRST` in `Methods.tsx`), “All” shows the rest. Visitors see it once one method is public.
 - **What the photo says:** press the pencil on the photo; one tip or fact per line.
 - **Discount for the first achievement:** a line in the first achievement's message (`App.tsx`) and one of the photo's tips. The site only says so: nothing is checked, so ask the student to show the cup.
 - **Achievements for visitors:** `src/modules/achievements/data.ts`; their names are texts, editable in "Me" mode. Progress stays in

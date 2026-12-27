@@ -3,7 +3,7 @@ import { test } from 'node:test'
 import { starts, tidy, words } from '../src/games/words.ts'
 
 test('words: sorted by kind, no word twice, poems join in Russian only', () => {
-  for (const lang of ['en', 'ru', 'he'] as const) {
+  for (const lang of ['en', 'ru', 'he', 'fr'] as const) {
     const all = Object.values(words(lang, ['Воробей на проводе, воробей'])).flat()
     assert.equal(new Set(all).size, all.length)
     assert.equal(all.includes('воробей'), lang === 'ru')

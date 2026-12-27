@@ -1,16 +1,17 @@
 import { createContext, useContext, useLayoutEffect, useMemo, useState, type ReactNode } from 'react'
 import { load, save } from './storage'
 
-export type Lang = 'en' | 'ru' | 'he'
+export type Lang = 'en' | 'ru' | 'he' | 'fr'
 export const LANGS: { id: Lang; name: string; rtl?: boolean }[] = [
   { id: 'en', name: 'English' },
   { id: 'ru', name: 'Русский' },
   { id: 'he', name: 'עברית', rtl: true },
+  { id: 'fr', name: 'Français' },
 ]
-/** One piece of text in the site languages. Hebrew is optional: until it is translated, English is shown. */
-export type L = { en: string; ru: string; he?: string }
+/** One piece of text in the site languages. Hebrew and French are optional: until a text is translated, English is shown. */
+export type L = { en: string; ru: string; he?: string; fr?: string }
 
-// Hebrew browsers still start in English; add 'he' here once the translation is ready.
+// Hebrew and French browsers still start in English; add 'he' and 'fr' here once the translations are ready.
 const initial = (): Lang =>
   load<Lang | null>('lang', null) ?? (navigator.language.toLowerCase().startsWith('ru') ? 'ru' : 'en')
 

@@ -23,7 +23,7 @@ export default function Globe({ trips, photos }: { trips: Trip[]; photos: Photo[
   const [opened, setOpened] = useState<Set<string>>(new Set())
 
   const flags = (x: Trip) => flagsIn(`${x.title} ${x.place}`).filter((c) => PLACES[c])
-  const captions = (p: Photo) => [...(p.country ? [p.country] : []), ...flagsIn(`${p.caption.en} ${p.caption.ru} ${p.caption.he ?? ''}`)].filter((c) => PLACES[c])
+  const captions = (p: Photo) => [...(p.country ? [p.country] : []), ...flagsIn(`${p.caption.en} ${p.caption.ru} ${p.caption.he ?? ''} ${p.caption.fr ?? ''}`)].filter((c) => PLACES[c])
   const key = JSON.stringify([trips.map(flags), photos.map(captions)])
   const { codes, routes, things } = useMemo(() => {
     const [a, b] = JSON.parse(key) as string[][][]

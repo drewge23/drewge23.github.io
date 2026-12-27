@@ -16,11 +16,12 @@ export function Methods() {
   const { items, put, remove } = useList('methods')
   const edit = useEditor()
   const [openId, setOpenId] = useState<string | null>(null)
-  const [wanted, setWanted] = useState<string | null>(null)
+  /** null = all of them. */
+  const [wanted, setWanted] = useState<string | null>(FIRST)
 
   const tags = inUse(items.map((m) => ({ tags: [m.tag] })))
-  // the last method with this tag may have just lost it
-  const tag = tags.some((x) => x.tag === wanted) ? wanted : null
+  // nothing has this tag (any more): show the one with the most methods
+  const tag = wanted === null || tags.some((x) => x.tag === wanted) ? wanted : tags[0]?.tag ?? null
   const shown = tag ? items.filter((m) => m.tag === tag) : items
 
   const open = (m?: Method) => {
@@ -43,7 +44,12 @@ export function Methods() {
       check: (v) => (!readBoth(v, 'name').en ? NEEDS_NAME
         : !v.tag.trim() ? { en: 'Give it a tag.', ru: 'Нужен тег.' }
         : !readBoth(v, 'text').en ? { en: 'Write a description.', ru: 'Нужно описание.' } : null),
-      onSave: (v) => put({ id: m?.id ?? newId(), name: readBoth(v, 'name'), tag: readTag(v.tag, used), text: readBoth(v, 'text'), book: readBoth(v, 'book'), author: readBoth(v, 'author'), year: readBoth(v, 'year'), visible: v.visible as Visibility }),
+      onSave: (v) => {
+        const now = readTag(v.tag, used)
+        // stays in sight when it has another tag than the one on screen
+        if (tag && tag !== now) setWanted(now)
+        put({ id: m?.id ?? newId(), name: readBoth(v, 'name'), tag: now, text: readBoth(v, 'text'), book: readBoth(v, 'book'), author: readBoth(v, 'author'), year: readBoth(v, 'year'), visible: v.visible as Visibility })
+      },
       remove: m && { label: DELETE, run: () => remove(m, m.name) },
     })
   }
@@ -89,6 +95,8 @@ export function Methods() {
   )
 }
 
+/** The tag the section opens on, so that the list stays short. */
+const FIRST = 'body'
 const OPTIONAL: L = { en: 'Optional.', ru: 'Необязательно.' }
 
 function Source({ book, author, year }: { book: string; author: string; year: string }) {

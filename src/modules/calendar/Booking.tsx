@@ -87,6 +87,8 @@ export function Booking({ url, rows, weeks, narrow }: { url: string; rows: numbe
             const [head, side] = [DAYS.arrows * scale, DAYS.arrow * scale]
             return (
               <>
+                {/* Google's heading: in French it is long enough to stick out from the hidden side. */}
+                <i style={{ top: 0, height: 50 * scale, insetInlineStart: -2, width: '30%', background: 'var(--white)', pointerEvents: 'none' }} />
                 {cover('dates', { top: 0, height: head, insetInline: side })}
                 {cover('back', { top: 60 * scale, height: head - 60 * scale, insetInlineStart: 0, width: side * 0.86 }, week === 0)}
                 {cover('next', { top: 60 * scale, height: head - 60 * scale, insetInlineEnd: 0, width: side * 0.7 }, week >= weeks - 1)}

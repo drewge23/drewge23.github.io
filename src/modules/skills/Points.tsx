@@ -23,7 +23,7 @@ const spoken = (s: string) => (/[а-я]/i.test(s) ? 'ru' : /[א-ת]/.test(s) ? '
 
 /** One line per point; pressing it opens the description, one at a time. */
 export function Points() {
-  const { t } = useI18n()
+  const { t, lang } = useI18n()
   const owner = useOwner()
   const { items, put, remove } = useList('skills')
   const edit = useEditor()
@@ -58,7 +58,7 @@ export function Points() {
                 </h3>
                 {on && (
                   <div className="inside">
-                    {t(p.text) ? <p className="prose" lang={spoken(t(p.text))}>{flow(t(p.text))}</p> : owner && <p className="hint">{t({ en: 'No description yet.', ru: 'Описания пока нет.' })}</p>}
+                    {t(p.text) ? <p className="prose" lang={lang === 'fr' && p.text.fr ? 'fr' : spoken(t(p.text))}>{flow(t(p.text))}</p> : owner && <p className="hint">{t({ en: 'No description yet.', ru: 'Описания пока нет.' })}</p>}
                     {p.url && <a className="more" href={p.url} {...outside}>{t({ en: 'More about it', ru: 'Подробнее' })}</a>}
                     {isBadminton(p) && (court
                       ? <Slot><Rally /></Slot>

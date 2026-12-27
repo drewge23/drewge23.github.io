@@ -35,13 +35,14 @@ export const both = (key: string, label: L, type: Field['type'] = 'text', hint?:
   { key: key + '.en', type, hint, label: { en: `${label.en} (English)`, ru: `${label.ru} (по-английски)` } },
   { key: key + '.ru', type, hint, label: { en: `${label.en} (Russian)`, ru: `${label.ru} (по-русски)` } },
   { key: key + '.he', type, hint, label: { en: `${label.en} (Hebrew)`, ru: `${label.ru} (на иврите)` } },
+  { key: key + '.fr', type, hint, label: { en: `${label.en} (French)`, ru: `${label.ru} (по-французски)` } },
 ]
 /** The same text, ready for the fields of `both`. */
-export const split = (l: L | undefined, key: string): Values => ({ [key + '.en']: l?.en ?? '', [key + '.ru']: l?.ru ?? '', [key + '.he']: l?.he ?? '' })
+export const split = (l: L | undefined, key: string): Values => ({ [key + '.en']: l?.en ?? '', [key + '.ru']: l?.ru ?? '', [key + '.he']: l?.he ?? '', [key + '.fr']: l?.fr ?? '' })
 /** One language filled in is enough: it stands in for the others. */
 export const readBoth = (v: Values, key: string): L => {
-  const [en, ru, he] = ['en', 'ru', 'he'].map((l) => v[`${key}.${l}`].trim())
-  return { en: en || ru || he, ru: ru || en || he, ...(he && { he }) }
+  const [en, ru, he, fr] = ['en', 'ru', 'he', 'fr'].map((l) => v[`${key}.${l}`].trim())
+  return { en: en || ru || he || fr, ru: ru || en || he || fr, ...(he && { he }), ...(fr && { fr }) }
 }
 
 const Ctx = createContext<((r: EditRequest) => void) | null>(null)

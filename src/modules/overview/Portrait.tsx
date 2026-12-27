@@ -83,7 +83,7 @@ export function Portrait() {
                   for (const [id, key] of LINES) {
                     const now = readBoth(v, key), usual: L = TEXTS[id as TextId]
                     // left as it was, or emptied = the original ones
-                    if (!now.en || (now.en === usual.en && now.ru === usual.ru && !now.he)) delete texts[id]
+                    if (!now.en || (now.en === usual.en && now.ru === usual.ru && !now.he && !now.fr)) delete texts[id]
                     else texts[id] = now
                   }
                   return { portrait: v.photo || null, texts }
