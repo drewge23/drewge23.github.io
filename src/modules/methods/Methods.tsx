@@ -4,7 +4,7 @@ import { useList } from '../../core/content'
 import { useI18n, type L } from '../../core/i18n'
 import { Text } from '../../ui/bits'
 import { both, readBoth, useEditor, VISIBILITY } from '../../ui/Editor'
-import { Controls, DELETE, Empty, NEEDS_NAME, newId, split, Toolbar, useOwner } from '../../ui/entries'
+import { Controls, DELETE, Empty, NEEDS_NAME, newId, split, Toolbar, useOwner, YEAR } from '../../ui/entries'
 import { TagFilter } from '../../ui/TagFilter'
 import { inUse } from '../books/tags'
 import { nameOf, readTag, TAGS } from './tags'
@@ -28,7 +28,7 @@ export function Methods() {
     const names = [...new Set([...Object.keys(TAGS), ...used])].map(nameOf)
     edit({
       title: m?.name ?? { en: 'Add a method', ru: 'Добавить методику' },
-      values: { ...split(m?.name, 'name'), tag: m ? t(nameOf(m.tag)) : '', ...split(m?.text, 'text'), ...split(m?.book, 'book'), ...split(m?.author, 'author'), visible: m?.visible ?? 'private' },
+      values: { ...split(m?.name, 'name'), tag: m ? t(nameOf(m.tag)) : '', ...split(m?.text, 'text'), ...split(m?.book, 'book'), ...split(m?.author, 'author'), ...split(m?.year, 'year'), visible: m?.visible ?? 'private' },
       fields: () => [
         ...both('name', { en: 'Name', ru: 'Название' }),
         { key: 'tag', label: { en: 'Tag', ru: 'Тег' }, hint: {
@@ -38,12 +38,12 @@ export function Methods() {
         ...both('text', { en: 'Description', ru: 'Описание' }, 'area'),
         ...both('book', { en: 'Book it’s from', ru: 'Из какой книги' }, 'text', OPTIONAL),
         ...both('author', { en: 'Author', ru: 'Автор' }, 'text', OPTIONAL),
-        VISIBILITY,
+        ...YEAR, VISIBILITY,
       ],
       check: (v) => (!readBoth(v, 'name').en ? NEEDS_NAME
         : !v.tag.trim() ? { en: 'Give it a tag.', ru: 'Нужен тег.' }
         : !readBoth(v, 'text').en ? { en: 'Write a description.', ru: 'Нужно описание.' } : null),
-      onSave: (v) => put({ id: m?.id ?? newId(), name: readBoth(v, 'name'), tag: readTag(v.tag, used), text: readBoth(v, 'text'), book: readBoth(v, 'book'), author: readBoth(v, 'author'), visible: v.visible as Visibility }),
+      onSave: (v) => put({ id: m?.id ?? newId(), name: readBoth(v, 'name'), tag: readTag(v.tag, used), text: readBoth(v, 'text'), book: readBoth(v, 'book'), author: readBoth(v, 'author'), year: readBoth(v, 'year'), visible: v.visible as Visibility }),
       remove: m && { label: DELETE, run: () => remove(m, m.name) },
     })
   }
@@ -75,7 +75,7 @@ export function Methods() {
                   {on && (
                     <div className="inside">
                       <p className="prose">{t(m.text)}</p>
-                      <Source book={t(m.book)} author={t(m.author)} />
+                      <Source book={t(m.book)} author={t(m.author)} year={m.year ? t(m.year) : ''} />
                       <Controls item={m} name={t(m.name)} put={put} edit={() => open(m)} />
                     </div>
                   )}
@@ -91,12 +91,12 @@ export function Methods() {
 
 const OPTIONAL: L = { en: 'Optional.', ru: 'Необязательно.' }
 
-function Source({ book, author }: { book: string; author: string }) {
+function Source({ book, author, year }: { book: string; author: string; year: string }) {
   const { t } = useI18n()
   if (!book && !author) return null
   return (
     <p className="source">
-      {book ? <>{t({ en: 'From the book', ru: 'Из книги' })} <cite>{book}</cite>{author && `, ${author}`}</> : `${t({ en: 'Author:', ru: 'Автор:' })} ${author}`}
+      {book ? <>{t({ en: 'From the book', ru: 'Из книги' })} <cite>{book}</cite>{author && `, ${author}`}{year && `, ${year}`}</> : `${t({ en: 'Author:', ru: 'Автор:' })} ${author}`}
     </p>
   )
 }

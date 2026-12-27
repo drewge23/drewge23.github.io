@@ -4,7 +4,7 @@ import { useI18n, type L } from '../core/i18n'
 import { useSession } from '../core/session'
 import { toLink } from '../modules/overview/link'
 import { Pencil } from './bits'
-import type { Field, Values } from './Editor'
+import { both, type Field, type Values } from './Editor'
 
 export const useOwner = () => useSession().role === 'owner'
 
@@ -44,6 +44,8 @@ export const badLink = (v: Values, key = 'url'): L | null =>
   v[key].trim() && !toLink(v[key]) ? { en: 'That doesn’t look like a link.', ru: 'Это не похоже на ссылку.' } : null
 export const readLink = (v: Values, key = 'url') => (v[key].trim() ? toLink(v[key]) : null)
 export { split } from './Editor'
+/** When a book first came out. */
+export const YEAR = both('year', { en: 'Year it came out', ru: 'Год выхода' }, 'text', { en: 'Optional. For a plain number one language is enough.', ru: 'Необязательно. Если это просто число, хватит одного языка.' })
 export const newId = () => crypto.randomUUID()
 export const NEEDS_NAME: L = { en: 'Give it a name.', ru: 'Нужно название.' }
 export const DELETE: L = { en: 'delete', ru: 'удалить' }

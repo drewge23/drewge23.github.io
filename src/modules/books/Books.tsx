@@ -4,7 +4,7 @@ import { useList } from '../../core/content'
 import { useI18n } from '../../core/i18n'
 import { Text } from '../../ui/bits'
 import { both, readBoth, useEditor, VISIBILITY } from '../../ui/Editor'
-import { badLink, Controls, DELETE, Empty, LINK, NEEDS_NAME, newId, outside, readLink, split, Toolbar, useOwner } from '../../ui/entries'
+import { badLink, Controls, DELETE, Empty, LINK, NEEDS_NAME, newId, outside, readLink, split, Toolbar, useOwner, YEAR } from '../../ui/entries'
 import { TagFilter } from '../../ui/TagFilter'
 import { inUse, nameOf, readTags, TAGS } from './tags'
 
@@ -30,9 +30,9 @@ export function Books() {
   const open = (b?: Book) =>
     edit({
       title: b?.title ?? { en: 'Add a book', ru: 'Добавить книгу' },
-      values: { ...split(b?.title, 'title'), ...split(b?.author, 'author'), ...split(b?.text, 'text'), tags: (b?.tags ?? []).map((x) => t(nameOf(x))).join(', '), url: b?.url ?? '', visible: b?.visible ?? 'private' },
+      values: { ...split(b?.title, 'title'), ...split(b?.author, 'author'), ...split(b?.year, 'year'), ...split(b?.text, 'text'), tags: (b?.tags ?? []).map((x) => t(nameOf(x))).join(', '), url: b?.url ?? '', visible: b?.visible ?? 'private' },
       fields: () => [
-        ...both('title', { en: 'Title', ru: 'Название' }), ...both('author', { en: 'Author', ru: 'Автор' }),
+        ...both('title', { en: 'Title', ru: 'Название' }), ...both('author', { en: 'Author', ru: 'Автор' }), ...YEAR,
         ...both('text', { en: 'Description', ru: 'Описание' }, 'area'),
         { key: 'tags', label: { en: 'Tags', ru: 'Теги' }, hint: {
           en: `Separated by commas. There are: ${Object.values(TAGS).map((x) => x.en).join(', ')}. You can type your own.`,
@@ -43,7 +43,7 @@ export function Books() {
       check: (v) => (readBoth(v, 'title').en ? badLink(v) : NEEDS_NAME),
       onSave: (v) => {
         const id = b?.id ?? newId()
-        put({ id, title: readBoth(v, 'title'), author: readBoth(v, 'author'), text: readBoth(v, 'text'), tags: readTags(v.tags), url: readLink(v), visible: v.visible as Visibility })
+        put({ id, title: readBoth(v, 'title'), author: readBoth(v, 'author'), year: readBoth(v, 'year'), text: readBoth(v, 'text'), tags: readTags(v.tags), url: readLink(v), visible: v.visible as Visibility })
       },
       remove: b && { label: DELETE, run: () => remove(b, b.title) },
     })
@@ -91,7 +91,7 @@ function OpenBook({ book, cover, at, of, flip, close, controls }: { book: Book; 
   const owner = useOwner()
   const ref = useRef<HTMLDialogElement>(null)
   useEffect(() => { ref.current!.showModal() }, [])
-  const text = t(book.text)
+  const text = t(book.text), by = [t(book.author), book.year && t(book.year)].filter(Boolean).join(', ')
   return (
     <dialog
       ref={ref} className="open-book" aria-labelledby="open-book-h" onClose={close}
@@ -106,7 +106,7 @@ function OpenBook({ book, cover, at, of, flip, close, controls }: { book: Book; 
         {flip && <button className="turn-back" onClick={() => flip(-1)} aria-label={t({ en: 'Previous book', ru: 'Предыдущая книга' })}><span className="arrow">←</span></button>}
         <article key={book.id} aria-live="polite">
           <h2 id="open-book-h" style={{ background: cover }}>{t(book.title)}</h2>
-          {t(book.author) && <p className="by">{t(book.author)}</p>}
+          {by && <p className="by">{by}</p>}
           {(book.tags?.length ?? 0) > 0 && <p className="labels">{book.tags!.map((x) => <span key={x}>{t(nameOf(x))}</span>)}</p>}
           <p className={'prose' + (text ? '' : ' hint')}>{text || (owner
             ? t({ en: 'No description yet. Press the pencil to write one.', ru: 'Описания пока нет. Нажми на карандаш, чтобы его написать.' })

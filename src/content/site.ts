@@ -172,7 +172,7 @@ export type Poem = { id: string; title: string; text: string; date: string; visi
 export type Entry = { id: string; visible: Visibility; draft?: boolean }
 export type Meeting = Entry & { name: L; text: L; when: L; place: L; url: string | null }
 /** Something that helped Andrei. `tag`: see modules/methods/tags.ts. `book` and `author` may be empty. */
-export type Method = Entry & { name: L; tag: string; text: L; book: L; author: L }
+export type Method = Entry & { name: L; tag: string; text: L; book: L; author: L; year?: L }
 export type ExerciseKind = 'breath' | 'senses' | 'timer' | 'knight' | 'steps'
 /** The tags of the "Exercises & books" tab. */
 export type Group = 'chess' | 'math' | 'mind' | 'body' | 'books'
@@ -185,8 +185,8 @@ export type Point = Entry & { name: L; text: L; url: string | null }
  * No year in `years` = listed under the timeline. `value` is the big number of a record.
  */
 export type Story = Entry & { title: L; place: L; years: string; text: L; url: string | null; value?: L; group?: 'people' | 'animals' }
-/** `tags`: see modules/books/tags.ts. */
-export type Book = Entry & { title: L; author: L; text: L; url: string | null; tags?: string[] }
+/** `tags`: see modules/books/tags.ts. `year`: when it first came out; words, because some are “c. 1220”. */
+export type Book = Entry & { title: L; author: L; year?: L; text: L; url: string | null; tags?: string[] }
 /** `country`: added on the globe. Without a year such a photo is shown only there. */
 export type Photo = Entry & { file: string; caption: L; date: string; country?: string }
 
