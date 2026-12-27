@@ -71,7 +71,7 @@ Small games, chess puzzles, a terminal and a sparrow, all in `src/games` (rules 
 - **Sparrow:** comes after 25 seconds without a move (`QUIET` in `Sparrow.tsx`) and leaves when the visitor scrolls or types. `sparrow` in the terminal (Overview, under Development) calls it at once, or sends it away if it is there. Solved positions and the sparrow's trust are kept in the visitor's browser.
 
 - **404:** an address without a page, or a private tab opened by a visitor, shows `NotFound.tsx` with a ball-and-bar game (`lost.ts`). The ball can be dropped as often as you like. Both texts are editable in “Me” mode.
-- **Badminton** opens from the skill whose English name contains "Badminton".
+- **Badminton** and the terminal open from their skills, the math and chess links too; which skill is which is in `src/modules/skills/play.ts`, so they can be renamed.
 - **The globe** shows every country whose flag emoji is in a title, a place or a photo caption in About me. In “Me” mode, open the globe and choose a country to add pictures from it; without a year they are shown only there. A bubble grows with the number of stories and pictures. The map is drawn by hand in `earth.ts`.
 - **Hold the board** follows chess rules; prices and waves are at the top of `defense.ts`.
 - **Word magnets** use the words in `words.ts`, plus words from published poems in Russian. The beginnings with gaps are `STARTS` in the same file.

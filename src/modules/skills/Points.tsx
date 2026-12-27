@@ -6,14 +6,15 @@ import { Link } from '../../core/router'
 import { both, readBoth, useEditor, VISIBILITY } from '../../ui/Editor'
 import { badLink, Controls, DELETE, Empty, LINK, NEEDS_NAME, newId, outside, readLink, split, Toolbar, useOwner } from '../../ui/entries'
 import { Slot } from '../../games/Slot'
+import { isSkill } from './play'
 
 const Rally = lazy(() => import('../../games/RallyGame'))
 const Terminal = lazy(() => import('../../games/Terminal'))
 /** These skills can be tried on the spot. */
-const isDevelopment = (p: Point) => /develop/i.test(p.name.en)
-const isBadminton = (p: Point) => /badminton/i.test(p.name.en)
+const isDevelopment = (p: Point) => isSkill(p, 'development')
+const isBadminton = (p: Point) => isSkill(p, 'badminton')
 /** And these have games of their own on the exercises tab. */
-const topicOf = (p: Point) => (/chess/i.test(p.name.en) ? 'chess' : /math/i.test(p.name.en) ? 'math' : null)
+const topicOf = (p: Point) => (isSkill(p, 'chess') ? 'chess' : isSkill(p, 'math') ? 'math' : null)
 
 /** A line break after a finished sentence becomes a space, so the lines fill the whole width. An empty line still starts a paragraph. */
 const flow = (s: string) => s.replace(/([.!?…,;:)])[ \t]*\n(?!\s*\n)[ \t]*/g, '$1 ')
