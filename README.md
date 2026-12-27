@@ -26,7 +26,7 @@ Items marked *draft* are suggestions nobody approved yet. Pressing **Only me** o
 Git keeps history: something published once stays in the repository's history even after it is made private.
 
 ## Your book
-Poems, “My book”: visitors see it once there is a link to the file. GitHub refuses files over 100 MB in the site itself, so either
+Poetry, “My book”: visitors see it once there is a link to the file. GitHub refuses files over 100 MB in the site itself, so either
 make the PDF smaller and put it in `public/uploads/` (link: `/uploads/name.pdf`), or attach the big one to a release of the
 repository on GitHub and paste that link. A Google Drive link works too. The button opens the link in a new tab.
 

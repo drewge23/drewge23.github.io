@@ -71,7 +71,7 @@ export const TEXTS = {
   'booking.title': { en: 'Book a free meeting', ru: 'Записаться на бесплатную встречу' },
   'skills.title.visitor': { en: 'I can [help you with]', ru: 'Чем я могу [помочь]' },
   'skills.title.me': { en: 'My [skills]', ru: 'Мои [навыки]' },
-  'poems.title': { en: '[Poems]', ru: '[Стихи]' },
+  'poems.title': { en: '[Poetry]', ru: '[Поэзия]' },
   'book.title': { en: 'My book', ru: 'Моя книга' },
   'book.text': { en: '', ru: '' },
   /** Where the file is; empty = visitors don't see the book. */
