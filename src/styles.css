@@ -147,6 +147,7 @@ main .words { pointer-events: none; }
 .points .inside > .prose { max-width: none; text-align: justify; text-wrap: wrap; hyphens: auto; }
 .points .more { justify-self: start; }
 .methods .what { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; min-width: 0; overflow-wrap: anywhere; } .methods .labels span { background: var(--paper); }
+.points.methods > li > h3 > button { min-height: 72px; padding-block: 16px; } .points.methods .inside { padding-bottom: 32px; }
 .methods .inside > .prose { text-align: var(--start); hyphens: none; }
 .source { font-size: .92rem; } .source cite { font: italic 500 1.05em var(--serif); }
 .row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
