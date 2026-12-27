@@ -5,8 +5,8 @@
       "ru": "Короткие [упражнения]"
     },
     "overview.lead": {
-      "en": "Hi and welcome to my humble abode. Please look around and don't break anything",
-      "ru": "Hi and welcome to my humble abode. Please look around and don't break anything"
+      "en": "I'm here to listen to you, plan with you, study with you",
+      "ru": "I'm here to listen to you, plan with you, study with you 🌻"
     },
     "overview.about": {
       "en": "I want to help you reach your goals, cause that's my goal and i'm trying to reach it. I help you you help meI want to help you reach your goals, cause that's my goal and i'm trying to reach it. I help you you help meI want to help you reach your goals, cause that's my goal and i'm trying to reach it. I help you you help meI want to help you reach your goals, cause that's my goal and i'm trying to reach it. I help you you help meI want to help you reach your goals, cause that's my goal and i'm trying to reach it. I help you you help meI want to help you reach your goals, cause that's my goal and i'm trying to reach it.",
@@ -180,32 +180,6 @@
       "visible": "public"
     },
     {
-      "id": "sample-poetry",
-      "name": {
-        "en": "Poetry",
-        "ru": "Стихи"
-      },
-      "text": {
-        "en": "",
-        "ru": ""
-      },
-      "url": null,
-      "visible": "public"
-    },
-    {
-      "id": "sample-animals",
-      "name": {
-        "en": "Animal care",
-        "ru": "Уход за животными"
-      },
-      "text": {
-        "en": "",
-        "ru": ""
-      },
-      "url": null,
-      "visible": "public"
-    },
-    {
       "id": "sample-badminton",
       "name": {
         "en": "Badminton",
@@ -227,6 +201,32 @@
       "text": {
         "en": "Russian (native), English (C1), Hebrew (B1), French (A2), Japanese (A1), Spanish (A1)",
         "ru": "Русский (родной), английский (C1), иврит (B1), французский (A2), японский (A1), испанский (A1)"
+      },
+      "url": null,
+      "visible": "public"
+    },
+    {
+      "id": "sample-mindfulness",
+      "name": {
+        "en": "Mindfulness",
+        "ru": "Осознанность"
+      },
+      "text": {
+        "en": "",
+        "ru": ""
+      },
+      "url": null,
+      "visible": "public"
+    },
+    {
+      "id": "6109b635-9162-4237-a576-faae2bbe5ad3",
+      "name": {
+        "en": "Just listen to you",
+        "ru": "Just listen to you"
+      },
+      "text": {
+        "en": "",
+        "ru": ""
       },
       "url": null,
       "visible": "public"
@@ -268,6 +268,996 @@
         "ru": ""
       },
       "url": "https://t.me/ptiza_vorobei",
+      "visible": "public"
+    }
+  ],
+  "methods": [
+    {
+      "id": "f6d1f5fe-b1dd-41f9-a0a8-b75bf15029e8",
+      "name": {
+        "en": "Good deeds",
+        "ru": "Good deeds"
+      },
+      "tag": "Happiness",
+      "text": {
+        "en": "Start making a good deed or 2 really help an old lady or maybe pet a street cat, LIVE THE LIFE",
+        "ru": "Start making a good deed or 2 really help an old lady or maybe pet a street cat, LIVE THE LIFE"
+      },
+      "book": {
+        "en": "",
+        "ru": ""
+      },
+      "author": {
+        "en": "",
+        "ru": ""
+      },
+      "visible": "public"
+    },
+    {
+      "id": "426e87c1-65bd-4bd0-957a-f70ca01b21a5",
+      "name": {
+        "en": "A life of crime",
+        "ru": "A life of crime"
+      },
+      "tag": "people",
+      "text": {
+        "en": "Become a mafia boss, live a little. zzzzzzzzzzzz zzzzzzzzzzz zzzzz zzzzzzzzzz zzz zzzzzz zzzzzzzz zzzzzz zzzzzzzzzzz zzzzzz zzzzzzzzz zzzzzzzz zzzzz zzzzz zzzzzzzzzzzzzz z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z",
+        "ru": "Become a mafia boss, live a little. zzzzzzzzzzzz zzzzzzzzzzz zzzzz zzzzzzzzzz zzz zzzzzz zzzzzzzz zzzzzz zzzzzzzzzzz zzzzzz zzzzzzzzz zzzzzzzz zzzzz zzzzz zzzzzzzzzzzzzz z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z z"
+      },
+      "book": {
+        "en": "How to be a happy gangster 101",
+        "ru": "How to be a happy gangster 101"
+      },
+      "author": {
+        "en": "Basilicus Montessori",
+        "ru": "Basilicus Montessori"
+      },
+      "visible": "public"
+    },
+    {
+      "id": "315df67d-88ae-4b34-95bb-297062e6f9c5",
+      "name": {
+        "en": "Profound non-being",
+        "ru": "Profound non-being"
+      },
+      "tag": "body",
+      "text": {
+        "en": "do not! i repeat, do not! do not! i repeat, do not!do not! i repeat, do not!do not! i repeat, do not!do not! i repeat, do not!do not! i repeat, do not!do not! i repeat, do not!do not! i repeat, do not!do not! i repeat, do not!do not! i repeat, do not!do not! i repeat, do not!do not! i repeat, do not!do not! i repeat, do not!do not! i repeat, do not!",
+        "ru": "do not! i repeat, do not! do not! i repeat, do not!do not! i repeat, do not!do not! i repeat, do not!do not! i repeat, do not!do not! i repeat, do not!do not! i repeat, do not!do not! i repeat, do not!do not! i repeat, do not!do not! i repeat, do not!do not! i repeat, do not!do not! i repeat, do not!do not! i repeat, do not!do not! i repeat, do not!"
+      },
+      "book": {
+        "en": "",
+        "ru": ""
+      },
+      "author": {
+        "en": "",
+        "ru": ""
+      },
+      "visible": "public"
+    },
+    {
+      "id": "how-of-happiness-01",
+      "name": {
+        "en": "Express gratitude",
+        "ru": "Благодарить"
+      },
+      "tag": "Happiness",
+      "text": {
+        "en": "Once a week, write down a few things you’re thankful for, big or small. Or write a letter to someone you never properly thanked. Do it often enough to notice, but not so often that it turns into a chore.",
+        "ru": "Раз в неделю записывай несколько вещей, за которые благодарен, больших или маленьких. Или напиши письмо человеку, которого так и не поблагодарил как следует. Не слишком часто, чтобы это не стало обязаловкой."
+      },
+      "book": {
+        "en": "The How of Happiness",
+        "ru": "Психология счастья. Новый подход"
+      },
+      "author": {
+        "en": "Sonja Lyubomirsky",
+        "ru": "Соня Любомирски"
+      },
+      "year": {
+        "en": "2008",
+        "ru": "2008"
+      },
+      "visible": "public"
+    },
+    {
+      "id": "how-of-happiness-02",
+      "name": {
+        "en": "Cultivate optimism",
+        "ru": "Растить в себе оптимизм"
+      },
+      "tag": "Happiness",
+      "text": {
+        "en": "For fifteen minutes or so, write about a future in which things went as well as they could have. Then pick out the steps that lead there. When a gloomy thought shows up, look for another explanation that fits the facts just as well.",
+        "ru": "Минут пятнадцать пиши о будущем, в котором всё сложилось так хорошо, как только могло. Потом найди в нём шаги, которые туда ведут. Когда приходит мрачная мысль, поищи другое объяснение, которое так же подходит к фактам."
+      },
+      "book": {
+        "en": "The How of Happiness",
+        "ru": "Психология счастья. Новый подход"
+      },
+      "author": {
+        "en": "Sonja Lyubomirsky",
+        "ru": "Соня Любомирски"
+      },
+      "year": {
+        "en": "2008",
+        "ru": "2008"
+      },
+      "visible": "public"
+    },
+    {
+      "id": "how-of-happiness-03",
+      "name": {
+        "en": "Stop overthinking and comparing",
+        "ru": "Не пережёвывать и не сравнивать"
+      },
+      "tag": "calm",
+      "text": {
+        "en": "Going over a worry again and again rarely solves it. Say “stop”, switch to something that takes all your attention, or set aside half an hour for worrying later. Ask whether it will matter in a year. The same goes for measuring yourself against others.",
+        "ru": "Если прокручивать тревогу по кругу, она редко решается. Скажи себе «стоп», займись тем, что забирает всё внимание, или выдели на переживания полчаса попозже. Спроси себя, будет ли это важно через год. То же самое с привычкой мерить себя другими."
+      },
+      "book": {
+        "en": "The How of Happiness",
+        "ru": "Психология счастья. Новый подход"
+      },
+      "author": {
+        "en": "Sonja Lyubomirsky",
+        "ru": "Соня Любомирски"
+      },
+      "year": {
+        "en": "2008",
+        "ru": "2008"
+      },
+      "visible": "public"
+    },
+    {
+      "id": "how-of-happiness-04",
+      "name": {
+        "en": "Do acts of kindness",
+        "ru": "Делать добрые дела"
+      },
+      "tag": "people",
+      "text": {
+        "en": "Pick one day a week and do several kind things on it, or one big one. Change what you do, so that it stays fresh. It helps the other person, and it changes how you see yourself.",
+        "ru": "Выбери один день в неделю и сделай в него несколько добрых дел или одно большое. Меняй их, чтобы не приелось. Это помогает другому и меняет то, каким ты видишь себя."
+      },
+      "book": {
+        "en": "The How of Happiness",
+        "ru": "Психология счастья. Новый подход"
+      },
+      "author": {
+        "en": "Sonja Lyubomirsky",
+        "ru": "Соня Любомирски"
+      },
+      "year": {
+        "en": "2008",
+        "ru": "2008"
+      },
+      "visible": "public"
+    },
+    {
+      "id": "how-of-happiness-05",
+      "name": {
+        "en": "Look after your relationships",
+        "ru": "Беречь отношения"
+      },
+      "tag": "people",
+      "text": {
+        "en": "Set aside regular time for the people close to you. Say out loud what you admire in them, be glad with them when something goes well, and in an argument start gently.",
+        "ru": "Регулярно выделяй время для близких. Говори вслух, что тебе в них нравится, радуйся вместе с ними их удачам, а спор начинай мягко."
+      },
+      "book": {
+        "en": "The How of Happiness",
+        "ru": "Психология счастья. Новый подход"
+      },
+      "author": {
+        "en": "Sonja Lyubomirsky",
+        "ru": "Соня Любомирски"
+      },
+      "year": {
+        "en": "2008",
+        "ru": "2008"
+      },
+      "visible": "public"
+    },
+    {
+      "id": "how-of-happiness-06",
+      "name": {
+        "en": "Find ways to cope",
+        "ru": "Находить способы справляться"
+      },
+      "tag": "feelings",
+      "text": {
+        "en": "In hard times, do two things: solve the part that can be solved, and look after the feelings about the part that can’t. Writing honestly about what happened for a few days in a row helps to make sense of it. So does talking to someone you trust.",
+        "ru": "В трудное время делай две вещи: решай то, что решается, и заботься о чувствах там, где не решается. Помогает несколько дней подряд честно писать о том, что случилось, чтобы это уложилось. И поговорить с тем, кому доверяешь."
+      },
+      "book": {
+        "en": "The How of Happiness",
+        "ru": "Психология счастья. Новый подход"
+      },
+      "author": {
+        "en": "Sonja Lyubomirsky",
+        "ru": "Соня Любомирски"
+      },
+      "year": {
+        "en": "2008",
+        "ru": "2008"
+      },
+      "visible": "public"
+    },
+    {
+      "id": "how-of-happiness-07",
+      "name": {
+        "en": "Learn to forgive",
+        "ru": "Учиться прощать"
+      },
+      "tag": "feelings",
+      "text": {
+        "en": "Forgiving isn’t saying it was fine, and you don’t have to make up. It’s putting down the wish to get even. Start by remembering a time you were forgiven, then write a letter of forgiveness. You don’t need to send it.",
+        "ru": "Простить не значит согласиться, что всё было нормально, и мириться не обязательно. Это значит отпустить желание отплатить. Начни с воспоминания о том, как простили тебя, потом напиши письмо с прощением. Отправлять его не нужно."
+      },
+      "book": {
+        "en": "The How of Happiness",
+        "ru": "Психология счастья. Новый подход"
+      },
+      "author": {
+        "en": "Sonja Lyubomirsky",
+        "ru": "Соня Любомирски"
+      },
+      "year": {
+        "en": "2008",
+        "ru": "2008"
+      },
+      "visible": "public"
+    },
+    {
+      "id": "how-of-happiness-08",
+      "name": {
+        "en": "Find more flow",
+        "ru": "Чаще бывать в потоке"
+      },
+      "tag": "focus",
+      "text": {
+        "en": "Flow is when you’re so absorbed that you lose track of time. It happens when a task is just hard enough: easier gets boring, harder gets scary. Notice what does it for you, give it your whole attention, and raise the bar as you improve.",
+        "ru": "Поток это когда ты так увлечён, что теряешь счёт времени. Он приходит, когда задача в меру трудная: легче становится скучно, труднее становится страшно. Заметь, что даёт его тебе, отдавай этому всё внимание и поднимай планку, когда растёшь."
+      },
+      "book": {
+        "en": "The How of Happiness",
+        "ru": "Психология счастья. Новый подход"
+      },
+      "author": {
+        "en": "Sonja Lyubomirsky",
+        "ru": "Соня Любомирски"
+      },
+      "year": {
+        "en": "2008",
+        "ru": "2008"
+      },
+      "visible": "public"
+    },
+    {
+      "id": "how-of-happiness-09",
+      "name": {
+        "en": "Savour life’s joys",
+        "ru": "Смаковать радости"
+      },
+      "tag": "Happiness",
+      "text": {
+        "en": "Slow down for ordinary pleasures: a shower, breakfast, the walk home. Replay a good day in your mind in detail, or share the moment with someone. Now and then, live a week as if you were about to move away.",
+        "ru": "Замедляйся ради обычных удовольствий: душа, завтрака, дороги домой. Прокрути в голове хороший день во всех подробностях или раздели этот момент с кем-то. Иногда проживи неделю так, будто скоро уезжаешь отсюда."
+      },
+      "book": {
+        "en": "The How of Happiness",
+        "ru": "Психология счастья. Новый подход"
+      },
+      "author": {
+        "en": "Sonja Lyubomirsky",
+        "ru": "Соня Любомирски"
+      },
+      "year": {
+        "en": "2008",
+        "ru": "2008"
+      },
+      "visible": "public"
+    },
+    {
+      "id": "how-of-happiness-10",
+      "name": {
+        "en": "Commit to your goals",
+        "ru": "Держаться своих целей"
+      },
+      "tag": "habits",
+      "text": {
+        "en": "Choose a few goals that are really yours and not somebody else’s. Better if they are about moving towards something than away from it. Break them into small steps, and stay flexible when life changes.",
+        "ru": "Выбери несколько целей, которые действительно твои, а не чьи-то ещё. Лучше, если они про движение к чему-то, а не от чего-то. Разбей их на маленькие шаги и будь гибким, когда жизнь меняется."
+      },
+      "book": {
+        "en": "The How of Happiness",
+        "ru": "Психология счастья. Новый подход"
+      },
+      "author": {
+        "en": "Sonja Lyubomirsky",
+        "ru": "Соня Любомирски"
+      },
+      "year": {
+        "en": "2008",
+        "ru": "2008"
+      },
+      "visible": "public"
+    },
+    {
+      "id": "how-of-happiness-11",
+      "name": {
+        "en": "Practise religion or spirituality",
+        "ru": "Религия или духовная практика"
+      },
+      "tag": "Happiness",
+      "text": {
+        "en": "For those it speaks to: look for meaning in something larger than yourself. It can be prayer, a community, or finding the sacred in everyday things. It helps partly through the meaning, and partly through the people.",
+        "ru": "Для тех, кому это близко: ищи смысл в чём-то большем, чем ты сам. Это может быть молитва, община или умение видеть святое в повседневном. Помогает отчасти сам смысл, отчасти люди рядом."
+      },
+      "book": {
+        "en": "The How of Happiness",
+        "ru": "Психология счастья. Новый подход"
+      },
+      "author": {
+        "en": "Sonja Lyubomirsky",
+        "ru": "Соня Любомирски"
+      },
+      "year": {
+        "en": "2008",
+        "ru": "2008"
+      },
+      "visible": "public"
+    },
+    {
+      "id": "how-of-happiness-12",
+      "name": {
+        "en": "Take care of your body",
+        "ru": "Заботиться о теле"
+      },
+      "tag": "body",
+      "text": {
+        "en": "Move regularly, in a way you like enough to keep doing. Meditate, even briefly. And act like a happy person: smile, laugh, stand up straight. The mood often follows.",
+        "ru": "Регулярно двигайся так, как тебе нравится, чтобы не бросить. Медитируй, хотя бы недолго. И веди себя как счастливый человек: улыбайся, смейся, держи спину прямо. Настроение часто подтягивается следом."
+      },
+      "book": {
+        "en": "The How of Happiness",
+        "ru": "Психология счастья. Новый подход"
+      },
+      "author": {
+        "en": "Sonja Lyubomirsky",
+        "ru": "Соня Любомирски"
+      },
+      "year": {
+        "en": "2008",
+        "ru": "2008"
+      },
+      "visible": "public"
+    },
+    {
+      "id": "on-the-go-01",
+      "name": {
+        "en": "Use your other hand",
+        "ru": "Действовать другой рукой"
+      },
+      "tag": "focus",
+      "text": {
+        "en": "Brush your teeth, stir your tea or eat with the hand you don’t normally use. It’s clumsy, so you can’t do it on autopilot. It also makes you kinder to beginners.",
+        "ru": "Чисти зубы, размешивай чай или ешь той рукой, которой обычно не пользуешься. Выходит неуклюже, и на автопилоте уже не получится. А ещё начинаешь добрее относиться к новичкам."
+      },
+      "book": {
+        "en": "Mindfulness on the Go",
+        "ru": "Mindfulness on the Go"
+      },
+      "author": {
+        "en": "Jan Chozen Bays",
+        "ru": "Jan Chozen Bays"
+      },
+      "year": {
+        "en": "2014",
+        "ru": "2014"
+      },
+      "visible": "public"
+    },
+    {
+      "id": "on-the-go-02",
+      "name": {
+        "en": "Notice filler words",
+        "ru": "Замечать слова-паразиты"
+      },
+      "tag": "habits",
+      "text": {
+        "en": "Listen for your “um”, “like” and “you know”, and ask a friend to point them out. Don’t scold yourself. Just notice when they come, and try leaving a short silence there.",
+        "ru": "Прислушивайся к своим «ну», «как бы» и «типа», попроси друга их отмечать. Не ругай себя. Просто замечай, когда они появляются, и попробуй оставить на их месте короткую паузу."
+      },
+      "book": {
+        "en": "Mindfulness on the Go",
+        "ru": "Mindfulness on the Go"
+      },
+      "author": {
+        "en": "Jan Chozen Bays",
+        "ru": "Jan Chozen Bays"
+      },
+      "year": {
+        "en": "2014",
+        "ru": "2014"
+      },
+      "visible": "public"
+    },
+    {
+      "id": "on-the-go-03",
+      "name": {
+        "en": "Appreciate your hands",
+        "ru": "Ценить свои руки"
+      },
+      "tag": "body",
+      "text": {
+        "en": "A few times a day, watch your hands at work as if they were somebody else’s. They do countless things without being asked. Thank them.",
+        "ru": "Несколько раз в день смотри, как работают твои руки, будто они чужие. Они делают бесчисленное множество дел без просьб. Поблагодари их."
+      },
+      "book": {
+        "en": "Mindfulness on the Go",
+        "ru": "Mindfulness on the Go"
+      },
+      "author": {
+        "en": "Jan Chozen Bays",
+        "ru": "Jan Chozen Bays"
+      },
+      "year": {
+        "en": "2014",
+        "ru": "2014"
+      },
+      "visible": "public"
+    },
+    {
+      "id": "on-the-go-04",
+      "name": {
+        "en": "When eating, just eat",
+        "ru": "Когда ешь, просто ешь"
+      },
+      "tag": "focus",
+      "text": {
+        "en": "No phone, no book, no screen. Sit down and pay attention to colour, smell, texture and taste. If a whole meal is too much, start with the first few minutes.",
+        "ru": "Без телефона, книги и экрана. Сядь и обрати внимание на цвет, запах, текстуру и вкус. Если весь обед так не выходит, начни с первых минут."
+      },
+      "book": {
+        "en": "Mindfulness on the Go",
+        "ru": "Mindfulness on the Go"
+      },
+      "author": {
+        "en": "Jan Chozen Bays",
+        "ru": "Jan Chozen Bays"
+      },
+      "year": {
+        "en": "2014",
+        "ru": "2014"
+      },
+      "visible": "public"
+    },
+    {
+      "id": "on-the-go-05",
+      "name": {
+        "en": "Give a true compliment",
+        "ru": "Искренне похвалить"
+      },
+      "tag": "people",
+      "text": {
+        "en": "Once a day, tell someone near you something good about them, true and specific. Praise what they do or how they are more than how they look. Notice what it does to you both.",
+        "ru": "Раз в день говори кому-нибудь рядом что-то хорошее о нём, правдивое и конкретное. Лучше о поступках и характере, чем о внешности. Заметь, что происходит с вами обоими."
+      },
+      "book": {
+        "en": "Mindfulness on the Go",
+        "ru": "Mindfulness on the Go"
+      },
+      "author": {
+        "en": "Jan Chozen Bays",
+        "ru": "Jan Chozen Bays"
+      },
+      "year": {
+        "en": "2014",
+        "ru": "2014"
+      },
+      "visible": "public"
+    },
+    {
+      "id": "on-the-go-06",
+      "name": {
+        "en": "Listen to sounds",
+        "ru": "Слушать звуки"
+      },
+      "tag": "focus",
+      "text": {
+        "en": "Stop a few times a day and open your ears. Catch the loud sounds, then the quiet ones behind them, without deciding which are pleasant. Hear them as if they were music.",
+        "ru": "Несколько раз в день остановись и прислушайся. Сначала поймай громкие звуки, потом тихие за ними, не решая, какие приятны. Слушай их как музыку."
+      },
+      "book": {
+        "en": "Mindfulness on the Go",
+        "ru": "Mindfulness on the Go"
+      },
+      "author": {
+        "en": "Jan Chozen Bays",
+        "ru": "Jan Chozen Bays"
+      },
+      "year": {
+        "en": "2014",
+        "ru": "2014"
+      },
+      "visible": "public"
+    },
+    {
+      "id": "on-the-go-07",
+      "name": {
+        "en": "Touch with care",
+        "ru": "Прикасаться бережно"
+      },
+      "tag": "body",
+      "text": {
+        "en": "Handle things as if they mattered: a cup, a door handle, somebody’s hand, your own face in the morning. You’ll notice at once when you’re rough or in a hurry.",
+        "ru": "Прикасайся к вещам так, будто они важны: к чашке, дверной ручке, чьей-то руке, своему лицу утром. Сразу замечаешь, когда ты резок или торопишься."
+      },
+      "book": {
+        "en": "Mindfulness on the Go",
+        "ru": "Mindfulness on the Go"
+      },
+      "author": {
+        "en": "Jan Chozen Bays",
+        "ru": "Jan Chozen Bays"
+      },
+      "year": {
+        "en": "2014",
+        "ru": "2014"
+      },
+      "visible": "public"
+    },
+    {
+      "id": "on-the-go-08",
+      "name": {
+        "en": "Use the waiting",
+        "ru": "Ждать с пользой"
+      },
+      "tag": "calm",
+      "text": {
+        "en": "A queue, a red light, a slow website: each is a free minute. Instead of getting annoyed or reaching for the phone, feel your breath and let your shoulders drop.",
+        "ru": "Очередь, красный свет, медленный сайт: каждый раз это свободная минута. Вместо того чтобы злиться или тянуться к телефону, почувствуй дыхание и опусти плечи."
+      },
+      "book": {
+        "en": "Mindfulness on the Go",
+        "ru": "Mindfulness on the Go"
+      },
+      "author": {
+        "en": "Jan Chozen Bays",
+        "ru": "Jan Chozen Bays"
+      },
+      "year": {
+        "en": "2014",
+        "ru": "2014"
+      },
+      "visible": "public"
+    },
+    {
+      "id": "on-the-go-09",
+      "name": {
+        "en": "Do good in secret",
+        "ru": "Делать добро тайком"
+      },
+      "tag": "people",
+      "text": {
+        "en": "Every day, do something kind and tell nobody. Wash someone’s cup, pick up litter, leave a note. Notice how much you want to be thanked, and let that go too.",
+        "ru": "Каждый день делай что-нибудь доброе и никому не говори. Вымой чью-то чашку, подбери мусор, оставь записку. Заметь, как хочется благодарности, и отпусти это тоже."
+      },
+      "book": {
+        "en": "Mindfulness on the Go",
+        "ru": "Mindfulness on the Go"
+      },
+      "author": {
+        "en": "Jan Chozen Bays",
+        "ru": "Jan Chozen Bays"
+      },
+      "year": {
+        "en": "2014",
+        "ru": "2014"
+      },
+      "visible": "public"
+    },
+    {
+      "id": "on-the-go-10",
+      "name": {
+        "en": "Just three breaths",
+        "ru": "Всего три вдоха"
+      },
+      "tag": "calm",
+      "text": {
+        "en": "Several times a day, give your mind a short rest. For three breaths, put the thoughts aside and feel only the air going in and out. Then carry on.",
+        "ru": "Несколько раз в день дай уму короткий отдых. На три вдоха отложи мысли и чувствуй только, как воздух входит и выходит. Потом продолжай."
+      },
+      "book": {
+        "en": "Mindfulness on the Go",
+        "ru": "Mindfulness on the Go"
+      },
+      "author": {
+        "en": "Jan Chozen Bays",
+        "ru": "Jan Chozen Bays"
+      },
+      "year": {
+        "en": "2014",
+        "ru": "2014"
+      },
+      "visible": "public"
+    },
+    {
+      "id": "on-the-go-11",
+      "name": {
+        "en": "Notice new spaces",
+        "ru": "Замечать, куда входишь"
+      },
+      "tag": "focus",
+      "text": {
+        "en": "Each time you go through a door, pause for a second. Notice the change: light, temperature, sound, smell, how you feel in there. We usually walk in with our heads still in the last room.",
+        "ru": "Каждый раз, проходя через дверь, остановись на секунду. Заметь перемену: свет, температуру, звук, запах, как тебе здесь. Обычно мы входим, а голова ещё в прошлой комнате."
+      },
+      "book": {
+        "en": "Mindfulness on the Go",
+        "ru": "Mindfulness on the Go"
+      },
+      "author": {
+        "en": "Jan Chozen Bays",
+        "ru": "Jan Chozen Bays"
+      },
+      "year": {
+        "en": "2014",
+        "ru": "2014"
+      },
+      "visible": "public"
+    },
+    {
+      "id": "on-the-go-12",
+      "name": {
+        "en": "Rest your hands",
+        "ru": "Дать рукам отдых"
+      },
+      "tag": "calm",
+      "text": {
+        "en": "A few times a day, let your hands be completely still, for example on your lap. When the hands relax, the rest of the body tends to follow, and then the mind.",
+        "ru": "Несколько раз в день дай рукам полностью замереть, например на коленях. Когда расслабляются руки, за ними обычно идёт всё тело, а потом и ум."
+      },
+      "book": {
+        "en": "Mindfulness on the Go",
+        "ru": "Mindfulness on the Go"
+      },
+      "author": {
+        "en": "Jan Chozen Bays",
+        "ru": "Jan Chozen Bays"
+      },
+      "year": {
+        "en": "2014",
+        "ru": "2014"
+      },
+      "visible": "public"
+    },
+    {
+      "id": "on-the-go-13",
+      "name": {
+        "en": "Say yes",
+        "ru": "Говорить «да»"
+      },
+      "tag": "people",
+      "text": {
+        "en": "For a day, agree with what people suggest and what the day brings, unless it’s harmful to you or others. When a “no” rises up in you, look at it first: is it a reason, or just a habit?",
+        "ru": "Один день соглашайся с тем, что предлагают люди и приносит сам день, если это не вредит тебе и другим. Когда внутри поднимается «нет», сначала посмотри на него: это причина или просто привычка?"
+      },
+      "book": {
+        "en": "Mindfulness on the Go",
+        "ru": "Mindfulness on the Go"
+      },
+      "author": {
+        "en": "Jan Chozen Bays",
+        "ru": "Jan Chozen Bays"
+      },
+      "year": {
+        "en": "2014",
+        "ru": "2014"
+      },
+      "visible": "public"
+    },
+    {
+      "id": "on-the-go-14",
+      "name": {
+        "en": "Feel the soles of your feet",
+        "ru": "Чувствовать ступни"
+      },
+      "tag": "body",
+      "text": {
+        "en": "Move your attention from your head to your feet: the pressure, the warmth, the floor. It works standing, walking and in the middle of a hard conversation. It’s steadying.",
+        "ru": "Переведи внимание из головы в ступни: давление, тепло, пол. Это можно делать стоя, на ходу и посреди трудного разговора. Возвращает опору."
+      },
+      "book": {
+        "en": "Mindfulness on the Go",
+        "ru": "Mindfulness on the Go"
+      },
+      "author": {
+        "en": "Jan Chozen Bays",
+        "ru": "Jan Chozen Bays"
+      },
+      "year": {
+        "en": "2014",
+        "ru": "2014"
+      },
+      "visible": "public"
+    },
+    {
+      "id": "on-the-go-15",
+      "name": {
+        "en": "One bite at a time",
+        "ru": "По одному кусочку"
+      },
+      "tag": "habits",
+      "text": {
+        "en": "Put the fork down after each bite and don’t pick it up until you have swallowed. You’ll see how early the hand reaches for the next one. The food lasts longer, and you notice when you’ve had enough.",
+        "ru": "После каждого кусочка клади вилку и не бери её, пока не проглотишь. Увидишь, как рано рука тянется за следующим. Еды хватает на дольше, и замечаешь, когда уже сыт."
+      },
+      "book": {
+        "en": "Mindfulness on the Go",
+        "ru": "Mindfulness on the Go"
+      },
+      "author": {
+        "en": "Jan Chozen Bays",
+        "ru": "Jan Chozen Bays"
+      },
+      "year": {
+        "en": "2014",
+        "ru": "2014"
+      },
+      "visible": "public"
+    },
+    {
+      "id": "on-the-go-16",
+      "name": {
+        "en": "Study suffering",
+        "ru": "Изучать страдание"
+      },
+      "tag": "feelings",
+      "text": {
+        "en": "Notice discomfort through the day, yours and other people’s, from a small irritation to real pain. See what makes it bigger and what makes it smaller. Much of it is the story we add on top.",
+        "ru": "Замечай в течение дня, где кому-то нехорошо, тебе или другим: от мелкого раздражения до настоящей боли. Смотри, что это усиливает, а что ослабляет. Во многом это история, которую мы добавляем сверху."
+      },
+      "book": {
+        "en": "Mindfulness on the Go",
+        "ru": "Mindfulness on the Go"
+      },
+      "author": {
+        "en": "Jan Chozen Bays",
+        "ru": "Jan Chozen Bays"
+      },
+      "year": {
+        "en": "2014",
+        "ru": "2014"
+      },
+      "visible": "public"
+    },
+    {
+      "id": "on-the-go-17",
+      "name": {
+        "en": "Notice smells",
+        "ru": "Замечать запахи"
+      },
+      "tag": "focus",
+      "text": {
+        "en": "Several times a day, stop and smell: coffee, rain, soap, the street. If you can’t smell anything, bring something close. Notice which memories and moods come along.",
+        "ru": "Несколько раз в день остановись и принюхайся: кофе, дождь, мыло, улица. Если ничего не чувствуешь, поднеси что-нибудь ближе. Заметь, какие воспоминания и настроения приходят следом."
+      },
+      "book": {
+        "en": "Mindfulness on the Go",
+        "ru": "Mindfulness on the Go"
+      },
+      "author": {
+        "en": "Jan Chozen Bays",
+        "ru": "Jan Chozen Bays"
+      },
+      "year": {
+        "en": "2014",
+        "ru": "2014"
+      },
+      "visible": "public"
+    },
+    {
+      "id": "on-the-go-18",
+      "name": {
+        "en": "This might be the last time",
+        "ru": "Может, это последний раз"
+      },
+      "tag": "people",
+      "text": {
+        "en": "While talking to someone, quietly remember that they won’t live forever, and that you might not meet again. It isn’t meant to be gloomy. Small grudges shrink, and you listen better.",
+        "ru": "Когда говоришь с человеком, тихо вспомни, что он не вечен и что вы можете больше не увидеться. Это не для мрачности. Мелкие обиды уменьшаются, и слушаешь внимательнее."
+      },
+      "book": {
+        "en": "Mindfulness on the Go",
+        "ru": "Mindfulness on the Go"
+      },
+      "author": {
+        "en": "Jan Chozen Bays",
+        "ru": "Jan Chozen Bays"
+      },
+      "year": {
+        "en": "2014",
+        "ru": "2014"
+      },
+      "visible": "public"
+    },
+    {
+      "id": "on-the-go-19",
+      "name": {
+        "en": "Hot and cold",
+        "ru": "Тепло и холод"
+      },
+      "tag": "body",
+      "text": {
+        "en": "Pay attention to temperature: water on your hands, wind, a warm cup. Before you rush to fix it, stay a moment with the feeling itself. It’s often easier to bear than the thought of it.",
+        "ru": "Обращай внимание на температуру: вода на руках, ветер, тёплая чашка. Прежде чем бросаться всё исправлять, побудь немного с самим ощущением. Часто его легче вынести, чем мысль о нём."
+      },
+      "book": {
+        "en": "Mindfulness on the Go",
+        "ru": "Mindfulness on the Go"
+      },
+      "author": {
+        "en": "Jan Chozen Bays",
+        "ru": "Jan Chozen Bays"
+      },
+      "year": {
+        "en": "2014",
+        "ru": "2014"
+      },
+      "visible": "public"
+    },
+    {
+      "id": "on-the-go-20",
+      "name": {
+        "en": "Notice dislike",
+        "ru": "Замечать неприязнь"
+      },
+      "tag": "feelings",
+      "text": {
+        "en": "Watch for the small “ugh”: at a person, a sound, a task. No need to act on it or feel ashamed of it. You’ll be surprised how often it comes, and how fast it goes once it’s seen.",
+        "ru": "Лови в себе маленькое «фу»: на человека, звук, дело. Не нужно ни действовать, ни стыдиться. Удивишься, как часто оно приходит и как быстро уходит, если его заметить."
+      },
+      "book": {
+        "en": "Mindfulness on the Go",
+        "ru": "Mindfulness on the Go"
+      },
+      "author": {
+        "en": "Jan Chozen Bays",
+        "ru": "Jan Chozen Bays"
+      },
+      "year": {
+        "en": "2014",
+        "ru": "2014"
+      },
+      "visible": "public"
+    },
+    {
+      "id": "on-the-go-21",
+      "name": {
+        "en": "Listen like a sponge",
+        "ru": "Слушать как губка"
+      },
+      "tag": "people",
+      "text": {
+        "en": "When someone talks, just take it in: the words, the tone, the pauses. Don’t prepare an answer and don’t give advice until you’re asked. Being heard like that is rare.",
+        "ru": "Когда кто-то говорит, просто впитывай: слова, тон, паузы. Не готовь ответ и не давай советов, пока не попросят. Так нас слушают редко."
+      },
+      "book": {
+        "en": "Mindfulness on the Go",
+        "ru": "Mindfulness on the Go"
+      },
+      "author": {
+        "en": "Jan Chozen Bays",
+        "ru": "Jan Chozen Bays"
+      },
+      "year": {
+        "en": "2014",
+        "ru": "2014"
+      },
+      "visible": "public"
+    },
+    {
+      "id": "on-the-go-22",
+      "name": {
+        "en": "Stop and appreciate",
+        "ru": "Остановиться и оценить"
+      },
+      "tag": "Happiness",
+      "text": {
+        "en": "Several times a day, find something to be glad about right now: a person, a chair, nothing hurting. It can be something you’d normally only notice if it were gone.",
+        "ru": "Несколько раз в день находи, чему порадоваться прямо сейчас: человеку, стулу, тому, что ничего не болит. Подойдёт и то, что обычно замечаешь, только когда оно пропадает."
+      },
+      "book": {
+        "en": "Mindfulness on the Go",
+        "ru": "Mindfulness on the Go"
+      },
+      "author": {
+        "en": "Jan Chozen Bays",
+        "ru": "Jan Chozen Bays"
+      },
+      "year": {
+        "en": "2014",
+        "ru": "2014"
+      },
+      "visible": "public"
+    },
+    {
+      "id": "on-the-go-23",
+      "name": {
+        "en": "Drive with attention",
+        "ru": "Водить внимательно"
+      },
+      "tag": "focus",
+      "text": {
+        "en": "While driving, only drive: your hands on the wheel, the road, the other cars. Notice when impatience takes over. If you don’t drive, do the same on a bike, on a bus or on foot.",
+        "ru": "За рулём просто веди: руки на руле, дорога, другие машины. Замечай, когда берёт верх нетерпение. Если не водишь, делай то же самое на велосипеде, в автобусе или пешком."
+      },
+      "book": {
+        "en": "Mindfulness on the Go",
+        "ru": "Mindfulness on the Go"
+      },
+      "author": {
+        "en": "Jan Chozen Bays",
+        "ru": "Jan Chozen Bays"
+      },
+      "year": {
+        "en": "2014",
+        "ru": "2014"
+      },
+      "visible": "public"
+    },
+    {
+      "id": "on-the-go-24",
+      "name": {
+        "en": "Look deeply into food",
+        "ru": "Всмотреться в еду"
+      },
+      "tag": "focus",
+      "text": {
+        "en": "Before you eat, think back to where it came from: the shop, the driver, the farmer, the rain, the seed. One piece of bread took a lot of people and a lot of weather.",
+        "ru": "Перед едой вспомни, откуда она взялась: магазин, водитель, фермер, дождь, семя. На один кусок хлеба ушло много людей и много погоды."
+      },
+      "book": {
+        "en": "Mindfulness on the Go",
+        "ru": "Mindfulness on the Go"
+      },
+      "author": {
+        "en": "Jan Chozen Bays",
+        "ru": "Jan Chozen Bays"
+      },
+      "year": {
+        "en": "2014",
+        "ru": "2014"
+      },
+      "visible": "public"
+    },
+    {
+      "id": "on-the-go-25",
+      "name": {
+        "en": "Smile",
+        "ru": "Улыбаться"
+      },
+      "tag": "Happiness",
+      "text": {
+        "en": "Let yourself smile now and then for no reason, at others and on your own. Notice what your face does by default. A small smile changes how you feel, and usually comes back to you.",
+        "ru": "Разрешай себе иногда улыбаться без причины, и другим, и наедине с собой. Заметь, какое у тебя лицо по умолчанию. Маленькая улыбка меняет самочувствие и обычно возвращается к тебе."
+      },
+      "book": {
+        "en": "Mindfulness on the Go",
+        "ru": "Mindfulness on the Go"
+      },
+      "author": {
+        "en": "Jan Chozen Bays",
+        "ru": "Jan Chozen Bays"
+      },
+      "year": {
+        "en": "2014",
+        "ru": "2014"
+      },
       "visible": "public"
     }
   ],
@@ -466,8 +1456,8 @@
         "ru": "Атомные привычки"
       },
       "author": {
-        "en": "",
-        "ru": ""
+        "en": "James Clear",
+        "ru": "Джеймс Клир"
       },
       "text": {
         "en": "James Clear on how small daily changes add up: ways to build a good habit and let go of a bad one.",
@@ -477,7 +1467,11 @@
       "visible": "public",
       "tags": [
         "psychology"
-      ]
+      ],
+      "year": {
+        "en": "2018",
+        "ru": "2018"
+      }
     },
     {
       "id": "ae4c5043-969d-475e-8ba7-e013544d6cf5",
@@ -486,8 +1480,8 @@
         "ru": "Homo Sapiens: краткая история человечества"
       },
       "author": {
-        "en": "",
-        "ru": ""
+        "en": "Yuval Noah Harari",
+        "ru": "Юваль Ной Харари"
       },
       "text": {
         "en": "Yuval Noah Harari tells the story of our species, from the first humans to today, and asks how shared beliefs let strangers work together.",
@@ -498,7 +1492,11 @@
       "tags": [
         "history",
         "science"
-      ]
+      ],
+      "year": {
+        "en": "2011",
+        "ru": "2011"
+      }
     },
     {
       "id": "658bb770-cdfa-4052-a312-a0f2cbc30081",
@@ -507,8 +1505,8 @@
         "ru": "Homo Deus"
       },
       "author": {
-        "en": "",
-        "ru": ""
+        "en": "Yuval Noah Harari",
+        "ru": "Юваль Ной Харари"
       },
       "text": {
         "en": "Yuval Noah Harari looks ahead: what people may strive for next, and what algorithms and biotechnology could do to our idea of ourselves.",
@@ -519,7 +1517,11 @@
       "tags": [
         "history",
         "science"
-      ]
+      ],
+      "year": {
+        "en": "2015",
+        "ru": "2015"
+      }
     },
     {
       "id": "718fb249-1b41-4d9d-85bb-989bd0e4f932",
@@ -528,8 +1530,8 @@
         "ru": "Как написать гениальный роман"
       },
       "author": {
-        "en": "",
-        "ru": ""
+        "en": "James N. Frey",
+        "ru": "Джеймс Н. Фрэй"
       },
       "text": {
         "en": "James N. Frey’s practical guide to writing fiction: characters, conflict, premise and rewriting.",
@@ -539,7 +1541,11 @@
       "visible": "public",
       "tags": [
         "words"
-      ]
+      ],
+      "year": {
+        "en": "1987",
+        "ru": "1987"
+      }
     },
     {
       "id": "9c606458-c1a1-47e2-be89-0a45cf44463f",
@@ -560,7 +1566,11 @@
       "tags": [
         "myths",
         "spirit"
-      ]
+      ],
+      "year": {
+        "en": "c. 4th century BC – 4th century AD",
+        "ru": "ок. IV в. до н. э. – IV в. н. э."
+      }
     },
     {
       "id": "ef2c8d5c-ea5d-4d6d-9e35-cdd4f3883f33",
@@ -580,7 +1590,11 @@
       "visible": "public",
       "tags": [
         "myths"
-      ]
+      ],
+      "year": {
+        "en": "c. 1200",
+        "ru": "ок. 1200"
+      }
     },
     {
       "id": "7e40d3aa-b9aa-4014-8b5c-d5359050b67a",
@@ -589,8 +1603,8 @@
         "ru": "Игра в бисер"
       },
       "author": {
-        "en": "",
-        "ru": ""
+        "en": "Hermann Hesse",
+        "ru": "Герман Гессе"
       },
       "text": {
         "en": "Hermann Hesse’s last novel. In a province of scholars, Joseph Knecht masters a game that joins all arts and sciences, and starts to doubt a life apart from the world.",
@@ -600,7 +1614,11 @@
       "visible": "public",
       "tags": [
         "fiction"
-      ]
+      ],
+      "year": {
+        "en": "1943",
+        "ru": "1943"
+      }
     },
     {
       "id": "e348184d-6971-4b5b-bd5f-0e2588994098",
@@ -621,7 +1639,11 @@
       "tags": [
         "myths",
         "spirit"
-      ]
+      ],
+      "year": {
+        "en": "c. 7th century BC – 3rd century AD",
+        "ru": "ок. VII в. до н. э. – III в. н. э."
+      }
     },
     {
       "id": "09aeff53-e80e-4c1d-a47c-540e3aa2a806",
@@ -641,7 +1663,11 @@
       "visible": "public",
       "tags": [
         "spirit"
-      ]
+      ],
+      "year": {
+        "en": "c. 8th century BC – 2nd century AD",
+        "ru": "ок. VIII в. до н. э. – II в. н. э."
+      }
     },
     {
       "id": "a34315c1-4cf8-4491-adcb-efe494e1e64c",
@@ -650,8 +1676,8 @@
         "ru": "Младшая Эдда"
       },
       "author": {
-        "en": "",
-        "ru": ""
+        "en": "Snorri Sturluson",
+        "ru": "Снорри Стурлусон"
       },
       "text": {
         "en": "Snorri Sturluson’s 13th-century Icelandic handbook for poets, and one of the main sources of Norse myths.",
@@ -661,7 +1687,11 @@
       "visible": "public",
       "tags": [
         "myths"
-      ]
+      ],
+      "year": {
+        "en": "c. 1220",
+        "ru": "ок. 1220"
+      }
     },
     {
       "id": "3711dd4e-988b-4b67-90f4-a5b1fbe34ca7",
@@ -670,8 +1700,8 @@
         "ru": "Илиада"
       },
       "author": {
-        "en": "",
-        "ru": ""
+        "en": "Homer",
+        "ru": "Гомер"
       },
       "text": {
         "en": "Homer’s epic about a few weeks near the end of the Trojan War and the anger of Achilles.",
@@ -681,7 +1711,11 @@
       "visible": "public",
       "tags": [
         "myths"
-      ]
+      ],
+      "year": {
+        "en": "c. 8th century BC",
+        "ru": "ок. VIII в. до н. э."
+      }
     },
     {
       "id": "f4658b15-e3c0-4fbe-bcbe-90ece213612f",
@@ -690,8 +1724,8 @@
         "ru": "Одиссея"
       },
       "author": {
-        "en": "",
-        "ru": ""
+        "en": "Homer",
+        "ru": "Гомер"
       },
       "text": {
         "en": "Homer’s epic about the ten years it takes Odysseus to get home from Troy.",
@@ -701,17 +1735,21 @@
       "visible": "public",
       "tags": [
         "myths"
-      ]
+      ],
+      "year": {
+        "en": "c. 8th–7th century BC",
+        "ru": "ок. VIII–VII вв. до н. э."
+      }
     },
     {
       "id": "d40431b1-bb0c-4dc6-927c-861d7f7cfa99",
       "title": {
         "en": "21 Lessons of The Modern World",
-        "ru": "21 Lessons of The Modern World"
+        "ru": "21 урок для XXI века"
       },
       "author": {
-        "en": "",
-        "ru": ""
+        "en": "Yuval Noah Harari",
+        "ru": "Юваль Ной Харари"
       },
       "text": {
         "en": "Yuval Noah Harari on the questions of today: work, freedom, fake news, religion, education and meaning.",
@@ -721,7 +1759,11 @@
       "visible": "public",
       "tags": [
         "history"
-      ]
+      ],
+      "year": {
+        "en": "2018",
+        "ru": "2018"
+      }
     },
     {
       "id": "e9de5115-50a2-47d4-b49c-4f5d85dcb0a4",
@@ -761,17 +1803,21 @@
       "visible": "public",
       "tags": [
         "spirit"
-      ]
+      ],
+      "year": {
+        "en": "c. 3rd century BC",
+        "ru": "ок. III в. до н. э."
+      }
     },
     {
       "id": "85602f11-5edc-4fce-a51e-b82ce11ccac5",
       "title": {
         "en": "The Grand Design",
-        "ru": "The Grand Design"
+        "ru": "Высший замысел"
       },
       "author": {
-        "en": "",
-        "ru": ""
+        "en": "Stephen Hawking, Leonard Mlodinow",
+        "ru": "Стивен Хокинг, Леонард Млодинов"
       },
       "text": {
         "en": "Stephen Hawking and Leonard Mlodinow on why the universe exists and why its laws are the way they are.",
@@ -781,7 +1827,11 @@
       "visible": "public",
       "tags": [
         "science"
-      ]
+      ],
+      "year": {
+        "en": "2010",
+        "ru": "2010"
+      }
     },
     {
       "id": "7e36ebb3-b452-4536-ab50-8ddf7ee33dad",
@@ -790,8 +1840,8 @@
         "ru": "Говори красиво и уверенно"
       },
       "author": {
-        "en": "",
-        "ru": ""
+        "en": "Evgeniya Shestakova",
+        "ru": "Евгения Шестакова"
       },
       "text": {
         "en": "Evgeniya Shestakova’s practical course in voice and speech, with exercises.",
@@ -801,7 +1851,11 @@
       "visible": "public",
       "tags": [
         "words"
-      ]
+      ],
+      "year": {
+        "en": "2013",
+        "ru": "2013"
+      }
     },
     {
       "id": "330221cf-78de-4d45-838e-b2794cbf0eb8",
@@ -810,8 +1864,8 @@
         "ru": "Правильное питание как минное поле"
       },
       "author": {
-        "en": "",
-        "ru": ""
+        "en": "Irina Brekht",
+        "ru": "Ирина Брехт"
       },
       "text": {
         "en": "Fitness trainer Irina Brekht sorts out food myths and explains calories, protein, fat and carbohydrates.",
@@ -821,7 +1875,11 @@
       "visible": "public",
       "tags": [
         "health"
-      ]
+      ],
+      "year": {
+        "en": "2019",
+        "ru": "2019"
+      }
     },
     {
       "id": "453a0c2b-e20d-4903-9cb5-eb862b289473",
@@ -830,8 +1888,8 @@
         "ru": "Гормоны правят миром"
       },
       "author": {
-        "en": "",
-        "ru": ""
+        "en": "Andrey Kamensky, Maria Maslova, Anastasia Graf",
+        "ru": "Андрей Каменский, Мария Маслова, Анастасия Граф"
       },
       "text": {
         "en": "Popular endocrinology by three Moscow State University physiologists: what hormones are and what they do in the body.",
@@ -842,7 +1900,11 @@
       "tags": [
         "health",
         "science"
-      ]
+      ],
+      "year": {
+        "en": "2010",
+        "ru": "2010"
+      }
     },
     {
       "id": "64bfaf73-fb03-423d-945d-44c7fa592908",
@@ -851,8 +1913,8 @@
         "ru": "Фольклор в ветхом завете"
       },
       "author": {
-        "en": "",
-        "ru": ""
+        "en": "James George Frazer",
+        "ru": "Джеймс Джордж Фрэзер"
       },
       "text": {
         "en": "Anthropologist James Frazer compares Old Testament stories and customs with myths and rituals of peoples around the world.",
@@ -863,7 +1925,11 @@
       "tags": [
         "myths",
         "spirit"
-      ]
+      ],
+      "year": {
+        "en": "1918",
+        "ru": "1918"
+      }
     },
     {
       "id": "21914da1-6cac-4274-bdeb-5d9e1328be1b",
@@ -892,8 +1958,8 @@
         "ru": "Погребённый великан"
       },
       "author": {
-        "en": "",
-        "ru": ""
+        "en": "Kazuo Ishiguro",
+        "ru": "Кадзуо Исигуро"
       },
       "text": {
         "en": "A novel by Kazuo Ishiguro. In a Britain after King Arthur, where a mist takes away memories, an elderly couple sets out to find their son.",
@@ -903,7 +1969,11 @@
       "visible": "public",
       "tags": [
         "fiction"
-      ]
+      ],
+      "year": {
+        "en": "2015",
+        "ru": "2015"
+      }
     },
     {
       "id": "0d4c2564-2bb6-4cb4-9449-32c53ae1efe3",
@@ -912,8 +1982,8 @@
         "ru": "6 прогулок в литературных лесах"
       },
       "author": {
-        "en": "",
-        "ru": ""
+        "en": "Umberto Eco",
+        "ru": "Умберто Эко"
       },
       "text": {
         "en": "Six lectures by Umberto Eco on how stories work and what a reader does inside them.",
@@ -923,7 +1993,11 @@
       "visible": "public",
       "tags": [
         "words"
-      ]
+      ],
+      "year": {
+        "en": "1994",
+        "ru": "1994"
+      }
     },
     {
       "id": "da3c7930-9c45-4a89-94ea-def209cd1d15",
@@ -932,8 +2006,8 @@
         "ru": "Имя Розы"
       },
       "author": {
-        "en": "",
-        "ru": ""
+        "en": "Umberto Eco",
+        "ru": "Умберто Эко"
       },
       "text": {
         "en": "Umberto Eco’s novel: in 1327 the monk William of Baskerville investigates deaths in an abbey with a secret library.",
@@ -943,7 +2017,11 @@
       "visible": "public",
       "tags": [
         "fiction"
-      ]
+      ],
+      "year": {
+        "en": "1980",
+        "ru": "1980"
+      }
     },
     {
       "id": "75662705-aba5-42c8-9df5-b2aefe70957f",
@@ -952,8 +2030,8 @@
         "ru": "Мастер и Маргарита"
       },
       "author": {
-        "en": "",
-        "ru": ""
+        "en": "Mikhail Bulgakov",
+        "ru": "Михаил Булгаков"
       },
       "text": {
         "en": "Mikhail Bulgakov’s novel: the devil visits Moscow of the 1930s, while a writer and the woman who loves him are bound to a book about Pontius Pilate.",
@@ -963,7 +2041,11 @@
       "visible": "public",
       "tags": [
         "fiction"
-      ]
+      ],
+      "year": {
+        "en": "1966",
+        "ru": "1966"
+      }
     },
     {
       "id": "00b9a991-4cd9-471d-b4c2-21b606817d44",
@@ -972,8 +2054,8 @@
         "ru": "Сто лет одиночества"
       },
       "author": {
-        "en": "",
-        "ru": ""
+        "en": "Gabriel García Márquez",
+        "ru": "Габриэль Гарсиа Маркес"
       },
       "text": {
         "en": "Gabriel García Márquez’s novel about seven generations of the Buendía family in the town of Macondo, where miracles are part of everyday life.",
@@ -983,7 +2065,11 @@
       "visible": "public",
       "tags": [
         "fiction"
-      ]
+      ],
+      "year": {
+        "en": "1967",
+        "ru": "1967"
+      }
     },
     {
       "id": "e99d6be8-5c83-43ac-af42-2acfc07aa4ab",
@@ -992,8 +2078,8 @@
         "ru": "Несерьёзная педагогика"
       },
       "author": {
-        "en": "",
-        "ru": ""
+        "en": "Janusz Korczak",
+        "ru": "Януш Корчак"
       },
       "text": {
         "en": "Radio talks that Janusz Korczak gave in the 1930s as the Old Doctor, about children and how to be with them.",
@@ -1003,7 +2089,11 @@
       "visible": "public",
       "tags": [
         "psychology"
-      ]
+      ],
+      "year": {
+        "en": "1939",
+        "ru": "1939"
+      }
     },
     {
       "id": "2f7075f2-cb0a-4b45-8fff-140b3b25c7c4",
@@ -1012,8 +2102,8 @@
         "ru": "Будда, мозг и нейрофизиология счастья"
       },
       "author": {
-        "en": "",
-        "ru": ""
+        "en": "Yongey Mingyur Rinpoche",
+        "ru": "Йонге Мингьюр Ринпоче"
       },
       "text": {
         "en": "Tibetan teacher Yongey Mingyur Rinpoche explains meditation through both Buddhism and brain research, with simple practices.",
@@ -1025,7 +2115,11 @@
         "psychology",
         "spirit",
         "science"
-      ]
+      ],
+      "year": {
+        "en": "2007",
+        "ru": "2007"
+      }
     },
     {
       "id": "ea73788d-0dbc-4289-acd0-2a2a74ce6436",
@@ -1055,8 +2149,8 @@
         "ru": "Фрэнни и Зуи"
       },
       "author": {
-        "en": "",
-        "ru": ""
+        "en": "J. D. Salinger",
+        "ru": "Дж. Д. Сэлинджер"
       },
       "text": {
         "en": "J. D. Salinger’s story of a brother and a sister from the Glass family, about a crisis of faith and a long talk that helps.",
@@ -1066,7 +2160,11 @@
       "visible": "public",
       "tags": [
         "fiction"
-      ]
+      ],
+      "year": {
+        "en": "1961",
+        "ru": "1961"
+      }
     },
     {
       "id": "a680112a-baed-4866-9312-df7d1e10193e",
@@ -1075,8 +2173,8 @@
         "ru": "Гарри Поттер и методы рационального мышления"
       },
       "author": {
-        "en": "",
-        "ru": ""
+        "en": "Eliezer Yudkowsky",
+        "ru": "Элиезер Юдковский"
       },
       "text": {
         "en": "Fan fiction by Eliezer Yudkowsky in which Harry was raised by a scientist and studies magic with the scientific method.",
@@ -1086,7 +2184,11 @@
       "visible": "public",
       "tags": [
         "fiction"
-      ]
+      ],
+      "year": {
+        "en": "2010–2015",
+        "ru": "2010–2015"
+      }
     },
     {
       "id": "1366d972-7902-4ffb-9505-fd97e0accee5",
@@ -1095,8 +2197,8 @@
         "ru": "101 дзэнская история"
       },
       "author": {
-        "en": "",
-        "ru": ""
+        "en": "Nyogen Senzaki, Paul Reps",
+        "ru": "Нёгэн Сэндзаки, Пол Репс"
       },
       "text": {
         "en": "Short stories about Chinese and Japanese Zen teachers, collected by Nyogen Senzaki and Paul Reps.",
@@ -1106,7 +2208,11 @@
       "visible": "public",
       "tags": [
         "spirit"
-      ]
+      ],
+      "year": {
+        "en": "1919",
+        "ru": "1919"
+      }
     },
     {
       "id": "c0699016-5275-4740-a09d-6a1b1295abd3",
@@ -1115,8 +2221,8 @@
         "ru": "Мечтают ли андроиды об электроовцах"
       },
       "author": {
-        "en": "",
-        "ru": ""
+        "en": "Philip K. Dick",
+        "ru": "Филип К. Дик"
       },
       "text": {
         "en": "Philip K. Dick’s novel about a hunter of runaway androids and about what makes someone human. The film Blade Runner is based on it.",
@@ -1126,7 +2232,11 @@
       "visible": "public",
       "tags": [
         "fiction"
-      ]
+      ],
+      "year": {
+        "en": "1968",
+        "ru": "1968"
+      }
     },
     {
       "id": "480ef8b4-20d7-4138-a43f-ea553694498e",
@@ -1135,8 +2245,8 @@
         "ru": "Сиддхартха"
       },
       "author": {
-        "en": "",
-        "ru": ""
+        "en": "Hermann Hesse",
+        "ru": "Герман Гессе"
       },
       "text": {
         "en": "Hermann Hesse’s short novel about a young man in ancient India who leaves home to find his own way to wisdom.",
@@ -1147,7 +2257,11 @@
       "tags": [
         "fiction",
         "spirit"
-      ]
+      ],
+      "year": {
+        "en": "1922",
+        "ru": "1922"
+      }
     },
     {
       "id": "2195a712-08f6-4d8a-81de-b3b9b3b14cc5",
@@ -1156,8 +2270,8 @@
         "ru": "Путешествие в Элевсин"
       },
       "author": {
-        "en": "",
-        "ru": ""
+        "en": "Victor Pelevin",
+        "ru": "Виктор Пелевин"
       },
       "text": {
         "en": "Victor Pelevin’s 2023 novel set in a simulated ancient Rome, whose emperor is a literary algorithm. It continues the world of “Transhumanism Inc.” and “KGBT+”.",
@@ -1167,7 +2281,11 @@
       "visible": "public",
       "tags": [
         "fiction"
-      ]
+      ],
+      "year": {
+        "en": "2023",
+        "ru": "2023"
+      }
     },
     {
       "id": "7d8a7ad2-506a-44a4-a20f-b86e97d2d753",
@@ -1176,8 +2294,8 @@
         "ru": "Лисьи броды"
       },
       "author": {
-        "en": "",
-        "ru": ""
+        "en": "Anna Starobinets",
+        "ru": "Анна Старобинец"
       },
       "text": {
         "en": "Anna Starobinets’s adventure novel with a touch of the supernatural: 1945, a village on the Manchurian border, an escaped prisoner who has lost his memory, and fox spirits.",
@@ -1187,7 +2305,11 @@
       "visible": "public",
       "tags": [
         "fiction"
-      ]
+      ],
+      "year": {
+        "en": "2022",
+        "ru": "2022"
+      }
     },
     {
       "id": "018c294b-d883-4c95-8e5f-9f06d9bf8cc2",
@@ -1213,8 +2335,8 @@
         "ru": "Вторая жизнь Уве"
       },
       "author": {
-        "en": "",
-        "ru": ""
+        "en": "Fredrik Backman",
+        "ru": "Фредрик Бакман"
       },
       "text": {
         "en": "Fredrik Backman’s novel about a grumpy widower whose plans are upset by his new neighbours.",
@@ -1224,7 +2346,11 @@
       "visible": "public",
       "tags": [
         "fiction"
-      ]
+      ],
+      "year": {
+        "en": "2012",
+        "ru": "2012"
+      }
     },
     {
       "id": "22dbbfbe-83b8-4025-b123-f8fd28771850",
@@ -1244,7 +2370,11 @@
       "visible": "public",
       "tags": [
         "myths"
-      ]
+      ],
+      "year": {
+        "en": "c. 2100–1200 BC",
+        "ru": "ок. 2100–1200 до н. э."
+      }
     },
     {
       "id": "50c63dd8-55c6-4fe0-9807-aa2df9d4d0f7",
@@ -1253,8 +2383,8 @@
         "ru": "Вглядываясь в солнце"
       },
       "author": {
-        "en": "",
-        "ru": ""
+        "en": "Irvin D. Yalom",
+        "ru": "Ирвин Ялом"
       },
       "text": {
         "en": "Psychotherapist Irvin Yalom on the fear of death and how facing it can make life fuller.",
@@ -1264,7 +2394,11 @@
       "visible": "public",
       "tags": [
         "psychology"
-      ]
+      ],
+      "year": {
+        "en": "2008",
+        "ru": "2008"
+      }
     },
     {
       "id": "db5fd0f8-9980-40e0-a922-90711ec4f218",
@@ -1273,8 +2407,8 @@
         "ru": "TED talks: слова меняют мир"
       },
       "author": {
-        "en": "",
-        "ru": ""
+        "en": "Chris Anderson",
+        "ru": "Крис Андерсон"
       },
       "text": {
         "en": "Chris Anderson, the head of TED, on how to prepare a talk and share an idea with an audience.",
@@ -1284,7 +2418,11 @@
       "visible": "public",
       "tags": [
         "words"
-      ]
+      ],
+      "year": {
+        "en": "2016",
+        "ru": "2016"
+      }
     },
     {
       "id": "fe049d33-48f2-40e1-abb1-8402b29d68fe",
@@ -1293,8 +2431,8 @@
         "ru": "Очаровательный кишечник"
       },
       "author": {
-        "en": "",
-        "ru": ""
+        "en": "Giulia Enders",
+        "ru": "Джулия Эндерс"
       },
       "text": {
         "en": "Giulia Enders explains with humour how digestion works and how the gut affects health and mood.",
@@ -1305,7 +2443,11 @@
       "tags": [
         "health",
         "science"
-      ]
+      ],
+      "year": {
+        "en": "2014",
+        "ru": "2014"
+      }
     },
     {
       "id": "2a657e0f-b24a-4e07-a31d-3191af38b9ce",
@@ -1314,8 +2456,8 @@
         "ru": "Маленький принц"
       },
       "author": {
-        "en": "",
-        "ru": ""
+        "en": "Antoine de Saint-Exupéry",
+        "ru": "Антуан де Сент-Экзюпери"
       },
       "text": {
         "en": "Antoine de Saint-Exupéry’s tale of a pilot in the desert and a boy from a tiny planet, about friendship, love and responsibility.",
@@ -1325,7 +2467,11 @@
       "visible": "public",
       "tags": [
         "fiction"
-      ]
+      ],
+      "year": {
+        "en": "1943",
+        "ru": "1943"
+      }
     },
     {
       "id": "983b1aa4-190a-474e-b281-5ec67dc5e5d8",
