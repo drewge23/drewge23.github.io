@@ -5,6 +5,8 @@ import type { L } from '../../core/i18n'
 export const GROUPS: { id: Group; label: L; color: string }[] = [
   { id: 'chess', label: { en: 'Chess', ru: 'Шахматы' }, color: 'var(--purple)' },
   { id: 'math', label: { en: 'Math', ru: 'Математика' }, color: 'var(--yellow)' },
+  { id: 'languages', label: { en: 'Languages', ru: 'Языки' }, color: 'var(--mint)' },
+  { id: 'code', label: { en: 'Code', ru: 'Код' }, color: 'var(--orange)' },
   { id: 'books', label: { en: 'Books', ru: 'Книги' }, color: 'var(--pink)' },
 ]
 /** Where an exercise lives. */

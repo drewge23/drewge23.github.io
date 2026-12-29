@@ -52,7 +52,7 @@ export default function Terminal({ close }: { close: () => void }) {
       case 'contact': return list(shown.contacts.map((c) => <a href={c.url!} target="_blank" rel="noreferrer">{c.label}</a>))
       case 'play': return list([
         t({ en: 'home: badminton', ru: 'home: бадминтон', he: 'home: בדמינטון', fr: 'home: badminton' }),
-        t({ en: 'exercises: mate in two and three, hold the board, famous algebra', ru: 'exercises: мат в два и в три хода, удержи доску, знаменитая алгебра', he: 'exercises: מט בשניים ובשלושה, להחזיק את הלוח, אלגברה מפורסמת', fr: 'exercises: mat en deux et en trois, tenir l’échiquier, algèbre célèbre' }),
+        t({ en: 'exercises: mate in two and three, hold the board, find x, languages, code', ru: 'exercises: мат в два и в три хода, удержи доску, найди икс, языки, код', he: 'exercises: מט בשניים ובשלושה, להחזיק את הלוח, למצוא את x, שפות, קוד', fr: 'exercises: mat en deux et en trois, tenir l’échiquier, trouver x, langues, code' }),
         t({ en: 'poems: words on the fridge', ru: 'poems: слова на холодильнике', he: 'poems: מילים על המקרר', fr: 'poems: des mots sur le frigo' }),
         t({ en: 'about: the globe', ru: 'about: глобус', he: 'about: הגלובוס', fr: 'about: le globe' }),
         t({ en: 'To go there: open exercises', ru: 'Чтобы перейти: open exercises', he: 'כדי להגיע לשם: open exercises', fr: 'Pour y aller : open exercises' }),

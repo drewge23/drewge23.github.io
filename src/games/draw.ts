@@ -55,6 +55,12 @@ export function wrap(pen: Pen, text: string, width: number, lines: number): stri
   })
 }
 
+/** Where the front hand of `person` is. `arm`: 0 = down, 1 = straight ahead, 2 = up. */
+export function hand(x: number, y: number, face: number, arm: number) {
+  const a = Math.PI / 2 - (arm * Math.PI) / 2
+  return { x: x + face * (4 + Math.cos(a) * 13), y: y - 31 + Math.sin(a) * 13 }
+}
+
 /** A small Andrei. (x, y) is the point between the feet; about 58 px tall. */
 export function person(pen: Pen, x: number, y: number, { face = 1, stride = 0, air = false, arm = 0.5 }: { face?: number; stride?: number; air?: boolean; arm?: number } = {}) {
   pen.save()
@@ -67,10 +73,9 @@ export function person(pen: Pen, x: number, y: number, { face = 1, stride = 0, a
   }
   stroke(pen, [-7, -32, -12, -26 + swing * 3, -9, -20], 5)
   cut(pen, '#EADFA8', () => pen.roundRect(-9, -37, 18, 20, 5))
-  // the front arm: 0 = down, 1 = straight ahead, 2 = up
-  const a = Math.PI / 2 - (arm * Math.PI) / 2
-  stroke(pen, [4, -31, 4 + Math.cos(a) * 13, -31 + Math.sin(a) * 13], 7)
-  stroke(pen, [4, -31, 4 + Math.cos(a) * 13, -31 + Math.sin(a) * 13], 3, '#FFD9B8')
+  const palm = hand(0, 0, 1, arm)
+  stroke(pen, [4, -31, palm.x, palm.y], 7)
+  stroke(pen, [4, -31, palm.x, palm.y], 3, '#FFD9B8')
   disc(pen, '#FFD9B8', 1, -46, 10)
   pen.fillStyle = '#2A201C'
   for (const [cx, cy, r] of [[-8, -50, 5], [-7, -44, 4], [-4, -56, 5.5], [2, -58, 5.5], [8, -55, 4.5]]) {

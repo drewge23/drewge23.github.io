@@ -9,7 +9,7 @@ import { TagFilter } from '../../ui/TagFilter'
 import { inUse, nameOf, readTags, TAGS } from './tags'
 
 /** The tag the pile opens on, so that it isn't too much at once. `null` = all of them. */
-const FIRST = 'Self-help'
+const FIRST = 'fiction'
 const COVERS = ['var(--pink)', 'var(--yellow)', 'var(--mint)', 'var(--purple)', 'var(--orange)', 'var(--white)']
 /** Same book, same look, wherever it lies in the pile. */
 const hash = (s: string) => [...s].reduce((n, c) => (n * 31 + c.charCodeAt(0)) >>> 0, 7)

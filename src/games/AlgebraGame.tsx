@@ -9,19 +9,21 @@ const Words = ({ children }: { children: string }) => <>{children.replace(/ ([�
 
 export default function AlgebraGame() {
   const { t } = useI18n()
-  const { award, count } = useProgress()
-  const [at, setAt] = useState(0)
+  const { award, count, did } = useProgress()
+  const solved = (i: number) => did('algebra', PROBLEMS[i].id)
+  /** Goes on from the first one that isn't solved yet. */
+  const [at, setAt] = useState(() => Math.max(0, PROBLEMS.findIndex((_, i) => !solved(i))))
   const [typed, setTyped] = useState('')
   /** What was checked last; typing something new takes the reply away. */
   const [checked, setChecked] = useState<string | null>(null)
-  const p = PROBLEMS[at], value = checked === null ? null : read(checked)
-  const verdict = value === null ? null : check(p, value)
+  const p = PROBLEMS[at], values = checked === null ? [] : read(checked)
+  const verdict = values.length ? check(p, values) : null
 
   const go = (n: number) => { setAt(n); setTyped(''); setChecked(null) }
   const send = () => {
     const v = read(typed)
     setChecked(typed)
-    if (v !== null && check(p, v).right) award('algebra', p.id)
+    if (check(p, v).right) award('algebra', p.id)
   }
   const said = checked === null ? t({ en: `Solved: ${count('algebra')} of ${PROBLEMS.length}`, ru: `Решено: ${count('algebra')} из ${PROBLEMS.length}` })
     : !verdict ? t({ en: 'Write a number, for example 5, 3/4 or 2^6.', ru: 'Напиши число, например 5, 3/4 или 2^6.' })
@@ -31,8 +33,8 @@ export default function AlgebraGame() {
 
   return (
     <div className="box puzzle">
-      <Levels count={PROBLEMS.length} at={at} go={go} />
-      <p className="hint">{t(p.from)}</p>
+      <Levels count={PROBLEMS.length} at={at} go={go} done={solved} />
+      {p.from && <p className="hint">{t(p.from)}</p>}
       <div className="equation" dir="ltr">{p.math.map((m) => <div key={m} dangerouslySetInnerHTML={{ __html: `<math>${m}</math>` }} />)}</div>
       <p>{t(p.ask)}</p>
       <form className="toolbar" onSubmit={(e) => { e.preventDefault(); if (typed.trim()) send() }}>

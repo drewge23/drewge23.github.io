@@ -14,7 +14,13 @@ const Terminal = lazy(() => import('../../games/Terminal'))
 const isDevelopment = (p: Point) => isSkill(p, 'development')
 const isBadminton = (p: Point) => isSkill(p, 'badminton')
 /** And these have games of their own on the exercises tab. */
-const topicOf = (p: Point) => (isSkill(p, 'chess') ? 'chess' : isSkill(p, 'math') ? 'math' : null)
+const topicOf = (p: Point) => (isSkill(p, 'chess') ? 'chess' : isSkill(p, 'math') ? 'math' : isSkill(p, 'languages') ? 'languages' : isSkill(p, 'development') ? 'code' : null)
+const TOPICS = {
+  chess: { en: 'Chess puzzles and games', ru: 'Шахматные задачи и игры', he: 'חידות ומשחקי שחמט', fr: 'Problèmes et jeux d’échecs' },
+  math: { en: 'Algebra problems', ru: 'Задачи по алгебре', he: 'תרגילים באלגברה', fr: 'Problèmes d’algèbre' },
+  languages: { en: 'Language exercises', ru: 'Упражнения по языкам', he: 'תרגילי שפה', fr: 'Exercices de langues' },
+  code: { en: 'Code exercises', ru: 'Упражнения с кодом', he: 'תרגילי קוד', fr: 'Exercices de code' },
+}
 
 /** A line break after a finished sentence becomes a space, so the lines fill the whole width. An empty line still starts a paragraph. */
 const flow = (s: string) => s.replace(/([.!?…,;:)])[ \t]*\n(?!\s*\n)[ \t]*/g, '$1 ')
@@ -67,7 +73,7 @@ export function Points() {
                     {isDevelopment(p) && (terminal
                       ? <Slot><Terminal close={() => setTerminal(false)} /></Slot>
                       : <button className="btn" onClick={() => setTerminal(true)}>{t({ en: 'Open the terminal', ru: 'Открыть терминал', he: 'לפתוח את הטרמינל', fr: 'Ouvrir le terminal' })}</button>)}
-                    {topicOf(p) && <Link className="btn" to={'/exercises#' + topicOf(p)}>{topicOf(p) === 'chess' ? t({ en: 'Chess puzzles and games', ru: 'Шахматные задачи и игры', he: 'חידות ומשחקי שחמט', fr: 'Problèmes et jeux d’échecs' }) : t({ en: 'Algebra problems', ru: 'Задачи по алгебре', he: 'תרגילים באלגברה', fr: 'Problèmes d’algèbre' })}</Link>}
+                    {topicOf(p) && <Link className="btn" to={'/exercises#' + topicOf(p)}>{t(TOPICS[topicOf(p)!])}</Link>}
                     <Controls item={p} name={t(p.name)} put={put} edit={() => open(p)} />
                   </div>
                 )}

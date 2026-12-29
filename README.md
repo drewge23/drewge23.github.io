@@ -67,7 +67,9 @@ the top of `Booking.tsx` and `MyWeek.tsx`; if Google changes its layout, adjust 
 Small games, chess puzzles, a terminal and a sparrow, all in `src/games` (rules in the `.ts` files, what you see in the `.tsx` files, tests in `tools/games.test.ts`, `chess.test.ts`, `algebra.test.ts` and `words.test.ts`). The games load only on their own tab and use no libraries.
 
 - **Mate in two and three:** in “Me” mode press the pencil under the board and paste positions in FEN, one per line, with `| a few words` after it if you like. Each is checked to be a forced mate in two or three. Practice positions (`PRACTICE` in `chess.ts`) fill the list up to ten.
-- **Famous algebra** (`algebra.ts`): five problems with their sources, in MathML. Add one to `PROBLEMS`, with a hint and a solution; `near` holds replies to typical wrong answers. The achievement takes all five.
+- **Find x** (`algebra.ts`): fifteen problems from easy to hard, in MathML. Add one to `PROBLEMS`, with a hint and a solution; `near` holds replies to typical wrong answers.
+- **Fill the gap, False friends** (`languages.ts`) and **What will it print?** (`output.ts`): questions with three answers, the right one written first; they are shuffled on the page (`Choice.tsx`).
+- **Write a function** (`functions.ts`): each task has tests, a hint and a solution. The visitor's code runs in a separate worker of their own browser and is stopped after two seconds.
 - **Sparrow:** comes after 25 seconds without a move (`QUIET` in `Sparrow.tsx`) and leaves when the visitor scrolls or types. `sparrow` in the terminal (Overview, among the skills) calls it at once, or sends it away if it is there. Solved positions and the sparrow's trust are kept in the visitor's browser.
 
 - **404:** an address without a page, or a private tab opened by a visitor, shows `NotFound.tsx` with a ball-and-bar game (`lost.ts`). The ball can be dropped as often as you like. Both texts are editable in “Me” mode.

@@ -12,8 +12,13 @@ import { Crop, useWidth, type Area } from './Crop'
 const WIDE = 1346
 const DAYS = { x: 308, w: 996, y: 148, row: 48, arrows: 126, arrow: 76 }
 const FOOTER_END = 740, FORM = 744
-/** Phones and touch screens: Google's narrow page, where the form opens over the part that is shown anyway. */
-const NARROW = { min: 340, max: 440, top: 215, bottom: 1122, height: 1460 }
+/**
+ * Phones and touch screens: Google's narrow page. Only the days and the times are shown, from under the month
+ * to the last time; `side` hides the thin line around them. The page is laid out so tall that the top of the form
+ * opens right over the times, and the frame then grows down to `form`, its end.
+ * The line with the visitor's time zone takes one row or two, which moves the times by 24: `top` suits both.
+ */
+const NARROW = { min: 340, max: 440, side: 12, top: 740, bottom: 1120, form: 1490, height: 2208 }
 
 type Zone = 'back' | 'next' | 'dates' | 'times'
 
@@ -27,7 +32,21 @@ export function Booking({ url, rows, weeks, narrow }: { url: string; rows: numbe
   const [week, setWeek] = useState(0)
   const [round, setRound] = useState(0)
   const [touched, setTouched] = useState(false)
+  /** Something inside the narrow page was pressed. */
+  const [pressed, setPressed] = useState(false)
   const small = narrow || touched
+
+  // On a touch screen nothing tells whether a time or an arrow was pressed. So after the first touch there is a button
+  // for the whole form, and it comes by itself with the on-screen keyboard, that is, with the first field.
+  useEffect(() => {
+    if (!small || form) return
+    const inside = () => document.activeElement instanceof HTMLIFrameElement && !!box.current?.contains(document.activeElement)
+    const look = setInterval(() => inside() && setPressed(true), 400)
+    const screen = window.visualViewport, full = screen?.height ?? 0
+    const keyboard = () => { if (inside() && full - screen!.height > 120) setForm(true) }
+    screen?.addEventListener('resize', keyboard)
+    return () => { clearInterval(look); screen?.removeEventListener('resize', keyboard) }
+  }, [box, small, form])
 
   useEffect(() => {
     if (small) return
@@ -51,17 +70,22 @@ export function Booking({ url, rows, weeks, narrow }: { url: string; rows: numbe
   }, [box, zone, small])
 
   useEffect(() => {
-    if (!form) return
+    if (!form || small) return
     const at = box.current!.getBoundingClientRect().top
     if (at < 70 || at + FORM > innerHeight) box.current!.scrollIntoView({ block: 'start' })
-  }, [box, form])
+  }, [box, form, small])
+
+  const back = () => {
+    setForm(false); setPressed(false); setZone(null); setWeek(0); setRound(round + 1)
+    document.getElementById('booking')?.scrollIntoView()
+  }
 
   const more = (rows - 6) * DAYS.row
   let w = WIDE, h = 2 * (FOOTER_END + Math.max(0, more) + 4 * DAYS.row + FORM / 2), show: Area
   if (small) {
-    w = Math.max(NARROW.min, Math.min(width, NARROW.max))
-    h = NARROW.height + Math.max(0, more)
-    show = { x: 0, y: NARROW.top, w, h: NARROW.bottom - NARROW.top + more }
+    w = Math.max(NARROW.min, Math.min(width + 2 * NARROW.side, NARROW.max))
+    h = NARROW.height
+    show = { x: NARROW.side, y: NARROW.top, w: w - 2 * NARROW.side, h: (form ? NARROW.form : NARROW.bottom + more) - NARROW.top }
   } else if (form) show = { x: (WIDE - width) / 2, y: (h - FORM) / 2, w: width, h: FORM }
   // Hebrew pages are mirrored, so the side to hide is on the right.
   else show = { x: lang === 'he' ? WIDE - DAYS.x - DAYS.w : DAYS.x, y: DAYS.y, w: DAYS.w, h: DAYS.arrows + 20 + rows * DAYS.row }
@@ -99,9 +123,16 @@ export function Booking({ url, rows, weeks, narrow }: { url: string; rows: numbe
         </Crop>
       )}
       {form && !small && (
-        <button className="btn frame-back" onClick={() => { setForm(false); setZone(null); setWeek(0); setRound(round + 1); document.getElementById('booking')?.scrollIntoView() }}>
+        <button className="btn frame-back" onClick={back}>
           <span className="arrow">←</span> {t({ en: 'Back', ru: 'Назад', he: 'חזרה', fr: 'Retour' })}
         </button>
+      )}
+      {small && (form || pressed) && (
+        <div className="whole-form">
+          {form
+            ? <button className="btn" onClick={back}><span className="arrow">←</span> {t({ en: 'Back to the times', ru: 'Назад к выбору времени', he: 'חזרה לבחירת שעה', fr: 'Retour aux horaires' })}</button>
+            : <><span>{t({ en: 'Picked a time?', ru: 'Время выбрано?', he: 'בחרתם שעה?', fr: 'Horaire choisi ?' })}</span> <button className="btn save" onClick={() => setForm(true)}>{t({ en: 'Show the whole form', ru: 'Показать всю форму', he: 'להציג את כל הטופס', fr: 'Voir tout le formulaire' })}</button></>}
+        </div>
       )}
     </div>
   )

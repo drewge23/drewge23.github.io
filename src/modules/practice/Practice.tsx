@@ -15,9 +15,14 @@ const Mate = lazy(() => import('../../games/MateGame'))
 const Defense = lazy(() => import('../../games/DefenseGame'))
 const Algebra = lazy(() => import('../../games/AlgebraGame'))
 
-type Game = 'mate' | 'defense' | 'algebra'
-const GAMES: Partial<Record<Group, Game[]>> = { chess: ['defense', 'mate'], math: ['algebra'] }
-const PLAY: Record<Game, ReactNode> = { mate: <Mate />, defense: <Defense />, algebra: <Algebra /> }
+const Gaps = lazy(() => import('../../games/LanguageGames').then((m) => ({ default: m.Gaps })))
+const Friends = lazy(() => import('../../games/LanguageGames').then((m) => ({ default: m.Friends })))
+const Output = lazy(() => import('../../games/OutputGame'))
+const Functions = lazy(() => import('../../games/FunctionsGame'))
+
+type Game = 'mate' | 'defense' | 'algebra' | 'gaps' | 'friends' | 'output' | 'functions'
+const GAMES: Partial<Record<Group, Game[]>> = { chess: ['defense', 'mate'], math: ['algebra'], languages: ['gaps', 'friends'], code: ['output', 'functions'] }
+const PLAY: Record<Game, ReactNode> = { mate: <Mate />, defense: <Defense />, algebra: <Algebra />, gaps: <Gaps />, friends: <Friends />, output: <Output />, functions: <Functions /> }
 
 /** Choose a tag, see what is under it. One group at a time. */
 export function Practice() {

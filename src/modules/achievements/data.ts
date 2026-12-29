@@ -3,7 +3,7 @@ import { flagsIn } from '../../games/earth.ts'
 import type { Content } from '../../core/content'
 import { isSkill } from '../skills/play'
 
-type Id = 'first' | 'three' | 'session' | 'subscribe' | 'group' | 'book' | 'shapes' | 'stack' | 'rally' | 'globe' | 'defense' | 'poem' | 'mate' | 'math' | 'feed' | 'coffee'
+type Id = 'first' | 'three' | 'session' | 'subscribe' | 'group' | 'book' | 'shapes' | 'stack' | 'rally' | 'globe' | 'defense' | 'poem' | 'mate' | 'math' | 'languages' | 'code' | 'feed' | 'coffee'
 export type Achievement = {
   id: Id
   name: TextId
@@ -37,7 +37,9 @@ export const ACHIEVEMENTS: Achievement[] = [
   make('defense', 'defense', 1, () => true),
   make('poem', 'poem', 1, () => true),
   make('mate', 'mate', 3, () => true),
-  make('math', 'algebra', 5, () => true),
+  make('math', 'algebra', 10, () => true),
+  make('languages', 'language', 20, () => true),
+  make('code', 'code', 10, () => true),
   make('feed', 'feed', 5, () => true),
   make('coffee', 'coffee', 1, (c) => c.skills.some((p) => isSkill(p, 'development'))),
 ]

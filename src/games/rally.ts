@@ -1,7 +1,9 @@
-import { cut, disc, INK, MINT, ORANGE, PAPER, person, rect, serif, stroke, WHITE, YELLOW } from './draw.ts'
+import { cut, disc, hand, INK, MINT, ORANGE, PAPER, person, rect, serif, stroke, WHITE, YELLOW } from './draw.ts'
 
 /** Badminton from the side: the visitor is on the left, Andrei on the right, and he never misses. */
 const FLOOR = 34, NET = 84, REACH = 38
+/** From Andrei's feet to the middle of his racket. */
+const AHEAD = 37, HIGH = 62
 type Spot = { x: number; y: number }
 
 export function rally(w: number, h: number, random = Math.random) {
@@ -10,7 +12,7 @@ export function rally(w: number, h: number, random = Math.random) {
   const racket = { x: w * 0.22, y: h * 0.5 }
   const keys = new Set<string>()
   const he = { x: w * 0.8, goal: w * 0.8, swing: 0 }
-  let from: Spot = { x: he.x - 14, y: floor - 60 }, to: Spot = { x: w * 0.25, y: floor }
+  let from: Spot = { x: he.x - AHEAD, y: floor - HIGH }, to: Spot = { x: w * 0.25, y: floor }
   let peak = 0, time = 0, long = 1, mine = true, swing = 0
   const g = { hits: 0, over: false, racket, get shuttle() { return at(time / long) }, step, draw, press, point }
 
@@ -29,9 +31,9 @@ export function rally(w: number, h: number, random = Math.random) {
     const u = 1 - (1 - (net - a.x) / (b.x - a.x)) ** (2 / 3)
     const straight = a.y + (b.y - a.y) * u
     peak = Math.max(between(70, 120), (straight - (floor - NET - 16)) / (4 * u * (1 - u)))
-    if (!tome) he.goal = b.x + 14
+    if (!tome) he.goal = b.x + AHEAD
   }
-  const serve = () => fly({ x: he.x - 14, y: floor - 60 }, { x: between(50, net - 60), y: floor }, true)
+  const serve = () => fly({ x: he.x - AHEAD, y: floor - HIGH }, { x: between(50, net - 60), y: floor }, true)
   serve()
 
   function step(dt: number) {
@@ -51,7 +53,7 @@ export function rally(w: number, h: number, random = Math.random) {
       if (s.u > 0.4 && s.x < net - 6 && Math.hypot(s.x - racket.x, s.y - racket.y) < REACH) {
         g.hits++
         swing = 1
-        fly({ x: s.x, y: s.y }, { x: between(net + 54, w - 44), y: floor - 62 }, false)
+        fly({ x: s.x, y: s.y }, { x: between(net + 34, w - 64), y: floor - HIGH }, false)
       } else if (s.u >= 1) g.over = true
     } else if (s.u >= 1) {
       he.swing = 1
@@ -84,8 +86,12 @@ export function rally(w: number, h: number, random = Math.random) {
     stroke(pen, [net, floor, net, floor - NET], 4)
     rect(pen, WHITE, net - 7, floor - NET - 3, 14, 7)
 
-    person(pen, he.x, floor + 3, { face: -1, stride: he.x / 9, arm: 1.2 + he.swing * 0.7 })
-    bat(pen, he.x - 20, floor - 48 - he.swing * 14, -0.6 - he.swing, 0.62, ORANGE)
+    const arm = 1.2 + he.swing * 0.7, turned = -0.6 - he.swing * 0.7, size = 0.62
+    person(pen, he.x, floor + 3, { face: -1, stride: he.x / 9, arm })
+    // the hand holds the handle, and the strings are where that puts them
+    const palm = hand(he.x, floor + 3, -1, arm), far = GRIP * size
+    bat(pen, palm.x + Math.sin(turned) * far, palm.y - Math.cos(turned) * far, turned, size, ORANGE)
+    disc(pen, '#FFD9B8', palm.x, palm.y, 3.2)
     const s = at(Math.min(1, time / long)), next = at(Math.min(1, time / long + 0.02))
     const turn = Math.atan2(next.y - s.y, next.x - s.x)
     pen.save()
@@ -100,6 +106,8 @@ export function rally(w: number, h: number, random = Math.random) {
   return g
 }
 
+/** From the middle of the strings to the middle of the handle. */
+const GRIP = 59
 /** (x, y) is the middle of the strings. */
 function bat(pen: CanvasRenderingContext2D, x: number, y: number, turn: number, size: number, color: string) {
   pen.save()

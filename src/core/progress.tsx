@@ -11,6 +11,7 @@ export type Toast = { key: number; text?: L; medal?: TextId; undo?: () => void }
 type Progress = {
   /** How many different things of one kind this visitor has done. */
   count: (kind: string) => number
+  did: (kind: string, step: string) => boolean
   award: (kind: string, step?: string, undo?: boolean) => void
   reset: () => void
   toast: Toast | null
@@ -61,7 +62,7 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
   }, [say, set])
 
   const value = useMemo<Progress>(
-    () => ({ count: (kind) => countIn(done, kind), award, reset, toast, say, dismiss }),
+    () => ({ count: (kind) => countIn(done, kind), did: (kind, step) => done.includes(`${kind}:${step}`), award, reset, toast, say, dismiss }),
     [done, toast, award, reset, say, dismiss],
   )
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>

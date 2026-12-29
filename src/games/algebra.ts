@@ -1,9 +1,10 @@
 import type { L } from '../core/i18n'
 
-/** Famous algebra problems. In the words, `^{…}` is an exponent. */
+/** Algebra from a warm-up to an olympiad, many of them famous. In the words, `^{…}` is an exponent. */
 export type Problem = {
   id: string
-  from: L
+  /** Where a famous one comes from. */
+  from?: L
   /** One line of MathML each. */
   math: string[]
   ask: L
@@ -20,9 +21,100 @@ const sup = (a: string, b: string) => `<msup>${a}${b}</msup>`
 const root = (...x: string[]) => `<msqrt>${x.join('')}</msqrt>`
 const x = i('x'), y = i('y'), x2 = sup(x, n(2)), plus = o('+'), minus = o('−'), is = o('=')
 const inner = root(n(2), x, minus, n(1))
+const over = (a: string, b: string) => `<mfrac>${a}${b}</mfrac>`, part = (k: number) => over(x, n(k))
 const pair = (sign: string) => sup(row(o('('), n(5), sign, n(2), root(n(6)), o(')')), row(x2, minus, n(3)))
 
 export const PROBLEMS: Problem[] = [
+  {
+    id: 'plus',
+    math: [x + plus + n(7) + is + n(12)],
+    ask: { en: 'Find x.', ru: 'Найди x.' },
+    answer: 5,
+    hint: { en: 'What do you have to add to 7 to get 12?', ru: 'Сколько нужно прибавить к 7, чтобы получить 12?' },
+    solution: { en: 'Take 7 away from both sides: x = 12 − 7 = 5.', ru: 'Вычти 7 из обеих частей: x = 12 − 7 = 5.' },
+  },
+  {
+    id: 'two-steps',
+    math: [n(3) + x + minus + n(4) + is + n(17)],
+    ask: { en: 'Find x.', ru: 'Найди x.' },
+    answer: 7,
+    hint: { en: 'First get rid of the 4, then of the 3.', ru: 'Сначала избавься от 4, потом от 3.' },
+    solution: { en: 'Add 4 to both sides: 3x = 21. Divide by 3: x = 7.', ru: 'Прибавь 4 к обеим частям: 3x = 21. Раздели на 3: x = 7.' },
+  },
+  {
+    id: 'both-sides',
+    math: [n(7) + x + minus + n(5) + is + n(3) + x + plus + n(19)],
+    ask: { en: 'Find x.', ru: 'Найди x.' },
+    answer: 6,
+    hint: { en: 'Gather everything with x on one side and the numbers on the other.', ru: 'Собери всё с x с одной стороны, а числа с другой.' },
+    solution: { en: 'Take 3x away and add 5: 4x = 24, so x = 6.', ru: 'Вычти 3x и прибавь 5: 4x = 24, значит, x = 6.' },
+  },
+  {
+    id: 'rhind',
+    from: { en: 'The Rhind papyrus, Egypt, about 1550 BC', ru: 'Папирус Ринда, Египет, около 1550 года до н. э.' },
+    math: [x + plus + part(7) + is + n(19)],
+    ask: { en: 'A quantity and its seventh make 19 together. What is the quantity? A fraction is fine.', ru: 'Количество и его седьмая часть вместе дают 19. Чему равно количество? Можно дробью.' },
+    answer: 133 / 8,
+    hint: { en: 'Together it is eight sevenths of x.', ru: 'Вместе это восемь седьмых от x.' },
+    solution: { en: '8x/7 = 19, so x = 19 · 7/8 = 133/8 = 16.625. The Egyptian scribe wrote it as 16 + 1/2 + 1/8.', ru: '8x/7 = 19, поэтому x = 19 · 7/8 = 133/8 = 16,625. Египетский писец записал это как 16 + 1/2 + 1/8.' },
+  },
+  {
+    id: 'diophantus',
+    from: { en: 'The riddle of Diophantus’ age, Greek Anthology', ru: 'Загадка о возрасте Диофанта, Греческая антология' },
+    math: [part(6) + plus + part(12) + plus + part(7) + plus + n(5) + plus + part(2) + plus + n(4) + is + x],
+    ask: { en: 'A sixth of his life he was a boy, after a twelfth more he grew a beard, after a seventh he married, and five years later he had a son. The son lived half as long as his father, who died four years after him. How long did Diophantus live?', ru: 'Шестую часть жизни он был ребёнком, ещё через двенадцатую у него выросла борода, ещё через седьмую он женился, а через пять лет родился сын. Сын прожил вдвое меньше отца, и отец пережил его на четыре года. Сколько лет прожил Диофант?' },
+    answer: 84,
+    hint: { en: 'Bring the fractions to 84ths.', ru: 'Приведи дроби к знаменателю 84.' },
+    solution: { en: 'The fractions add up to 14/84 + 7/84 + 12/84 + 42/84 = 75/84. The other 9/84 of his life are 5 + 4 = 9 years, so he lived 84 years.', ru: 'Дроби в сумме дают 14/84 + 7/84 + 12/84 + 42/84 = 75/84. Остальные 9/84 жизни это 5 + 4 = 9 лет, значит, прожил он 84 года.' },
+  },
+  {
+    id: 'sunzi',
+    from: { en: 'Pheasants and rabbits, “Sunzi Suanjing”, China, about 1,600 years ago', ru: 'Фазаны и кролики, «Сунь-цзы суаньцзин», Китай, около 1600 лет назад' },
+    math: [x + plus + y + is + n(35), n(2) + x + plus + n(4) + y + is + n(94)],
+    ask: { en: 'Pheasants and rabbits sit in one cage: 35 heads and 94 legs. How many rabbits are there?', ru: 'В одной клетке сидят фазаны и кролики: 35 голов и 94 ноги. Сколько там кроликов?' },
+    answer: 12,
+    near: [{ at: [23], say: { en: 'That is the number of pheasants.', ru: 'Столько там фазанов.' } }],
+    hint: { en: 'What if every rabbit lifted two of its paws?', ru: 'А если бы каждый кролик поднял две лапы?' },
+    solution: { en: 'Then there would be 35 · 2 = 70 legs on the floor. The other 94 − 70 = 24 are lifted paws, two for each rabbit: 12 rabbits.', ru: 'Тогда на полу осталось бы 35 · 2 = 70 ног. Остальные 94 − 70 = 24 это поднятые лапы, по две на кролика: 12 кроликов.' },
+  },
+  {
+    id: 'quadratic',
+    math: [x2 + minus + n(5) + x + plus + n(6) + is + n(0)],
+    ask: { en: 'There are two solutions. What is the larger one?', ru: 'Корней два. Какой больше?' },
+    answer: 3,
+    near: [{ at: [2], say: { en: 'That is a solution, but there is a larger one.', ru: 'Это корень, но есть и побольше.' } }],
+    hint: { en: 'Which two numbers add up to 5 and multiply to 6?', ru: 'Какие два числа в сумме дают 5, а в произведении 6?' },
+    solution: { en: 'They are 2 and 3, so it is (x − 2)(x − 3) = 0, and x is 2 or 3.', ru: 'Это 2 и 3, поэтому (x − 2)(x − 3) = 0, и x равен 2 или 3.' },
+  },
+  {
+    id: 'khwarizmi',
+    from: { en: 'Al-Khwarizmi, the book that gave algebra its name, about 820', ru: 'Аль-Хорезми, книга, давшая имя алгебре, около 820 года' },
+    math: [x2 + plus + n(10) + x + is + n(39)],
+    ask: { en: 'Find the positive solution. He didn’t believe in the other one.', ru: 'Найди положительный корень. Другой он не признавал.' },
+    answer: 3,
+    near: [{ at: [-13], say: { en: 'That is the solution he left out. What is the positive one?', ru: 'Это тот самый корень, о котором он умолчал. А положительный?' } }],
+    hint: { en: 'Add 25 to both sides, and the left one becomes a perfect square.', ru: 'Прибавь к обеим частям 25, и слева получится полный квадрат.' },
+    solution: { en: 'x^{2} + 10x + 25 = 64 is (x + 5)^{2} = 64, so x + 5 = 8 and x = 3. He did the same by adding corners to a real square.', ru: 'x^{2} + 10x + 25 = 64 это (x + 5)^{2} = 64, поэтому x + 5 = 8 и x = 3. Он делал то же самое, пририсовывая уголки к настоящему квадрату.' },
+  },
+  {
+    id: 'powers',
+    math: [sup(n(4), x) + is + n(32)],
+    ask: { en: 'Find x.', ru: 'Найди x.' },
+    answer: 2.5,
+    near: [{ at: [8], say: { en: '4 times 8 is 32, but here x is an exponent.', ru: '4 умножить на 8 будет 32, но здесь x это показатель степени.' } }],
+    hint: { en: 'Both 4 and 32 are powers of 2.', ru: 'И 4, и 32 это степени двойки.' },
+    solution: { en: '4 = 2^{2} and 32 = 2^{5}, so 2^{2x} = 2^{5}, 2x = 5 and x = 5/2.', ru: '4 = 2^{2}, а 32 = 2^{5}, поэтому 2^{2x} = 2^{5}, 2x = 5 и x = 5/2.' },
+  },
+  {
+    id: 'bees',
+    from: { en: 'Bhaskara, “Lilavati”, India, 1150', ru: 'Бхаскара, «Лилавати», Индия, 1150' },
+    math: [root(part(2)) + plus + over(row(n(8), x), n(9)) + plus + n(2) + is + x],
+    ask: { en: 'The square root of half a swarm of bees flew to the jasmine, eight ninths stayed behind, and two were left at a lotus. How many bees are there?', ru: 'Корень из половины пчелиного роя улетел к жасмину, восемь девятых остались на месте, и ещё две пчелы у лотоса. Сколько всего пчёл?' },
+    answer: 72,
+    near: [{ at: [4.5], say: { en: 'Half a bee? Check it in the first equation.', ru: 'Полпчелы? Проверь в самом уравнении.' } }],
+    hint: { en: 'Half of the swarm is a square. Try x = 2y^{2}.', ru: 'Половина роя это квадрат. Попробуй x = 2y^{2}.' },
+    solution: { en: 'With x = 2y^{2} it is y + 16y^{2}/9 + 2 = 2y^{2}, or 2y^{2} − 9y − 18 = 0. Then y = 6 (the other one is negative), and x = 2 · 36 = 72: 6 + 64 + 2.', ru: 'Если x = 2y^{2}, то y + 16y^{2}/9 + 2 = 2y^{2}, то есть 2y^{2} − 9y − 18 = 0. Тогда y = 6 (второй корень отрицательный), и x = 2 · 36 = 72: 6 + 64 + 2.' },
+  },
   {
     id: 'sat',
     from: { en: 'An official SAT practice test, USA', ru: 'Официальный пробный SAT, США' },
@@ -73,18 +165,23 @@ export const PROBLEMS: Problem[] = [
   },
 ]
 
-/** "x = 3/2", "1,5", "2^12", "√2", "4,096" → a number; anything else → null. */
-export function read(typed: string): number | null {
+/** "x = 3/2", "1,5", "2^12", "√2" → what it can mean. "4,096" is two numbers, depending on the country; nothing readable → []. */
+export function read(typed: string): number[] {
+  const ways = /\d,\d{3}(?!\d)/.test(typed) ? [typed.replaceAll(',', ''), typed] : [typed]
+  return ways.map(number).filter((v) => v !== null)
+}
+function number(typed: string): number | null {
   const s = typed.toLowerCase().replace(/\s/g, '').replace(/[−–]/g, '-').replace(/^[xх]=/, '').replace(/^(-?)sqrt\(?([\d.,]+)\)?$/, '$1√$2')
   const m = /^(-?)(√?)([\d.,]+)(?:([/^])([\d.,]+))?$/.exec(s)
   if (!m) return null
-  const num = (w: string) => Number(/^[1-9]\d{0,2}(,\d{3})+$/.test(w) ? w.replaceAll(',', '') : w.replace(',', '.') || NaN)
+  const num = (w: string) => Number(w.replace(',', '.') || NaN)
   const a = m[2] ? Math.sqrt(num(m[3])) : num(m[3]), b = m[5] === undefined ? 1 : num(m[5])
   const v = (m[1] ? -1 : 1) * (m[4] === '^' ? a ** b : a / b)
   return Number.isFinite(v) ? v : null
 }
 /** `near` is the reply to a wrong answer, if there is a special one. */
-export function check(p: Problem, value: number): { right: boolean; near?: L } {
-  if (Math.abs(value - p.answer) < 1e-6) return { right: true }
-  return { right: false, near: p.near?.find((w) => w.at.some((v) => Math.abs(value - v) < 0.006))?.say }
+export function check(p: Problem, values: number[]): { right: boolean; near?: L } {
+  const close = (to: number, by: number) => values.some((v) => Math.abs(v - to) < by)
+  if (close(p.answer, 1e-6)) return { right: true }
+  return { right: false, near: p.near?.find((w) => w.at.some((v) => close(v, 0.006)))?.say }
 }

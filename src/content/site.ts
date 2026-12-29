@@ -223,7 +223,11 @@ export const TEXTS = {
   'achievement.mate': { en: 'Checkmate', ru: 'Шах и мат' },
   'achievement.mate.how': { en: 'Solve three mates in two or three moves.', ru: 'Решить три задачи на мат в два или три хода.' },
   'achievement.math': { en: 'X found', ru: 'Икс найден' },
-  'achievement.math.how': { en: 'Solve all five algebra problems.', ru: 'Решить все пять задач по алгебре.' },
+  'achievement.math.how': { en: 'Find x in ten algebra problems.', ru: 'Найти икс в десяти задачах по алгебре.' },
+  'achievement.languages': { en: 'Polyglot', ru: 'Полиглот' },
+  'achievement.languages.how': { en: 'Get twenty language questions right.', ru: 'Верно ответить на двадцать вопросов о языках.' },
+  'achievement.code': { en: 'Works on my machine', ru: 'У меня всё работает' },
+  'achievement.code.how': { en: 'Solve ten code exercises.', ru: 'Решить десять упражнений с кодом.' },
   'achievement.feed': { en: 'Trusted by a sparrow', ru: 'Свой для воробья', he: 'הדרור סומך עליכם', fr: 'La confiance du moineau' },
   'achievement.feed.how': { en: 'Feed the sparrow five times. It comes when nothing has moved for a while.', ru: 'Покормить воробья пять раз. Он прилетает, когда долго ничего не движется.' },
   'achievement.coffee': { en: 'Barista', ru: 'Бариста', he: 'בריסטה', fr: 'Barista' },
@@ -232,8 +236,16 @@ export const TEXTS = {
   'mate.lead': { en: 'I answer as stubbornly as I can. And a pawn doesn’t have to become a queen.', ru: 'Я защищаюсь до последнего. И пешке не обязательно становиться ферзём.' },
   /** One position per line, see `readList` in games/chess.ts. */
   'mate.positions': { en: '', ru: '' },
-  'algebra.title': { en: 'Famous algebra', ru: 'Знаменитая алгебра' },
-  'algebra.lead': { en: 'Five problems from exams, olympiads and one very old book.', ru: 'Пять задач с экзаменов, олимпиад и из одной очень старой книги.' },
+  'algebra.title': { en: 'Find x', ru: 'Найди икс' },
+  'algebra.lead': { en: 'From a warm-up to olympiads. On the way: Egypt, China, India and a few exams.', ru: 'От разминки до олимпиад. По дороге Египет, Китай, Индия и несколько экзаменов.' },
+  'gaps.title': { en: 'Fill the gap', ru: 'Вставь слово' },
+  'gaps.lead': { en: 'Five languages, from easy to tricky.', ru: 'Пять языков, от простого к хитрому.' },
+  'friends.title': { en: 'False friends', ru: 'Ложные друзья' },
+  'friends.lead': { en: 'These words only look familiar.', ru: 'Эти слова только кажутся знакомыми.' },
+  'output.title': { en: 'What will it print?', ru: 'Что выведет код?' },
+  'output.lead': { en: 'Be the computer for a minute.', ru: 'Побудь компьютером.' },
+  'functions.title': { en: 'Write a function', ru: 'Напиши функцию' },
+  'functions.lead': { en: 'In JavaScript, right here. Your code runs only in your own browser.', ru: 'На JavaScript, прямо здесь. Код выполняется только в твоём браузере.' },
   'globe.title': { en: 'On the map', ru: 'На карте' },
   'globe.lead': { en: 'Places from my life.', ru: 'Места из моей жизни.' },
   'defense.title': { en: 'Hold the board', ru: 'Удержи доску' },
@@ -268,7 +280,7 @@ export type Entry = { id: string; visible: Visibility; draft?: boolean }
 export type Meeting = Entry & { name: L; text: L; when: L; place: L; url: string | null }
 export type ExerciseKind = 'timer' | 'steps'
 /** The tags of the "Exercises & books" tab. */
-export type Group = 'chess' | 'math' | 'books'
+export type Group = 'chess' | 'math' | 'languages' | 'code' | 'books'
 export type Exercise = Entry & { kind: ExerciseKind; name: L; text: L; minutes: number; group?: Group }
 /** A skill. */
 export type Point = Entry & { name: L; text: L; url: string | null }
