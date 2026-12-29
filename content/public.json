@@ -2,7 +2,9 @@
   "texts": {
     "exercises.title": {
       "en": "Short [exercises]",
-      "ru": "Короткие [упражнения]"
+      "ru": "Короткие [упражнения]",
+      "he": "[תרגילים] קצרים",
+      "fr": "Petits [exercices]"
     },
     "overview.lead": {
       "en": "I'm here to listen, study and create with you",
@@ -18,7 +20,9 @@
     },
     "book.title": {
       "en": "My book",
-      "ru": "Моя книга"
+      "ru": "Моя книга",
+      "he": "הספר שלי",
+      "fr": "Mon livre"
     },
     "book.text": {
       "en": "",
@@ -30,7 +34,9 @@
     },
     "book.size": {
       "en": "PDF, 62,2 MB",
-      "ru": "PDF, 62,2 MB"
+      "ru": "PDF, 62,2 МБ",
+      "he": "⁦PDF, 62.2 MB⁩",
+      "fr": "PDF, 62,2 Mo"
     },
     "helped.people.number": {
       "en": "0",
@@ -66,31 +72,45 @@
     },
     "practice.title": {
       "en": "Things to [check out]",
-      "ru": "Что [попробовать и почитать]"
+      "ru": "Что [попробовать и почитать]",
+      "he": "מה [לנסות ולקרוא]",
+      "fr": "À [essayer et à lire]"
     },
     "achievements.lead": {
       "en": "Thank you for spending time here on my site",
-      "ru": "Thank you for spending time here on my site"
+      "ru": "Спасибо, что проводишь время здесь, на моём сайте",
+      "he": "תודה על הזמן שאתם מבלים כאן באתר שלי",
+      "fr": "Merci de passer du temps ici, sur mon site"
     },
     "achievement.coffee.how": {
       "en": "Get a coffee out of the terminal",
-      "ru": "Get a coffee out of the terminal"
+      "ru": "Добудь кофе из терминала",
+      "he": "להוציא קפה מהטרמינל",
+      "fr": "Obtenir un café dans le terminal"
     },
     "achievement.feed.how": {
       "en": "Feed the sparrow five times",
-      "ru": "Feed the sparrow five times"
+      "ru": "Покорми воробья пять раз",
+      "he": "להאכיל את הדרור חמש פעמים",
+      "fr": "Nourrir le moineau cinq fois"
     },
     "achievement.poem": {
       "en": "Poet",
-      "ru": "Поэт у холодильника"
+      "ru": "Поэт у холодильника",
+      "he": "משורר",
+      "fr": "Poète"
     },
     "achievement.stack.how": {
       "en": "Pile up three shapes.",
-      "ru": "Те же фигуры можно таскать и бросать. Поставь три друг на друга."
+      "ru": "Те же фигуры можно таскать и бросать. Поставь три друг на друга.",
+      "he": "לערום שלוש צורות זו על זו.",
+      "fr": "Empiler trois formes."
     },
     "happy.title": {
       "en": "How happy are you?",
-      "ru": "Насколько ты счастлив?"
+      "ru": "Насколько ты счастлив?",
+      "he": "כמה אושר יש בכם?",
+      "fr": "À quel point es-tu heureux ou heureuse ?"
     }
   },
   "portrait": "/uploads/portrait-04298aad.jpg",
@@ -466,11 +486,15 @@
       "id": "group",
       "name": {
         "en": "Mindfulness group",
-        "ru": "Группа осознанности"
+        "ru": "Группа осознанности",
+        "he": "קבוצת מיינדפולנס",
+        "fr": "Groupe de pleine conscience"
       },
       "text": {
         "en": "We meet to practise paying attention: short guided exercises, some silence, and time to talk about how it went.\nNo experience needed.",
-        "ru": "Мы встречаемся, чтобы тренировать внимание: короткие практики, немного тишины и время обсудить, как всё прошло.\nОпыт не нужен."
+        "ru": "Мы встречаемся, чтобы тренировать внимание: короткие практики, немного тишины и время обсудить, как всё прошло.\nОпыт не нужен.",
+        "he": "אנחנו נפגשים כדי לתרגל תשומת לב: תרגילים קצרים בהנחיה, קצת שקט וזמן לדבר על איך היה.\nלא צריך ניסיון.",
+        "fr": "On se retrouve pour exercer son attention : de courts exercices guidés, un peu de silence et du temps pour en parler.\nAucune expérience nécessaire."
       },
       "when": {
         "en": "",
@@ -491,15 +515,21 @@
       "id": "physics",
       "title": {
         "en": "Physics, Bachelors degree",
-        "ru": "Физика"
+        "ru": "Физика, бакалавриат",
+        "he": "פיזיקה, תואר ראשון",
+        "fr": "Physique, licence"
       },
       "place": {
         "en": "Orel State University 🇷🇺",
-        "ru": "Орловский государственный университет"
+        "ru": "Орловский государственный университет",
+        "he": "אוניברסיטת אוריול 🇷🇺",
+        "fr": "Université d’État d’Orel 🇷🇺"
       },
       "text": {
         "en": "Modeling of thermoelectric generator",
-        "ru": "Modeling of thermoelectric generator"
+        "ru": "Моделирование термоэлектрического генератора",
+        "he": "מידול של גנרטור תרמואלקטרי",
+        "fr": "Modélisation d’un générateur thermoélectrique"
       },
       "years": "2015–2019",
       "url": null,
@@ -509,15 +539,21 @@
       "id": "linguistics",
       "title": {
         "en": "Linguistics, Masters degree",
-        "ru": "Лингвистика"
+        "ru": "Лингвистика, магистратура",
+        "he": "בלשנות, תואר שני",
+        "fr": "Linguistique, master"
       },
       "place": {
         "en": "Orel State University 🇷🇺",
-        "ru": "Орловский государственный университет"
+        "ru": "Орловский государственный университет",
+        "he": "אוניברסיטת אוריול 🇷🇺",
+        "fr": "Université d’État d’Orel 🇷🇺"
       },
       "text": {
         "en": "Phraseology of the Old Testament",
-        "ru": "Phraseology of the Old Testament"
+        "ru": "Фразеология Ветхого Завета",
+        "he": "הפרזאולוגיה של הברית הישנה",
+        "fr": "La phraséologie de l’Ancien Testament"
       },
       "years": "2019–2021",
       "url": null,
@@ -527,11 +563,15 @@
       "id": "frontend",
       "title": {
         "en": "Front-end development",
-        "ru": "Фронтенд-разработка"
+        "ru": "Фронтенд-разработка",
+        "he": "פיתוח פרונטאנד",
+        "fr": "Développement front-end"
       },
       "place": {
         "en": "Tel-Ran College, Rehovot 🇮🇱",
-        "ru": "Колледж Tel-Ran, Реховот"
+        "ru": "Колледж Tel-Ran, Реховот",
+        "he": "מכללת Tel-Ran, רחובות 🇮🇱",
+        "fr": "Tel-Ran College, Rehovot 🇮🇱"
       },
       "text": {
         "en": "",
@@ -547,7 +587,9 @@
       "id": "b9f154ea-3a5b-41de-a73a-97cbe2ade6dc",
       "title": {
         "en": "Software developer",
-        "ru": "Software developer"
+        "ru": "Разработчик ПО",
+        "he": "פיתוח תוכנה",
+        "fr": "Développement logiciel"
       },
       "place": {
         "en": "Wix 🇮🇱",
@@ -565,7 +607,9 @@
       "id": "643c6892-6ac0-4fd2-ac82-0572f92761cd",
       "title": {
         "en": "English teacher",
-        "ru": "English teacher"
+        "ru": "Преподаватель английского",
+        "he": "הוראת אנגלית",
+        "fr": "Enseignement de l’anglais"
       },
       "place": {
         "en": "5 continents",
@@ -585,7 +629,9 @@
       "id": "5492f4be-39ee-49fe-b12b-e099c3de8d27",
       "title": {
         "en": "Travelling 🇨🇳 🇭🇰 🇹🇼 🇰🇷 🇯🇵 🇹🇭 🇻🇳",
-        "ru": "Travelling"
+        "ru": "Путешествия",
+        "he": "טיולים 🇨🇳 🇭🇰 🇹🇼 🇰🇷 🇯🇵 🇹🇭 🇻🇳",
+        "fr": "Voyages 🇨🇳 🇭🇰 🇹🇼 🇰🇷 🇯🇵 🇹🇭 🇻🇳"
       },
       "place": {
         "en": "",
@@ -605,11 +651,15 @@
       "id": "744eaa8a-ae0e-4cdd-bec3-f6b80e2b39a7",
       "title": {
         "en": "Atomic Habits",
-        "ru": "Атомные привычки"
+        "ru": "Атомные привычки",
+        "he": "הרגלים אטומיים",
+        "fr": "Un rien peut tout changer"
       },
       "author": {
         "en": "James Clear",
-        "ru": "Джеймс Клир"
+        "ru": "Джеймс Клир",
+        "he": "ג׳יימס קליר",
+        "fr": "James Clear"
       },
       "year": {
         "en": "2018",
@@ -617,7 +667,9 @@
       },
       "text": {
         "en": "James Clear on how small daily changes add up: ways to build a good habit and let go of a bad one.",
-        "ru": "Джеймс Клир о том, как маленькие ежедневные перемены складываются в большие: как завести хорошую привычку и расстаться с плохой."
+        "ru": "Джеймс Клир о том, как маленькие ежедневные перемены складываются в большие: как завести хорошую привычку и расстаться с плохой.",
+        "he": "ג׳יימס קליר על שינויים יומיומיים קטנים שמצטברים: איך לבנות הרגל טוב ואיך להיפרד מהרגל רע.",
+        "fr": "James Clear montre comment de petits changements quotidiens s’additionnent : prendre une bonne habitude et se défaire d’une mauvaise."
       },
       "tags": [
         "Self-help"
@@ -628,16 +680,22 @@
     {
       "id": "ae4c5043-969d-475e-8ba7-e013544d6cf5",
       "title": {
-        "en": "Homo Sapiens",
-        "ru": "Homo Sapiens: краткая история человечества"
+        "en": "Sapiens: A Brief History of Humankind",
+        "ru": "Sapiens: краткая история человечества",
+        "he": "קיצור תולדות האנושות",
+        "fr": "Sapiens : une brève histoire de l’humanité"
       },
       "author": {
         "en": "Yuval Noah Harari",
-        "ru": "Юваль Ной Харари"
+        "ru": "Юваль Ной Харари",
+        "he": "יובל נח הררי",
+        "fr": "Yuval Noah Harari"
       },
       "text": {
         "en": "Yuval Noah Harari tells the story of our species, from the first humans to today, and asks how shared beliefs let strangers work together.",
-        "ru": "Юваль Ной Харари рассказывает историю нашего вида от первых людей до наших дней и о том, как общие идеи помогают незнакомым людям действовать вместе."
+        "ru": "Юваль Ной Харари рассказывает историю нашего вида от первых людей до наших дней и о том, как общие идеи помогают незнакомым людям действовать вместе.",
+        "he": "יובל נח הררי מספר את סיפורו של המין שלנו, מבני האדם הראשונים ועד היום, ושואל איך אמונות משותפות מאפשרות לזרים לשתף פעולה.",
+        "fr": "Yuval Noah Harari raconte l’histoire de notre espèce, des premiers humains à aujourd’hui, et se demande comment des croyances communes permettent à des inconnus de coopérer."
       },
       "url": null,
       "visible": "public",
@@ -653,16 +711,22 @@
     {
       "id": "658bb770-cdfa-4052-a312-a0f2cbc30081",
       "title": {
-        "en": "Homo Deus",
-        "ru": "Homo Deus"
+        "en": "Homo Deus: A Brief History of Tomorrow",
+        "ru": "Homo Deus: краткая история будущего",
+        "he": "ההיסטוריה של המחר",
+        "fr": "Homo Deus : une brève histoire de l’avenir"
       },
       "author": {
         "en": "Yuval Noah Harari",
-        "ru": "Юваль Ной Харари"
+        "ru": "Юваль Ной Харари",
+        "he": "יובל נח הררי",
+        "fr": "Yuval Noah Harari"
       },
       "text": {
         "en": "Yuval Noah Harari looks ahead: what people may strive for next, and what algorithms and biotechnology could do to our idea of ourselves.",
-        "ru": "Юваль Ной Харари смотрит вперёд: к чему люди могут стремиться дальше и как алгоритмы и биотехнологии изменят наше представление о себе."
+        "ru": "Юваль Ной Харари смотрит вперёд: к чему люди могут стремиться дальше и как алгоритмы и биотехнологии изменят наше представление о себе.",
+        "he": "יובל נח הררי מביט קדימה: למה ישאפו בני האדם בהמשך, ומה אלגוריתמים וביוטכנולוגיה עלולים לעשות לדרך שבה אנחנו רואים את עצמנו.",
+        "fr": "Yuval Noah Harari regarde vers l’avenir : ce que les humains pourraient rechercher ensuite, et ce que les algorithmes et les biotechnologies pourraient faire à l’idée que nous avons de nous-mêmes."
       },
       "url": null,
       "visible": "public",
@@ -678,16 +742,22 @@
     {
       "id": "718fb249-1b41-4d9d-85bb-989bd0e4f932",
       "title": {
-        "en": "Как написать гениальный роман",
-        "ru": "Как написать гениальный роман"
+        "en": "How to Write a Damn Good Novel",
+        "ru": "Как написать гениальный роман",
+        "he": "איך לכתוב רומן מעולה",
+        "fr": "Comment écrire un sacré bon roman"
       },
       "author": {
         "en": "James N. Frey",
-        "ru": "Джеймс Н. Фрэй"
+        "ru": "Джеймс Н. Фрэй",
+        "he": "ג׳יימס נ. פריי",
+        "fr": "James N. Frey"
       },
       "text": {
         "en": "James N. Frey’s practical guide to writing fiction: characters, conflict, premise and rewriting.",
-        "ru": "Практическое руководство Джеймса Н. Фрэя о том, как писать прозу: герои, конфликт, идея и работа над черновиком."
+        "ru": "Практическое руководство Джеймса Н. Фрэя о том, как писать прозу: герои, конфликт, идея и работа над черновиком.",
+        "he": "המדריך המעשי של ג׳יימס נ. פריי לכתיבת סיפורת: דמויות, קונפליקט, רעיון מוביל ושכתוב.",
+        "fr": "Le guide pratique de James N. Frey pour écrire de la fiction : personnages, conflit, idée de départ et réécriture."
       },
       "url": null,
       "visible": "public",
@@ -702,8 +772,10 @@
     {
       "id": "9c606458-c1a1-47e2-be89-0a45cf44463f",
       "title": {
-        "en": "Махабхарата",
-        "ru": "Махабхарата"
+        "en": "Mahabharata",
+        "ru": "Махабхарата",
+        "he": "מהאבהארטה",
+        "fr": "Le Mahabharata"
       },
       "author": {
         "en": "",
@@ -711,7 +783,9 @@
       },
       "text": {
         "en": "The great Indian epic about the feud between two branches of a royal family. The Bhagavad Gita is a part of it.",
-        "ru": "Великий индийский эпос о вражде двух ветвей царского рода. Частью его является «Бхагавадгита»."
+        "ru": "Великий индийский эпос о вражде двух ветвей царского рода. Частью его является «Бхагавадгита».",
+        "he": "האפוס ההודי הגדול על הסכסוך בין שני ענפים של משפחת מלוכה. הבהגווד גיטה היא חלק ממנו.",
+        "fr": "La grande épopée indienne sur la querelle entre deux branches d’une famille royale. La Bhagavad-Gita en fait partie."
       },
       "url": null,
       "visible": "public",
@@ -721,14 +795,18 @@
       ],
       "year": {
         "en": "c. 4th century BC – 4th century AD",
-        "ru": "ок. IV в. до н. э. – IV в. н. э."
+        "ru": "ок. IV в. до н. э. – IV в. н. э.",
+        "he": "בערך המאה ה־4 לפנה״ס – המאה ה־4 לספירה",
+        "fr": "vers le IVe s. av. J.-C. – IVe s. apr. J.-C."
       }
     },
     {
       "id": "ef2c8d5c-ea5d-4d6d-9e35-cdd4f3883f33",
       "title": {
-        "en": "Песнь о Нибелунгах",
-        "ru": "Песнь о Нибелунгах"
+        "en": "The Song of the Nibelungs",
+        "ru": "Песнь о Нибелунгах",
+        "he": "שירת הניבלונגים",
+        "fr": "La Chanson des Nibelungen"
       },
       "author": {
         "en": "",
@@ -736,7 +814,9 @@
       },
       "text": {
         "en": "A medieval German epic about Siegfried, Kriemhild, betrayal and revenge.",
-        "ru": "Средневековый немецкий эпос о Зигфриде и Кримхильде, предательстве и мести."
+        "ru": "Средневековый немецкий эпос о Зигфриде и Кримхильде, предательстве и мести.",
+        "he": "אפוס גרמני מימי הביניים על זיגפריד, קרימהילד, בגידה ונקמה.",
+        "fr": "Une épopée allemande du Moyen Âge sur Siegfried, Kriemhild, la trahison et la vengeance."
       },
       "url": null,
       "visible": "public",
@@ -745,22 +825,30 @@
       ],
       "year": {
         "en": "c. 1200",
-        "ru": "ок. 1200"
+        "ru": "ок. 1200",
+        "he": "בערך 1200",
+        "fr": "vers 1200"
       }
     },
     {
       "id": "7e40d3aa-b9aa-4014-8b5c-d5359050b67a",
       "title": {
-        "en": "Игра в бисер",
-        "ru": "Игра в бисер"
+        "en": "The Glass Bead Game",
+        "ru": "Игра в бисер",
+        "he": "משחק פניני הזכוכית",
+        "fr": "Le Jeu des perles de verre"
       },
       "author": {
         "en": "Hermann Hesse",
-        "ru": "Герман Гессе"
+        "ru": "Герман Гессе",
+        "he": "הרמן הסה",
+        "fr": "Hermann Hesse"
       },
       "text": {
         "en": "Hermann Hesse’s last novel. In a province of scholars, Joseph Knecht masters a game that joins all arts and sciences, and starts to doubt a life apart from the world.",
-        "ru": "Последний роман Германа Гессе. В провинции учёных Йозеф Кнехт осваивает игру, которая соединяет все искусства и науки, и начинает сомневаться в жизни вдали от мира."
+        "ru": "Последний роман Германа Гессе. В провинции учёных Йозеф Кнехт осваивает игру, которая соединяет все искусства и науки, и начинает сомневаться в жизни вдали от мира.",
+        "he": "הרומן האחרון של הרמן הסה. במחוז של מלומדים, יוזף קנכט מגיע לשליטה במשחק שמחבר את כל האמנויות והמדעים, ומתחיל לפקפק בחיים שמנותקים מהעולם.",
+        "fr": "Le dernier roman de Hermann Hesse. Dans une province d’érudits, Joseph Valet devient maître d’un jeu qui réunit tous les arts et toutes les sciences, et se met à douter d’une vie à l’écart du monde."
       },
       "url": null,
       "visible": "public",
@@ -775,8 +863,10 @@
     {
       "id": "e348184d-6971-4b5b-bd5f-0e2588994098",
       "title": {
-        "en": "Рамаяна",
-        "ru": "Рамаяна"
+        "en": "Ramayana",
+        "ru": "Рамаяна",
+        "he": "ראמאיאנה",
+        "fr": "Le Ramayana"
       },
       "author": {
         "en": "",
@@ -784,7 +874,9 @@
       },
       "text": {
         "en": "The Indian epic about Prince Rama, his exile, and the search for his wife Sita, stolen by the demon king Ravana.",
-        "ru": "Индийский эпос о царевиче Раме, его изгнании и поисках жены Ситы, которую похитил царь демонов Равана."
+        "ru": "Индийский эпос о царевиче Раме, его изгнании и поисках жены Ситы, которую похитил царь демонов Равана.",
+        "he": "האפוס ההודי על הנסיך ראמה, הגלות שלו והחיפוש אחר אשתו סיטה, שנחטפה בידי מלך השדים ראוונה.",
+        "fr": "L’épopée indienne du prince Rama, de son exil et de la quête de sa femme Sita, enlevée par le roi des démons Ravana."
       },
       "url": null,
       "visible": "public",
@@ -794,14 +886,18 @@
       ],
       "year": {
         "en": "c. 7th century BC – 3rd century AD",
-        "ru": "ок. VII в. до н. э. – III в. н. э."
+        "ru": "ок. VII в. до н. э. – III в. н. э.",
+        "he": "בערך המאה ה־7 לפנה״ס – המאה ה־3 לספירה",
+        "fr": "vers le VIIe s. av. J.-C. – IIIe s. apr. J.-C."
       }
     },
     {
       "id": "09aeff53-e80e-4c1d-a47c-540e3aa2a806",
       "title": {
-        "en": "Библия",
-        "ru": "Библия"
+        "en": "The Bible",
+        "ru": "Библия",
+        "he": "ביבליה",
+        "fr": "La Bible"
       },
       "author": {
         "en": "",
@@ -809,7 +905,9 @@
       },
       "text": {
         "en": "The sacred book of Christianity; its first part goes back to the Hebrew Bible. Stories, laws, poetry, prophecies and letters written over many centuries.",
-        "ru": "Священная книга христианства, первая часть которой восходит к еврейской Библии. Истории, законы, поэзия, пророчества и письма, написанные за много веков."
+        "ru": "Священная книга христианства, первая часть которой восходит к еврейской Библии. Истории, законы, поэзия, пророчества и письма, написанные за много веков.",
+        "he": "ספר הקודש של הנצרות; חלקו הראשון מקורו בתנ״ך. סיפורים, חוקים, שירה, נבואות ואיגרות שנכתבו לאורך מאות שנים.",
+        "fr": "Le livre sacré du christianisme ; sa première partie vient de la Bible hébraïque. Des récits, des lois, de la poésie, des prophéties et des lettres écrits au fil de nombreux siècles."
       },
       "url": null,
       "visible": "public",
@@ -818,22 +916,30 @@
       ],
       "year": {
         "en": "c. 8th century BC – 2nd century AD",
-        "ru": "ок. VIII в. до н. э. – II в. н. э."
+        "ru": "ок. VIII в. до н. э. – II в. н. э.",
+        "he": "בערך המאה ה־8 לפנה״ס – המאה ה־2 לספירה",
+        "fr": "vers le VIIIe s. av. J.-C. – IIe s. apr. J.-C."
       }
     },
     {
       "id": "a34315c1-4cf8-4491-adcb-efe494e1e64c",
       "title": {
-        "en": "Младшая Эдда",
-        "ru": "Младшая Эдда"
+        "en": "The Prose Edda",
+        "ru": "Младшая Эдда",
+        "he": "האדה הפרוזאית",
+        "fr": "L’Edda de Snorri"
       },
       "author": {
         "en": "Snorri Sturluson",
-        "ru": "Снорри Стурлусон"
+        "ru": "Снорри Стурлусон",
+        "he": "סנורי סטורלוסון",
+        "fr": "Snorri Sturluson"
       },
       "text": {
         "en": "Snorri Sturluson’s 13th-century Icelandic handbook for poets, and one of the main sources of Norse myths.",
-        "ru": "Исландский учебник для поэтов, написанный Снорри Стурлусоном в XIII веке, и один из главных источников скандинавских мифов."
+        "ru": "Исландский учебник для поэтов, написанный Снорри Стурлусоном в XIII веке, и один из главных источников скандинавских мифов.",
+        "he": "מדריך איסלנדי למשוררים מהמאה ה־13 מאת סנורי סטורלוסון, ואחד המקורות העיקריים למיתולוגיה הנורדית.",
+        "fr": "Le manuel islandais pour poètes de Snorri Sturluson, écrit au XIIIe siècle, et l’une des principales sources des mythes nordiques."
       },
       "url": null,
       "visible": "public",
@@ -842,22 +948,30 @@
       ],
       "year": {
         "en": "c. 1220",
-        "ru": "ок. 1220"
+        "ru": "ок. 1220",
+        "he": "בערך 1220",
+        "fr": "vers 1220"
       }
     },
     {
       "id": "3711dd4e-988b-4b67-90f4-a5b1fbe34ca7",
       "title": {
-        "en": "Илиада",
-        "ru": "Илиада"
+        "en": "The Iliad",
+        "ru": "Илиада",
+        "he": "איליאדה",
+        "fr": "L’Iliade"
       },
       "author": {
         "en": "Homer",
-        "ru": "Гомер"
+        "ru": "Гомер",
+        "he": "הומרוס",
+        "fr": "Homère"
       },
       "text": {
         "en": "Homer’s epic about a few weeks near the end of the Trojan War and the anger of Achilles.",
-        "ru": "Эпос Гомера о нескольких неделях в конце Троянской войны и о гневе Ахилла."
+        "ru": "Эпос Гомера о нескольких неделях в конце Троянской войны и о гневе Ахилла.",
+        "he": "האפוס של הומרוס על כמה שבועות לקראת סוף מלחמת טרויה ועל זעמו של אכילס.",
+        "fr": "L’épopée d’Homère sur quelques semaines vers la fin de la guerre de Troie et sur la colère d’Achille."
       },
       "url": null,
       "visible": "public",
@@ -866,22 +980,30 @@
       ],
       "year": {
         "en": "c. 8th century BC",
-        "ru": "ок. VIII в. до н. э."
+        "ru": "ок. VIII в. до н. э.",
+        "he": "בערך המאה ה־8 לפנה״ס",
+        "fr": "vers le VIIIe s. av. J.-C."
       }
     },
     {
       "id": "f4658b15-e3c0-4fbe-bcbe-90ece213612f",
       "title": {
-        "en": "Одиссея",
-        "ru": "Одиссея"
+        "en": "The Odyssey",
+        "ru": "Одиссея",
+        "he": "אודיסאה",
+        "fr": "L’Odyssée"
       },
       "author": {
         "en": "Homer",
-        "ru": "Гомер"
+        "ru": "Гомер",
+        "he": "הומרוס",
+        "fr": "Homère"
       },
       "text": {
         "en": "Homer’s epic about the ten years it takes Odysseus to get home from Troy.",
-        "ru": "Эпос Гомера о десяти годах, за которые Одиссей добирался домой из-под Трои."
+        "ru": "Эпос Гомера о десяти годах, за которые Одиссей добирался домой из-под Трои.",
+        "he": "האפוס של הומרוס על עשר השנים שלקח לאודיסאוס לחזור הביתה מטרויה.",
+        "fr": "L’épopée d’Homère sur les dix ans qu’il faut à Ulysse pour rentrer de Troie."
       },
       "url": null,
       "visible": "public",
@@ -890,22 +1012,30 @@
       ],
       "year": {
         "en": "c. 8th–7th century BC",
-        "ru": "ок. VIII–VII вв. до н. э."
+        "ru": "ок. VIII–VII вв. до н. э.",
+        "he": "בערך המאות ה־8–7 לפנה״ס",
+        "fr": "vers les VIIIe–VIIe s. av. J.-C."
       }
     },
     {
       "id": "d40431b1-bb0c-4dc6-927c-861d7f7cfa99",
       "title": {
-        "en": "21 Lessons of The Modern World",
-        "ru": "21 урок для XXI века"
+        "en": "21 Lessons for the 21st Century",
+        "ru": "21 урок для XXI века",
+        "he": "21 מחשבות על המאה ה־21",
+        "fr": "21 leçons pour le XXIe siècle"
       },
       "author": {
         "en": "Yuval Noah Harari",
-        "ru": "Юваль Ной Харари"
+        "ru": "Юваль Ной Харари",
+        "he": "יובל נח הררי",
+        "fr": "Yuval Noah Harari"
       },
       "text": {
         "en": "Yuval Noah Harari on the questions of today: work, freedom, fake news, religion, education and meaning.",
-        "ru": "Юваль Ной Харари о вопросах сегодняшнего дня: работа, свобода, фейковые новости, религия, образование и смысл."
+        "ru": "Юваль Ной Харари о вопросах сегодняшнего дня: работа, свобода, фейковые новости, религия, образование и смысл.",
+        "he": "יובל נח הררי על שאלות של היום: עבודה, חירות, פייק ניוז, דת, חינוך ומשמעות.",
+        "fr": "Yuval Noah Harari sur les questions d’aujourd’hui : travail, liberté, fausses nouvelles, religion, éducation et sens."
       },
       "url": null,
       "visible": "public",
@@ -920,8 +1050,10 @@
     {
       "id": "e9de5115-50a2-47d4-b49c-4f5d85dcb0a4",
       "title": {
-        "en": "Избранные жития святых",
-        "ru": "Избранные жития святых"
+        "en": "Selected Lives of the Saints",
+        "ru": "Избранные жития святых",
+        "he": "חיי קדושים נבחרים",
+        "fr": "Vies de saints choisies"
       },
       "author": {
         "en": "",
@@ -929,7 +1061,9 @@
       },
       "text": {
         "en": "Selected lives of Christian saints: traditional stories of faith, trials and miracles.",
-        "ru": "Избранные жизнеописания христианских святых: традиционные рассказы о вере, испытаниях и чудесах."
+        "ru": "Избранные жизнеописания христианских святых: традиционные рассказы о вере, испытаниях и чудесах.",
+        "he": "מבחר חיי קדושים נוצרים: סיפורים מסורתיים על אמונה, ניסיונות וניסים.",
+        "fr": "Un choix de vies de saints chrétiens : des récits traditionnels de foi, d’épreuves et de miracles."
       },
       "url": null,
       "visible": "public",
@@ -940,8 +1074,10 @@
     {
       "id": "a75f37e8-b7a8-4c22-b84b-52fc364eb64c",
       "title": {
-        "en": "Дхаммапада",
-        "ru": "Дхаммапада"
+        "en": "The Dhammapada",
+        "ru": "Дхаммапада",
+        "he": "דהמפדה",
+        "fr": "Le Dhammapada"
       },
       "author": {
         "en": "",
@@ -949,7 +1085,9 @@
       },
       "text": {
         "en": "Sayings of the Buddha in short verses, one of the best-known texts of early Buddhism.",
-        "ru": "Изречения Будды в коротких стихах, один из самых известных текстов раннего буддизма."
+        "ru": "Изречения Будды в коротких стихах, один из самых известных текстов раннего буддизма.",
+        "he": "אמרות הבודהה בבתים קצרים, אחד הטקסטים המוכרים ביותר של הבודהיזם הקדום.",
+        "fr": "Les paroles du Bouddha en courtes strophes, l’un des textes les plus connus du bouddhisme ancien."
       },
       "url": null,
       "visible": "public",
@@ -958,22 +1096,30 @@
       ],
       "year": {
         "en": "c. 3rd century BC",
-        "ru": "ок. III в. до н. э."
+        "ru": "ок. III в. до н. э.",
+        "he": "בערך המאה ה־3 לפנה״ס",
+        "fr": "vers le IIIe s. av. J.-C."
       }
     },
     {
       "id": "85602f11-5edc-4fce-a51e-b82ce11ccac5",
       "title": {
         "en": "The Grand Design",
-        "ru": "Высший замысел"
+        "ru": "Высший замысел",
+        "he": "תוכנית אב",
+        "fr": "Y a-t-il un grand architecte dans l’Univers ?"
       },
       "author": {
         "en": "Stephen Hawking, Leonard Mlodinow",
-        "ru": "Стивен Хокинг, Леонард Млодинов"
+        "ru": "Стивен Хокинг, Леонард Млодинов",
+        "he": "סטיבן הוקינג, לאונרד מלודינוב",
+        "fr": "Stephen Hawking, Leonard Mlodinow"
       },
       "text": {
         "en": "Stephen Hawking and Leonard Mlodinow on why the universe exists and why its laws are the way they are.",
-        "ru": "Стивен Хокинг и Леонард Млодинов о том, почему существует Вселенная и почему её законы именно такие."
+        "ru": "Стивен Хокинг и Леонард Млодинов о том, почему существует Вселенная и почему её законы именно такие.",
+        "he": "סטיבן הוקינג ולאונרד מלודינוב על השאלה למה היקום קיים ולמה חוקיו הם כאלה.",
+        "fr": "Stephen Hawking et Leonard Mlodinow : pourquoi l’Univers existe et pourquoi ses lois sont ce qu’elles sont."
       },
       "url": null,
       "visible": "public",
@@ -988,16 +1134,22 @@
     {
       "id": "7e36ebb3-b452-4536-ab50-8ddf7ee33dad",
       "title": {
-        "en": "Говори красиво и уверенно",
-        "ru": "Говори красиво и уверенно"
+        "en": "Speak Beautifully and Confidently",
+        "ru": "Говори красиво и уверенно",
+        "he": "לדבר יפה ובביטחון",
+        "fr": "Parler bien et avec assurance"
       },
       "author": {
         "en": "Evgeniya Shestakova",
-        "ru": "Евгения Шестакова"
+        "ru": "Евгения Шестакова",
+        "he": "יבגניה שסטקובה",
+        "fr": "Evguénia Chestakova"
       },
       "text": {
         "en": "Evgeniya Shestakova’s practical course in voice and speech, with exercises.",
-        "ru": "Практический курс Евгении Шестаковой по постановке голоса и речи, с упражнениями."
+        "ru": "Практический курс Евгении Шестаковой по постановке голоса и речи, с упражнениями.",
+        "he": "קורס מעשי של יבגניה שסטקובה לקול ולדיבור, עם תרגילים.",
+        "fr": "Le cours pratique d’Evguénia Chestakova sur la voix et la parole, avec des exercices."
       },
       "url": null,
       "visible": "public",
@@ -1012,16 +1164,22 @@
     {
       "id": "330221cf-78de-4d45-838e-b2794cbf0eb8",
       "title": {
-        "en": "Правильное питание как минное поле",
-        "ru": "Правильное питание как минное поле"
+        "en": "Healthy Eating as a Minefield",
+        "ru": "Правильное питание как минное поле",
+        "he": "תזונה נכונה כשדה מוקשים",
+        "fr": "Bien manger, un champ de mines"
       },
       "author": {
         "en": "Irina Brekht",
-        "ru": "Ирина Брехт"
+        "ru": "Ирина Брехт",
+        "he": "אירינה ברכט",
+        "fr": "Irina Brekht"
       },
       "text": {
         "en": "Fitness trainer Irina Brekht sorts out food myths and explains calories, protein, fat and carbohydrates.",
-        "ru": "Фитнес-тренер Ирина Брехт разбирает мифы о питании и объясняет, что такое калории, белки, жиры и углеводы."
+        "ru": "Фитнес-тренер Ирина Брехт разбирает мифы о питании и объясняет, что такое калории, белки, жиры и углеводы.",
+        "he": "מאמנת הכושר אירינה ברכט עושה סדר במיתוסים על אוכל ומסבירה על קלוריות, חלבונים, שומנים ופחמימות.",
+        "fr": "Irina Brekht, coach de fitness, démêle les mythes sur l’alimentation et explique les calories, les protéines, les graisses et les glucides."
       },
       "url": null,
       "visible": "public",
@@ -1036,16 +1194,22 @@
     {
       "id": "453a0c2b-e20d-4903-9cb5-eb862b289473",
       "title": {
-        "en": "Гормоны правят миром",
-        "ru": "Гормоны правят миром"
+        "en": "Hormones Rule the World",
+        "ru": "Гормоны правят миром",
+        "he": "ההורמונים שולטים בעולם",
+        "fr": "Les hormones gouvernent le monde"
       },
       "author": {
         "en": "Andrey Kamensky, Maria Maslova, Anastasia Graf",
-        "ru": "Андрей Каменский, Мария Маслова, Анастасия Граф"
+        "ru": "Андрей Каменский, Мария Маслова, Анастасия Граф",
+        "he": "אנדריי קמנסקי, מריה מסלובה, אנסטסיה גרף",
+        "fr": "Andreï Kamenski, Maria Maslova, Anastasia Graf"
       },
       "text": {
         "en": "Popular endocrinology by three Moscow State University physiologists: what hormones are and what they do in the body.",
-        "ru": "Популярная эндокринология от трёх физиологов МГУ: что такое гормоны и что они делают в организме."
+        "ru": "Популярная эндокринология от трёх физиологов МГУ: что такое гормоны и что они делают в организме.",
+        "he": "אנדוקרינולוגיה פופולרית מאת שלושה פיזיולוגים מאוניברסיטת מוסקבה: מהם הורמונים ומה הם עושים בגוף.",
+        "fr": "L’endocrinologie pour tous, par trois physiologistes de l’Université d’État de Moscou : ce que sont les hormones et ce qu’elles font dans le corps."
       },
       "url": null,
       "visible": "public",
@@ -1061,16 +1225,22 @@
     {
       "id": "64bfaf73-fb03-423d-945d-44c7fa592908",
       "title": {
-        "en": "Фольклор в ветхом завете",
-        "ru": "Фольклор в ветхом завете"
+        "en": "Folklore in the Old Testament",
+        "ru": "Фольклор в Ветхом Завете",
+        "he": "פולקלור בתנ״ך",
+        "fr": "Le Folklore dans l’Ancien Testament"
       },
       "author": {
         "en": "James George Frazer",
-        "ru": "Джеймс Джордж Фрэзер"
+        "ru": "Джеймс Джордж Фрэзер",
+        "he": "ג׳יימס ג׳ורג׳ פרייזר",
+        "fr": "James George Frazer"
       },
       "text": {
         "en": "Anthropologist James Frazer compares Old Testament stories and customs with myths and rituals of peoples around the world.",
-        "ru": "Антрополог Джеймс Фрэзер сравнивает сюжеты и обычаи Ветхого Завета с мифами и обрядами народов мира."
+        "ru": "Антрополог Джеймс Фрэзер сравнивает сюжеты и обычаи Ветхого Завета с мифами и обрядами народов мира.",
+        "he": "האנתרופולוג ג׳יימס פרייזר משווה סיפורים ומנהגים מהתנ״ך למיתוסים ולטקסים של עמים ברחבי העולם.",
+        "fr": "L’anthropologue James Frazer compare les récits et coutumes de l’Ancien Testament aux mythes et rites de peuples du monde entier."
       },
       "url": null,
       "visible": "public",
@@ -1086,36 +1256,53 @@
     {
       "id": "21914da1-6cac-4274-bdeb-5d9e1328be1b",
       "title": {
-        "en": "Мозг",
-        "ru": "Мозг"
+        "en": "Sort Your Brain Out",
+        "ru": "Мозг: краткое руководство",
+        "he": "לעשות סדר במוח",
+        "fr": "Mettre de l’ordre dans son cerveau"
       },
       "author": {
-        "en": "",
-        "ru": ""
+        "en": "Jack Lewis, Adrian Webster",
+        "ru": "Джек Льюис, Адриан Вебстер",
+        "he": "ג׳ק לואיס, אדריאן ובסטר",
+        "fr": "Jack Lewis, Adrian Webster"
       },
       "text": {
-        "en": "",
-        "ru": ""
+        "en": "Neuroscientist Jack Lewis and speaker Adrian Webster on how the brain works and how to help it in everyday life.",
+        "ru": "Нейробиолог Джек Льюис и лектор Адриан Вебстер о том, как работает мозг и как помочь ему в повседневной жизни.",
+        "he": "מדען המוח ג׳ק לואיס והמרצה אדריאן ובסטר על איך המוח פועל ואיך לעזור לו בחיי היומיום.",
+        "fr": "Le neuroscientifique Jack Lewis et le conférencier Adrian Webster expliquent comment marche le cerveau et comment l’aider au quotidien."
       },
       "url": null,
       "visible": "public",
       "tags": [
+        "Self-help",
         "science"
-      ]
+      ],
+      "year": {
+        "en": "2014",
+        "ru": "2014"
+      }
     },
     {
       "id": "cf02fdc1-8605-47b8-b93a-185421d777ba",
       "title": {
-        "en": "Погребённый великан",
-        "ru": "Погребённый великан"
+        "en": "The Buried Giant",
+        "ru": "Погребённый великан",
+        "he": "הענק הקבור",
+        "fr": "Le Géant enfoui"
       },
       "author": {
         "en": "Kazuo Ishiguro",
-        "ru": "Кадзуо Исигуро"
+        "ru": "Кадзуо Исигуро",
+        "he": "קאזואו אישיגורו",
+        "fr": "Kazuo Ishiguro"
       },
       "text": {
         "en": "A novel by Kazuo Ishiguro. In a Britain after King Arthur, where a mist takes away memories, an elderly couple sets out to find their son.",
-        "ru": "Роман Кадзуо Исигуро. В Британии после короля Артура, где туман отнимает память, пожилая пара отправляется искать сына."
+        "ru": "Роман Кадзуо Исигуро. В Британии после короля Артура, где туман отнимает память, пожилая пара отправляется искать сына.",
+        "he": "רומן מאת קאזואו אישיגורו. בבריטניה שאחרי המלך ארתור, שבה ערפל לוקח את הזיכרונות, זוג קשיש יוצא לחפש את בנו.",
+        "fr": "Un roman de Kazuo Ishiguro. Dans une Bretagne d’après le roi Arthur, où une brume emporte les souvenirs, un vieux couple part à la recherche de son fils."
       },
       "url": null,
       "visible": "public",
@@ -1130,16 +1317,22 @@
     {
       "id": "0d4c2564-2bb6-4cb4-9449-32c53ae1efe3",
       "title": {
-        "en": "6 прогулок в литературных лесах",
-        "ru": "6 прогулок в литературных лесах"
+        "en": "Six Walks in the Fictional Woods",
+        "ru": "6 прогулок в литературных лесах",
+        "he": "שישה טיולים ביערות הסיפורת",
+        "fr": "Six promenades dans les bois du roman et d’ailleurs"
       },
       "author": {
         "en": "Umberto Eco",
-        "ru": "Умберто Эко"
+        "ru": "Умберто Эко",
+        "he": "אומברטו אקו",
+        "fr": "Umberto Eco"
       },
       "text": {
         "en": "Six lectures by Umberto Eco on how stories work and what a reader does inside them.",
-        "ru": "Шесть лекций Умберто Эко о том, как устроены истории и что внутри них делает читатель."
+        "ru": "Шесть лекций Умберто Эко о том, как устроены истории и что внутри них делает читатель.",
+        "he": "שש הרצאות של אומברטו אקו על איך סיפורים פועלים ומה הקורא עושה בתוכם.",
+        "fr": "Six conférences d’Umberto Eco sur le fonctionnement des récits et sur ce que le lecteur fait à l’intérieur."
       },
       "url": null,
       "visible": "public",
@@ -1154,16 +1347,22 @@
     {
       "id": "da3c7930-9c45-4a89-94ea-def209cd1d15",
       "title": {
-        "en": "Имя Розы",
-        "ru": "Имя Розы"
+        "en": "The Name of the Rose",
+        "ru": "Имя Розы",
+        "he": "שם הוורד",
+        "fr": "Le Nom de la rose"
       },
       "author": {
         "en": "Umberto Eco",
-        "ru": "Умберто Эко"
+        "ru": "Умберто Эко",
+        "he": "אומברטו אקו",
+        "fr": "Umberto Eco"
       },
       "text": {
         "en": "Umberto Eco’s novel: in 1327 the monk William of Baskerville investigates deaths in an abbey with a secret library.",
-        "ru": "Роман Умберто Эко: в 1327 году монах Вильгельм Баскервильский расследует смерти в аббатстве с тайной библиотекой."
+        "ru": "Роман Умберто Эко: в 1327 году монах Вильгельм Баскервильский расследует смерти в аббатстве с тайной библиотекой.",
+        "he": "הרומן של אומברטו אקו: ב־1327 הנזיר ויליאם מבסקרוויל חוקר מקרי מוות במנזר שיש בו ספרייה סודית.",
+        "fr": "Le roman d’Umberto Eco : en 1327, le moine Guillaume de Baskerville enquête sur des morts dans une abbaye à la bibliothèque secrète."
       },
       "url": null,
       "visible": "public",
@@ -1178,16 +1377,22 @@
     {
       "id": "75662705-aba5-42c8-9df5-b2aefe70957f",
       "title": {
-        "en": "Мастер и Маргарита",
-        "ru": "Мастер и Маргарита"
+        "en": "The Master and Margarita",
+        "ru": "Мастер и Маргарита",
+        "he": "האמן ומרגריטה",
+        "fr": "Le Maître et Marguerite"
       },
       "author": {
         "en": "Mikhail Bulgakov",
-        "ru": "Михаил Булгаков"
+        "ru": "Михаил Булгаков",
+        "he": "מיכאיל בולגקוב",
+        "fr": "Mikhaïl Boulgakov"
       },
       "text": {
         "en": "Mikhail Bulgakov’s novel: the devil visits Moscow of the 1930s, while a writer and the woman who loves him are bound to a book about Pontius Pilate.",
-        "ru": "Роман Михаила Булгакова: в Москву 1930-х приезжает дьявол, а судьбы писателя и женщины, которая его любит, связаны с книгой о Понтии Пилате."
+        "ru": "Роман Михаила Булгакова: в Москву 1930-х приезжает дьявол, а судьбы писателя и женщины, которая его любит, связаны с книгой о Понтии Пилате.",
+        "he": "הרומן של מיכאיל בולגקוב: השטן מבקר במוסקבה של שנות ה־30, וסופר והאישה שאוהבת אותו קשורים לספר על פונטיוס פילאטוס.",
+        "fr": "Le roman de Mikhaïl Boulgakov : le diable visite le Moscou des années 1930, tandis qu’un écrivain et la femme qui l’aime sont liés à un livre sur Ponce Pilate."
       },
       "url": null,
       "visible": "public",
@@ -1202,16 +1407,22 @@
     {
       "id": "00b9a991-4cd9-471d-b4c2-21b606817d44",
       "title": {
-        "en": "Сто лет одиночества",
-        "ru": "Сто лет одиночества"
+        "en": "One Hundred Years of Solitude",
+        "ru": "Сто лет одиночества",
+        "he": "מאה שנים של בדידות",
+        "fr": "Cent ans de solitude"
       },
       "author": {
         "en": "Gabriel García Márquez",
-        "ru": "Габриэль Гарсиа Маркес"
+        "ru": "Габриэль Гарсиа Маркес",
+        "he": "גבריאל גארסיה מארקס",
+        "fr": "Gabriel García Márquez"
       },
       "text": {
         "en": "Gabriel García Márquez’s novel about seven generations of the Buendía family in the town of Macondo, where miracles are part of everyday life.",
-        "ru": "Роман Габриэля Гарсиа Маркеса о семи поколениях семьи Буэндиа в городке Макондо, где чудеса часть обычной жизни."
+        "ru": "Роман Габриэля Гарсиа Маркеса о семи поколениях семьи Буэндиа в городке Макондо, где чудеса часть обычной жизни.",
+        "he": "הרומן של גבריאל גארסיה מארקס על שבעה דורות של משפחת בואנדיה בעיירה מקונדו, שבה ניסים הם חלק מחיי היומיום.",
+        "fr": "Le roman de Gabriel García Márquez sur sept générations de la famille Buendía à Macondo, où les miracles font partie du quotidien."
       },
       "url": null,
       "visible": "public",
@@ -1226,16 +1437,22 @@
     {
       "id": "e99d6be8-5c83-43ac-af42-2acfc07aa4ab",
       "title": {
-        "en": "Несерьёзная педагогика",
-        "ru": "Несерьёзная педагогика"
+        "en": "Playful Pedagogy",
+        "ru": "Несерьёзная педагогика",
+        "he": "פדגוגיה מבודחת",
+        "fr": "De la pédagogie avec humour"
       },
       "author": {
         "en": "Janusz Korczak",
-        "ru": "Януш Корчак"
+        "ru": "Януш Корчак",
+        "he": "יאנוש קורצ׳אק",
+        "fr": "Janusz Korczak"
       },
       "text": {
         "en": "Radio talks that Janusz Korczak gave in the 1930s as the Old Doctor, about children and how to be with them.",
-        "ru": "Радиобеседы 1930-х годов, которые Януш Корчак вёл под именем Старого Доктора: о детях и о том, как быть рядом с ними."
+        "ru": "Радиобеседы 1930-х годов, которые Януш Корчак вёл под именем Старого Доктора: о детях и о том, как быть рядом с ними.",
+        "he": "שיחות רדיו שהעביר יאנוש קורצ׳אק בשנות ה־30 בתור ״הדוקטור הזקן״, על ילדים ועל איך להיות איתם.",
+        "fr": "Des causeries que Janusz Korczak donnait à la radio dans les années 1930 sous le nom de Vieux Docteur, sur les enfants et la façon d’être avec eux."
       },
       "url": null,
       "visible": "public",
@@ -1250,16 +1467,22 @@
     {
       "id": "2f7075f2-cb0a-4b45-8fff-140b3b25c7c4",
       "title": {
-        "en": "Будда, мозг и нейрофизиология счастья",
-        "ru": "Будда, мозг и нейрофизиология счастья"
+        "en": "The Joy of Living",
+        "ru": "Будда, мозг и нейрофизиология счастья",
+        "he": "שמחת החיים",
+        "fr": "Bonheur de la méditation"
       },
       "author": {
         "en": "Yongey Mingyur Rinpoche",
-        "ru": "Йонге Мингьюр Ринпоче"
+        "ru": "Йонге Мингьюр Ринпоче",
+        "he": "יונגיי מינגיור רינפוצ׳ה",
+        "fr": "Yongey Mingyour Rinpotché"
       },
       "text": {
         "en": "Tibetan teacher Yongey Mingyur Rinpoche explains meditation through both Buddhism and brain research, with simple practices.",
-        "ru": "Тибетский учитель Йонге Мингьюр Ринпоче объясняет медитацию и через буддизм, и через исследования мозга, с простыми практиками."
+        "ru": "Тибетский учитель Йонге Мингьюр Ринпоче объясняет медитацию и через буддизм, и через исследования мозга, с простыми практиками.",
+        "he": "המורה הטיבטי יונגיי מינגיור רינפוצ׳ה מסביר מדיטציה דרך הבודהיזם ודרך חקר המוח, עם תרגולים פשוטים.",
+        "fr": "Le maître tibétain Yongey Mingyour Rinpotché explique la méditation à la fois par le bouddhisme et par les recherches sur le cerveau, avec des pratiques simples."
       },
       "url": null,
       "visible": "public",
@@ -1276,8 +1499,10 @@
     {
       "id": "ea73788d-0dbc-4289-acd0-2a2a74ce6436",
       "title": {
-        "en": "Кто написал Библию?",
-        "ru": "Кто написал Библию?"
+        "en": "Who Wrote the Bible?",
+        "ru": "Кто написал Библию?",
+        "he": "מי כתב את התנ״ך?",
+        "fr": "Qui a écrit la Bible ?"
       },
       "author": {
         "en": "",
@@ -1285,7 +1510,9 @@
       },
       "text": {
         "en": "An investigation into who wrote the books of the Bible, when, and how scholars can tell.",
-        "ru": "Расследование о том, кто и когда написал книги Библии и как учёные об этом узнают."
+        "ru": "Расследование о том, кто и когда написал книги Библии и как учёные об этом узнают.",
+        "he": "חקירה בשאלה מי כתב את ספרי התנ״ך, מתי, ואיך החוקרים יודעים.",
+        "fr": "Une enquête sur ceux qui ont écrit les livres de la Bible, sur l’époque, et sur la façon dont les chercheurs le savent."
       },
       "url": null,
       "visible": "public",
@@ -1297,16 +1524,22 @@
     {
       "id": "79c16c69-6ba7-479e-b2cc-d564b25f512b",
       "title": {
-        "en": "Фрэнни и Зуи",
-        "ru": "Фрэнни и Зуи"
+        "en": "Franny and Zooey",
+        "ru": "Фрэнни и Зуи",
+        "he": "פראני וזואי",
+        "fr": "Franny et Zooey"
       },
       "author": {
         "en": "J. D. Salinger",
-        "ru": "Дж. Д. Сэлинджер"
+        "ru": "Дж. Д. Сэлинджер",
+        "he": "ג׳. ד. סלינג׳ר",
+        "fr": "J. D. Salinger"
       },
       "text": {
         "en": "J. D. Salinger’s story of a brother and a sister from the Glass family, about a crisis of faith and a long talk that helps.",
-        "ru": "Книга Дж. Д. Сэлинджера о сестре и брате из семьи Глассов: о духовном кризисе и долгом разговоре, который помогает."
+        "ru": "Книга Дж. Д. Сэлинджера о сестре и брате из семьи Глассов: о духовном кризисе и долгом разговоре, который помогает.",
+        "he": "סיפורם של אח ואחות ממשפחת גלאס מאת ג׳. ד. סלינג׳ר, על משבר אמונה ועל שיחה ארוכה שעוזרת.",
+        "fr": "L’histoire d’un frère et d’une sœur de la famille Glass, par J. D. Salinger : une crise de foi et une longue conversation qui aide."
       },
       "url": null,
       "visible": "public",
@@ -1321,16 +1554,22 @@
     {
       "id": "a680112a-baed-4866-9312-df7d1e10193e",
       "title": {
-        "en": "Гарри Поттер и методы рационального мышления",
-        "ru": "Гарри Поттер и методы рационального мышления"
+        "en": "Harry Potter and the Methods of Rationality",
+        "ru": "Гарри Поттер и методы рационального мышления",
+        "he": "הארי פוטר והשיטה הרציונלית",
+        "fr": "Harry Potter et les méthodes de la rationalité"
       },
       "author": {
         "en": "Eliezer Yudkowsky",
-        "ru": "Элиезер Юдковский"
+        "ru": "Элиезер Юдковский",
+        "he": "אליעזר יודקובסקי",
+        "fr": "Eliezer Yudkowsky"
       },
       "text": {
         "en": "Fan fiction by Eliezer Yudkowsky in which Harry was raised by a scientist and studies magic with the scientific method.",
-        "ru": "Фанфик Элиезера Юдковского, в котором Гарри вырос в семье учёного и изучает магию научным методом."
+        "ru": "Фанфик Элиезера Юдковского, в котором Гарри вырос в семье учёного и изучает магию научным методом.",
+        "he": "ספרות מעריצים מאת אליעזר יודקובסקי, שבה הארי גדל אצל מדען וחוקר את הקסם בשיטה המדעית.",
+        "fr": "Une fan-fiction d’Eliezer Yudkowsky où Harry, élevé par un scientifique, étudie la magie avec la méthode scientifique."
       },
       "url": null,
       "visible": "public",
@@ -1345,16 +1584,22 @@
     {
       "id": "1366d972-7902-4ffb-9505-fd97e0accee5",
       "title": {
-        "en": "101 дзэнская история",
-        "ru": "101 дзэнская история"
+        "en": "101 Zen Stories",
+        "ru": "101 дзэнская история",
+        "he": "101 סיפורי זן",
+        "fr": "101 contes zen"
       },
       "author": {
         "en": "Nyogen Senzaki, Paul Reps",
-        "ru": "Нёгэн Сэндзаки, Пол Репс"
+        "ru": "Нёгэн Сэндзаки, Пол Репс",
+        "he": "ניוגן סנזאקי, פול רפס",
+        "fr": "Nyogen Senzaki, Paul Reps"
       },
       "text": {
         "en": "Short stories about Chinese and Japanese Zen teachers, collected by Nyogen Senzaki and Paul Reps.",
-        "ru": "Короткие истории о китайских и японских учителях дзэн, собранные Нёгэном Сэндзаки и Полом Репсом."
+        "ru": "Короткие истории о китайских и японских учителях дзэн, собранные Нёгэном Сэндзаки и Полом Репсом.",
+        "he": "סיפורים קצרים על מורי זן מסין ומיפן, שליקטו ניוגן סנזאקי ופול רפס.",
+        "fr": "De courtes histoires de maîtres zen chinois et japonais, réunies par Nyogen Senzaki et Paul Reps."
       },
       "url": null,
       "visible": "public",
@@ -1369,16 +1614,22 @@
     {
       "id": "c0699016-5275-4740-a09d-6a1b1295abd3",
       "title": {
-        "en": "Мечтают ли андроиды об электроовцах",
-        "ru": "Мечтают ли андроиды об электроовцах"
+        "en": "Do Androids Dream of Electric Sheep?",
+        "ru": "Мечтают ли андроиды об электроовцах?",
+        "he": "האם אנדרואידים חולמים על כבשים חשמליות?",
+        "fr": "Les androïdes rêvent-ils de moutons électriques ?"
       },
       "author": {
         "en": "Philip K. Dick",
-        "ru": "Филип К. Дик"
+        "ru": "Филип К. Дик",
+        "he": "פיליפ ק. דיק",
+        "fr": "Philip K. Dick"
       },
       "text": {
         "en": "Philip K. Dick’s novel about a hunter of runaway androids and about what makes someone human. The film Blade Runner is based on it.",
-        "ru": "Роман Филипа К. Дика об охотнике на беглых андроидов и о том, что делает человека человеком. По нему снят фильм «Бегущий по лезвию»."
+        "ru": "Роман Филипа К. Дика об охотнике на беглых андроидов и о том, что делает человека человеком. По нему снят фильм «Бегущий по лезвию».",
+        "he": "הרומן של פיליפ ק. דיק על צייד של אנדרואידים נמלטים ועל מה שעושה מישהו לאנושי. הסרט ״בלייד ראנר״ מבוסס עליו.",
+        "fr": "Le roman de Philip K. Dick sur un chasseur d’androïdes en fuite et sur ce qui rend quelqu’un humain. Le film Blade Runner s’en inspire."
       },
       "url": null,
       "visible": "public",
@@ -1393,16 +1644,22 @@
     {
       "id": "480ef8b4-20d7-4138-a43f-ea553694498e",
       "title": {
-        "en": "Сиддхартха",
-        "ru": "Сиддхартха"
+        "en": "Siddhartha",
+        "ru": "Сиддхартха",
+        "he": "סידהרתא",
+        "fr": "Siddhartha"
       },
       "author": {
         "en": "Hermann Hesse",
-        "ru": "Герман Гессе"
+        "ru": "Герман Гессе",
+        "he": "הרמן הסה",
+        "fr": "Hermann Hesse"
       },
       "text": {
         "en": "Hermann Hesse’s short novel about a young man in ancient India who leaves home to find his own way to wisdom.",
-        "ru": "Небольшой роман Германа Гессе о юноше из древней Индии, который уходит из дома искать свой путь к мудрости."
+        "ru": "Небольшой роман Германа Гессе о юноше из древней Индии, который уходит из дома искать свой путь к мудрости.",
+        "he": "הרומן הקצר של הרמן הסה על צעיר בהודו העתיקה שעוזב את ביתו כדי למצוא דרך משלו אל החוכמה.",
+        "fr": "Le court roman de Hermann Hesse sur un jeune homme de l’Inde ancienne qui quitte sa maison pour trouver son propre chemin vers la sagesse."
       },
       "url": null,
       "visible": "public",
@@ -1418,16 +1675,22 @@
     {
       "id": "2195a712-08f6-4d8a-81de-b3b9b3b14cc5",
       "title": {
-        "en": "Путешествие в Элевсин",
-        "ru": "Путешествие в Элевсин"
+        "en": "Journey to Eleusis",
+        "ru": "Путешествие в Элевсин",
+        "he": "מסע לאלאוסיס",
+        "fr": "Voyage à Éleusis"
       },
       "author": {
         "en": "Victor Pelevin",
-        "ru": "Виктор Пелевин"
+        "ru": "Виктор Пелевин",
+        "he": "ויקטור פלווין",
+        "fr": "Viktor Pelevine"
       },
       "text": {
         "en": "Victor Pelevin’s 2023 novel set in a simulated ancient Rome, whose emperor is a literary algorithm. It continues the world of “Transhumanism Inc.” and “KGBT+”.",
-        "ru": "Роман Виктора Пелевина 2023 года: действие идёт в симуляции Древнего Рима, где император это литературный алгоритм. Продолжает мир «Transhumanism Inc.» и «KGBT+»."
+        "ru": "Роман Виктора Пелевина 2023 года: действие идёт в симуляции Древнего Рима, где император это литературный алгоритм. Продолжает мир «Transhumanism Inc.» и «KGBT+».",
+        "he": "רומן מ־2023 מאת ויקטור פלווין, שמתרחש בהדמיה של רומא העתיקה, שהקיסר שלה הוא אלגוריתם ספרותי. הוא ממשיך את העולם של ״Transhumanism Inc.״ ו״KGBT+״.",
+        "fr": "Un roman de Viktor Pelevine paru en 2023, situé dans une Rome antique simulée dont l’empereur est un algorithme littéraire. Il prolonge le monde de « Transhumanism Inc. » et de « KGBT+ »."
       },
       "url": null,
       "visible": "public",
@@ -1442,16 +1705,22 @@
     {
       "id": "7d8a7ad2-506a-44a4-a20f-b86e97d2d753",
       "title": {
-        "en": "Лисьи броды",
-        "ru": "Лисьи броды"
+        "en": "Vixen Hill",
+        "ru": "Лисьи броды",
+        "he": "מעברות השועלים",
+        "fr": "Les Gués aux renards"
       },
       "author": {
         "en": "Anna Starobinets",
-        "ru": "Анна Старобинец"
+        "ru": "Анна Старобинец",
+        "he": "אנה סטרובינץ",
+        "fr": "Anna Starobinets"
       },
       "text": {
         "en": "Anna Starobinets’s adventure novel with a touch of the supernatural: 1945, a village on the Manchurian border, an escaped prisoner who has lost his memory, and fox spirits.",
-        "ru": "Приключенческий роман Анны Старобинец с мистикой: 1945 год, село на границе с Маньчжурией, беглый заключённый без памяти и лисы-оборотни."
+        "ru": "Приключенческий роман Анны Старобинец с мистикой: 1945 год, село на границе с Маньчжурией, беглый заключённый без памяти и лисы-оборотни.",
+        "he": "רומן הרפתקאות מאת אנה סטרובינץ עם נגיעה של על־טבעי: 1945, כפר על גבול מנצ׳וריה, אסיר נמלט שאיבד את זיכרונו, ורוחות שועלים.",
+        "fr": "Un roman d’aventures d’Anna Starobinets avec une touche de surnaturel : 1945, un village à la frontière mandchoue, un prisonnier évadé qui a perdu la mémoire, et des esprits renards."
       },
       "url": null,
       "visible": "public",
@@ -1466,12 +1735,16 @@
     {
       "id": "018c294b-d883-4c95-8e5f-9f06d9bf8cc2",
       "title": {
-        "en": "Дом на колёсах",
-        "ru": "Дом на колёсах"
+        "en": "House on Wheels",
+        "ru": "Дом на колёсах",
+        "he": "בית על גלגלים",
+        "fr": "La Maison sur roues"
       },
       "author": {
-        "en": "Галина Соколинская",
-        "ru": "Галина Соколинская"
+        "en": "Galina Sokolinskaya",
+        "ru": "Галина Соколинская",
+        "he": "גלינה סוקולינסקיה",
+        "fr": "Galina Sokolinskaïa"
       },
       "text": {
         "en": "",
@@ -1483,16 +1756,22 @@
     {
       "id": "2f38c684-b1fa-40f7-8894-7790173a7202",
       "title": {
-        "en": "Вторая жизнь Уве",
-        "ru": "Вторая жизнь Уве"
+        "en": "A Man Called Ove",
+        "ru": "Вторая жизнь Уве",
+        "he": "איש ושמו אובה",
+        "fr": "Vieux, râleur et suicidaire : la vie selon Ove"
       },
       "author": {
         "en": "Fredrik Backman",
-        "ru": "Фредрик Бакман"
+        "ru": "Фредрик Бакман",
+        "he": "פרדריק בקמן",
+        "fr": "Fredrik Backman"
       },
       "text": {
         "en": "Fredrik Backman’s novel about a grumpy widower whose plans are upset by his new neighbours.",
-        "ru": "Роман Фредрика Бакмана о ворчливом вдовце, планы которого нарушают новые соседи."
+        "ru": "Роман Фредрика Бакмана о ворчливом вдовце, планы которого нарушают новые соседи.",
+        "he": "הרומן של פרדריק בקמן על אלמן רטנוני שהשכנים החדשים משבשים לו את התוכניות.",
+        "fr": "Le roman de Fredrik Backman sur un veuf grincheux dont les nouveaux voisins bouleversent les plans."
       },
       "url": null,
       "visible": "public",
@@ -1507,8 +1786,10 @@
     {
       "id": "22dbbfbe-83b8-4025-b123-f8fd28771850",
       "title": {
-        "en": "Эпос о Гильгамеше",
-        "ru": "Эпос о Гильгамеше"
+        "en": "The Epic of Gilgamesh",
+        "ru": "Эпос о Гильгамеше",
+        "he": "עלילות גילגמש",
+        "fr": "L’Épopée de Gilgamesh"
       },
       "author": {
         "en": "",
@@ -1516,7 +1797,9 @@
       },
       "text": {
         "en": "One of the oldest works of literature: the king of Uruk loses his friend Enkidu and goes looking for immortality.",
-        "ru": "Одно из древнейших произведений литературы: царь Урука теряет друга Энкиду и отправляется искать бессмертие."
+        "ru": "Одно из древнейших произведений литературы: царь Урука теряет друга Энкиду и отправляется искать бессмертие.",
+        "he": "אחת מיצירות הספרות העתיקות ביותר: מלך ארך מאבד את חברו אנכידו ויוצא לחפש חיי נצח.",
+        "fr": "L’une des plus anciennes œuvres de la littérature : le roi d’Uruk perd son ami Enkidu et part chercher l’immortalité."
       },
       "url": null,
       "visible": "public",
@@ -1525,22 +1808,30 @@
       ],
       "year": {
         "en": "c. 2100–1200 BC",
-        "ru": "ок. 2100–1200 до н. э."
+        "ru": "ок. 2100–1200 до н. э.",
+        "he": "בערך 2100–1200 לפנה״ס",
+        "fr": "vers 2100–1200 av. J.-C."
       }
     },
     {
       "id": "50c63dd8-55c6-4fe0-9807-aa2df9d4d0f7",
       "title": {
-        "en": "Вглядываясь в солнце",
-        "ru": "Вглядываясь в солнце"
+        "en": "Staring at the Sun",
+        "ru": "Вглядываясь в солнце",
+        "he": "להביט בשמש",
+        "fr": "Le Jardin d’Épicure : regarder le soleil en face"
       },
       "author": {
         "en": "Irvin D. Yalom",
-        "ru": "Ирвин Ялом"
+        "ru": "Ирвин Ялом",
+        "he": "ארווין יאלום",
+        "fr": "Irvin D. Yalom"
       },
       "text": {
         "en": "Psychotherapist Irvin Yalom on the fear of death and how facing it can make life fuller.",
-        "ru": "Психотерапевт Ирвин Ялом о страхе смерти и о том, как встреча с ним может сделать жизнь полнее."
+        "ru": "Психотерапевт Ирвин Ялом о страхе смерти и о том, как встреча с ним может сделать жизнь полнее.",
+        "he": "הפסיכותרפיסט ארווין יאלום על פחד המוות, ועל האופן שבו ההתמודדות איתו יכולה להעשיר את החיים.",
+        "fr": "Le psychothérapeute Irvin Yalom sur la peur de la mort et sur la façon dont l’affronter peut rendre la vie plus pleine."
       },
       "url": null,
       "visible": "public",
@@ -1555,16 +1846,22 @@
     {
       "id": "db5fd0f8-9980-40e0-a922-90711ec4f218",
       "title": {
-        "en": "TED talks: слова меняют мир",
-        "ru": "TED talks: слова меняют мир"
+        "en": "TED Talks: The Official TED Guide to Public Speaking",
+        "ru": "TED talks: слова меняют мир",
+        "he": "הרצאות TED: המדריך הרשמי לדיבור בפני קהל",
+        "fr": "Parler en public : TED, le guide officiel"
       },
       "author": {
         "en": "Chris Anderson",
-        "ru": "Крис Андерсон"
+        "ru": "Крис Андерсон",
+        "he": "כריס אנדרסון",
+        "fr": "Chris Anderson"
       },
       "text": {
         "en": "Chris Anderson, the head of TED, on how to prepare a talk and share an idea with an audience.",
-        "ru": "Крис Андерсон, глава TED, о том, как подготовить выступление и поделиться идеей с залом."
+        "ru": "Крис Андерсон, глава TED, о том, как подготовить выступление и поделиться идеей с залом.",
+        "he": "כריס אנדרסון, ראש TED, על איך להכין הרצאה ולחלוק רעיון עם קהל.",
+        "fr": "Chris Anderson, à la tête de TED, explique comment préparer une conférence et partager une idée avec un public."
       },
       "url": null,
       "visible": "public",
@@ -1579,16 +1876,22 @@
     {
       "id": "fe049d33-48f2-40e1-abb1-8402b29d68fe",
       "title": {
-        "en": "Очаровательный кишечник",
-        "ru": "Очаровательный кишечник"
+        "en": "Gut",
+        "ru": "Очаровательный кишечник",
+        "he": "תחושת בטן",
+        "fr": "Le Charme discret de l’intestin"
       },
       "author": {
         "en": "Giulia Enders",
-        "ru": "Джулия Эндерс"
+        "ru": "Джулия Эндерс",
+        "he": "ג׳וליה אנדרס",
+        "fr": "Giulia Enders"
       },
       "text": {
         "en": "Giulia Enders explains with humour how digestion works and how the gut affects health and mood.",
-        "ru": "Джулия Эндерс с юмором объясняет, как работает пищеварение и как кишечник влияет на здоровье и настроение."
+        "ru": "Джулия Эндерс с юмором объясняет, как работает пищеварение и как кишечник влияет на здоровье и настроение.",
+        "he": "ג׳וליה אנדרס מסבירה בהומור איך העיכול פועל ואיך המעיים משפיעים על הבריאות ועל מצב הרוח.",
+        "fr": "Giulia Enders explique avec humour comment marche la digestion et comment l’intestin influence la santé et l’humeur."
       },
       "url": null,
       "visible": "public",
@@ -1604,16 +1907,22 @@
     {
       "id": "2a657e0f-b24a-4e07-a31d-3191af38b9ce",
       "title": {
-        "en": "Маленький принц",
-        "ru": "Маленький принц"
+        "en": "The Little Prince",
+        "ru": "Маленький принц",
+        "he": "הנסיך הקטן",
+        "fr": "Le Petit Prince"
       },
       "author": {
         "en": "Antoine de Saint-Exupéry",
-        "ru": "Антуан де Сент-Экзюпери"
+        "ru": "Антуан де Сент-Экзюпери",
+        "he": "אנטואן דה סנט־אכזופרי",
+        "fr": "Antoine de Saint-Exupéry"
       },
       "text": {
         "en": "Antoine de Saint-Exupéry’s tale of a pilot in the desert and a boy from a tiny planet, about friendship, love and responsibility.",
-        "ru": "Сказка Антуана де Сент-Экзюпери о лётчике в пустыне и мальчике с крошечной планеты, о дружбе, любви и ответственности."
+        "ru": "Сказка Антуана де Сент-Экзюпери о лётчике в пустыне и мальчике с крошечной планеты, о дружбе, любви и ответственности.",
+        "he": "סיפורו של אנטואן דה סנט־אכזופרי על טייס במדבר ועל ילד מכוכב קטנטן, על חברות, אהבה ואחריות.",
+        "fr": "Le conte d’Antoine de Saint-Exupéry sur un pilote dans le désert et un enfant venu d’une toute petite planète : l’amitié, l’amour et la responsabilité."
       },
       "url": null,
       "visible": "public",
@@ -1628,8 +1937,10 @@
     {
       "id": "983b1aa4-190a-474e-b281-5ec67dc5e5d8",
       "title": {
-        "en": "птица воробей",
-        "ru": "птица воробей"
+        "en": "sparrow bird",
+        "ru": "птица воробей",
+        "he": "ציפור דרור",
+        "fr": "l’oiseau moineau"
       },
       "author": {
         "en": "",
@@ -1646,21 +1957,30 @@
       "id": "b882910c-a21d-4790-99c1-f7485b31be27",
       "title": {
         "en": "Nexus: A Brief History of Information Networks from the Stone Age to AI",
-        "ru": "Nexus: A Brief History of Information Networks from the Stone Age to AI"
+        "ru": "Nexus: краткая история информационных сетей от каменного века до ИИ",
+        "he": "נקסוס: קיצור תולדות המידע, מתקופת האבן לבינה המלאכותית",
+        "fr": "Nexus : une brève histoire des réseaux d’information, de l’âge de pierre à l’IA"
       },
       "author": {
-        "en": "",
-        "ru": ""
+        "en": "Yuval Noah Harari",
+        "ru": "Юваль Ной Харари",
+        "he": "יובל נח הררי",
+        "fr": "Yuval Noah Harari"
       },
       "year": {
-        "en": "",
-        "ru": ""
+        "en": "2024",
+        "ru": "2024"
       },
       "text": {
-        "en": "",
-        "ru": ""
+        "en": "Yuval Noah Harari on how information ties people together, from stories and holy books to artificial intelligence, and on the risks that come with it.",
+        "ru": "Юваль Ной Харари о том, как информация связывает людей, от историй и священных книг до искусственного интеллекта, и какие в этом риски.",
+        "he": "יובל נח הררי על האופן שבו מידע מחבר בין אנשים, מסיפורים וספרי קודש ועד בינה מלאכותית, ועל הסיכונים שבדרך.",
+        "fr": "Yuval Noah Harari montre comment l’information relie les gens, des récits et des livres sacrés à l’intelligence artificielle, et quels risques cela comporte."
       },
-      "tags": [],
+      "tags": [
+        "history",
+        "science"
+      ],
       "url": null,
       "visible": "public"
     },
@@ -1668,19 +1988,25 @@
       "id": "1632e3b4-365a-4c96-bf1c-e28ca2075cfc",
       "title": {
         "en": "Mindfulness on the Go",
-        "ru": "Mindfulness on the Go"
+        "ru": "Осознанность на ходу",
+        "he": "מיינדפולנס בדרך",
+        "fr": "La pleine conscience en chemin"
       },
       "author": {
         "en": "Jan Chozen Bays",
-        "ru": "Jan Chozen Bays"
+        "ru": "Джен Чозен Бэйс",
+        "he": "ג׳אן צ׳וזן בייס",
+        "fr": "Jan Chozen Bays"
       },
       "year": {
-        "en": "",
-        "ru": ""
+        "en": "2014",
+        "ru": "2014"
       },
       "text": {
-        "en": "",
-        "ru": ""
+        "en": "Short, simple attention practices by Zen teacher Jan Chozen Bays that fit into an ordinary day.",
+        "ru": "Короткие и простые практики внимания от учительницы дзэн Джен Чозен Бэйс, которые помещаются в обычный день.",
+        "he": "תרגולים קצרים ופשוטים של קשב מאת מורת הזן ג׳אן צ׳וזן בייס, שאפשר לשלב ביום רגיל.",
+        "fr": "De courtes pratiques d’attention de Jan Chozen Bays, enseignante zen, à glisser dans une journée ordinaire."
       },
       "tags": [
         "Self-help"
@@ -1692,19 +2018,25 @@
       "id": "783fc57a-9c6e-448c-9ee2-f75e95d343ad",
       "title": {
         "en": "The How of Happiness",
-        "ru": "The How of Happiness"
+        "ru": "Психология счастья. Новый подход",
+        "he": "הדרך אל האושר",
+        "fr": "Comment être heureux… et le rester"
       },
       "author": {
         "en": "Sonja Lyubomirsky",
-        "ru": "Sonja Lyubomirsky"
+        "ru": "Соня Любомирски",
+        "he": "סוניה ליובומירסקי",
+        "fr": "Sonja Lyubomirsky"
       },
       "year": {
-        "en": "",
-        "ru": ""
+        "en": "2008",
+        "ru": "2008"
       },
       "text": {
-        "en": "",
-        "ru": ""
+        "en": "Psychologist Sonja Lyubomirsky on what research says about happiness, and twelve activities that can add to it.",
+        "ru": "Психолог Соня Любомирски о том, что исследования говорят о счастье, и о двенадцати занятиях, которые могут его прибавить.",
+        "he": "הפסיכולוגית סוניה ליובומירסקי על מה שמחקרים אומרים על אושר, ועל שתים־עשרה פעילויות שיכולות להוסיף אותו.",
+        "fr": "La psychologue Sonja Lyubomirsky sur ce que la recherche dit du bonheur, et douze activités qui peuvent en apporter."
       },
       "tags": [
         "Self-help"
@@ -1742,7 +2074,9 @@
       "file": "99c0aa26dbd5ee52.jpg",
       "caption": {
         "en": "a stroll in the depth of hellscapes 🥰",
-        "ru": "a stroll in the depth of hellscapes 🥰"
+        "ru": "прогулка в глубинах ада 🥰",
+        "he": "טיול במעמקי הגיהינום 🥰",
+        "fr": "une balade au fin fond des enfers 🥰"
       },
       "date": "2026",
       "visible": "public"
@@ -1752,7 +2086,9 @@
       "file": "5842add89016cb36.jpg",
       "caption": {
         "en": "am hungry!",
-        "ru": "am hungry!"
+        "ru": "хочу есть!",
+        "he": "בא לי לאכול!",
+        "fr": "j’ai faim !"
       },
       "date": "",
       "visible": "public"
