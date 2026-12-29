@@ -1505,8 +1505,10 @@
         "fr": "Qui a écrit la Bible ?"
       },
       "author": {
-        "en": "",
-        "ru": ""
+        "en": "Richard Elliott Friedman",
+        "ru": "Ричард Эллиотт Фридман",
+        "he": "ריצ׳רד אליוט פרידמן",
+        "fr": "Richard Elliott Friedman"
       },
       "text": {
         "en": "An investigation into who wrote the books of the Bible, when, and how scholars can tell.",
