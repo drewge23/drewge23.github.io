@@ -69,8 +69,8 @@ export function Poems() {
       {!poem && owner && <p className="note">Стихов пока нет. Гости видят здесь только магниты со словами.</p>}
       {poem && !seen && (
         <div className="box soon">
-          <p>{t({ en: 'My poems are in Russian.', ru: '' })}</p>
-          <button className="btn" onClick={() => setAsked(true)}>{t({ en: 'Read them in Russian', ru: '' })}</button>
+          <p>{t({ en: 'My poems are in Russian.', ru: '', he: 'השירים שלי ברוסית.', fr: 'Mes poèmes sont en russe.' })}</p>
+          <button className="btn" onClick={() => setAsked(true)}>{t({ en: 'Read them in Russian', ru: '', he: 'לקרוא אותם ברוסית', fr: 'Les lire en russe' })}</button>
         </div>
       )}
       {poem && seen && (

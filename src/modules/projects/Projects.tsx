@@ -8,7 +8,7 @@ import { badLink, DELETE, LINK, NEEDS_NAME, newId, outside, readLink } from '../
 const STATUS: { id: ProjectStatus; label: L; color: string }[] = [
   { id: 'active', label: { en: 'In progress', ru: 'В работе' }, color: 'var(--mint)' },
   { id: 'idea', label: { en: 'Ideas', ru: 'Идеи' }, color: 'var(--yellow)' },
-  { id: 'paused', label: { en: 'Paused', ru: 'На паузе' }, color: 'var(--orange)' },
+  { id: 'paused', label: { en: 'Paused', ru: 'На паузе', he: 'בהפסקה', fr: 'En pause' }, color: 'var(--orange)' },
   { id: 'done', label: { en: 'Done', ru: 'Готово' }, color: 'var(--purple)' },
 ]
 
@@ -23,7 +23,7 @@ export function Projects() {
       fields: () => [
         { key: 'name', label: { en: 'Name', ru: 'Название' } }, { key: 'text', type: 'area', label: { en: 'What it is', ru: 'Что это' } },
         { key: 'status', type: 'pick', label: { en: 'Status', ru: 'Статус' }, options: STATUS }, { key: 'year', label: { en: 'Year', ru: 'Год' } },
-        LINK, { ...LINK, key: 'code', label: { en: 'Code', ru: 'Код' } },
+        LINK, { ...LINK, key: 'code', label: { en: 'Code', ru: 'Код', he: 'קוד', fr: 'Code' } },
       ],
       check: (v) => (v.name.trim() ? badLink(v) ?? badLink(v, 'code') : NEEDS_NAME),
       onSave: (v) => put({ id: p?.id ?? newId(), name: v.name.trim(), text: v.text.trim(), status: v.status as ProjectStatus, year: v.year.trim(), url: readLink(v), code: readLink(v, 'code') }),

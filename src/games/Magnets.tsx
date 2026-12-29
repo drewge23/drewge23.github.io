@@ -12,10 +12,11 @@ const HIGH = 340, ENOUGH = 5
 /** After this many words a new line begins, unless they are put elsewhere by hand. */
 const IN_LINE = 4
 const LABELS: Record<Kind, L> = {
-  things: { en: 'Who or what', ru: 'Кто или что' }, does: { en: 'What it does', ru: 'Что делает' }, how: { en: 'What it’s like', ru: 'Какой и как' },
-  small: { en: 'Little words', ru: 'Маленькие слова' }, poems: { en: 'From my poems', ru: 'Из моих стихов' },
+  things: { en: 'Who or what', ru: 'Кто или что', he: 'מי או מה', fr: 'Qui ou quoi' }, does: { en: 'What it does', ru: 'Что делает', he: 'מה זה עושה', fr: 'Ce que ça fait' }, how: { en: 'What it’s like', ru: 'Какой и как', he: 'איך זה', fr: 'Comment c’est' },
+  small: { en: 'Little words', ru: 'Маленькие слова', he: 'מילים קטנות', fr: 'Petits mots' }, poems: { en: 'From my poems', ru: 'Из моих стихов' },
 }
 const FONT = serif(18, 600)
+const HEBREW = /[א-ת]/
 let pen: CanvasRenderingContext2D | null = null
 const widthOf = ({ word }: { word: string }) => {
   pen ??= document.createElement('canvas').getContext('2d')!
@@ -50,8 +51,11 @@ export default function Magnets({ poems }: { poems: string[] }) {
 
   const change = (id: string, to: Partial<Tile>) => setTiles((all) => all.map((x) => (x.id === id ? { ...x, ...to } : x)))
   const drop = (id: string) => setTiles((all) => all.filter((x) => x.id !== id))
+  /** Hebrew lines run from the right: such tiles are laid out as in a mirror, and then turned back. */
+  const mirror = (all: Tile[]) => all.map((v) => ({ ...v, x: 1 - v.x - widthOf(v) / door.current!.clientWidth }))
   const add = (word: string, x?: number, y?: number) => {
-    const id = crypto.randomUUID(), wide = door.current!.clientWidth, all = latest.current
+    const id = crypto.randomUUID(), wide = door.current!.clientWidth, back = HEBREW.test(word)
+    const all = back ? mirror(latest.current) : latest.current
     let at = { x: x ?? 18 / wide, y: y ?? 22 }
     if (x === undefined && all.length) {
       // a pressed word goes on after the last one
@@ -60,22 +64,29 @@ export default function Magnets({ poems }: { poems: string[] }) {
       const fresh = line.length >= IN_LINE || end + widthOf({ word }) > wide - 10
       at = fresh ? { x: 18 / wide, y: Math.min(HIGH - 42, low + STEP) } : { x: end / wide, y: low }
     }
-    latest.current = [...all, { id, word, ...at, tilt: tilt() }]
+    const tile: Tile = { id, word, ...at, tilt: tilt() }
+    latest.current = [...latest.current, back && x === undefined ? mirror([tile])[0] : tile]
     setTiles(latest.current)
     return id
   }
 
-  const neat = (all: Tile[]) => tidy(all, door.current!.clientWidth, widthOf).map((x) => ({ ...x, y: Math.min(HIGH - 42, x.y) }))
+  const isHebrew = (all: Tile[]) => all.some((x) => HEBREW.test(x.word + (x.fits ?? '')))
+  /** `all` in reading order from the start of the line, `back` = that start is on the right. */
+  const neat = (all: Tile[], back: boolean) => {
+    const next = tidy(all, door.current!.clientWidth, widthOf).map((x) => ({ ...x, y: Math.min(HIGH - 42, x.y) }))
+    return back ? mirror(next) : next
+  }
   /** Lays out a beginning with gaps; the first gap is ready to be filled. */
   const begin = () => {
     const before = tiles, all = starts(lang), lines = all[turn.current++ % all.length]
-    const next = neat(lines.flatMap((line, row) => line.map((p, i): Tile => ({ id: crypto.randomUUID(), word: p.word, fits: p.fits, x: i / 100, y: row * 60, tilt: tilt() }))))
+    const next = neat(lines.flatMap((line, row) => line.map((p, i): Tile => ({ id: crypto.randomUUID(), word: p.word, fits: p.fits, x: i / 100, y: row * 60, tilt: tilt() }))), lang === 'he')
     setTiles(next)
     setGapId(next.find((x) => x.fits)?.id ?? null)
-    if (before.length) say({ en: 'A new beginning is on the door', ru: 'На дверце новое начало' }, () => { setTiles(before); setGapId(null) })
+    if (before.length) say({ en: 'A new beginning is on the door', ru: 'На дверце новое начало', he: 'התחלה חדשה על הדלת', fr: 'Un nouveau début est sur la porte' }, () => { setTiles(before); setGapId(null) })
   }
   const fill = (word: string) => {
-    const next = neat(tiles.map((x) => (x.id === gap!.id ? { ...x, word } : x)))
+    const back = isHebrew(tiles)
+    const next = neat((back ? mirror(tiles) : tiles).map((x) => (x.id === gap!.id ? { ...x, word } : x)), back)
     setTiles(next)
     setGapId(next.find((x) => x.fits && !x.word)?.id ?? null)
   }
@@ -167,7 +178,7 @@ export default function Magnets({ poems }: { poems: string[] }) {
       link.download = 'poem.png'
       link.click()
       setTimeout(() => URL.revokeObjectURL(link.href), 5000)
-      say({ en: 'Your poem is in your downloads', ru: 'Стихотворение сохранено в загрузки' })
+      say({ en: 'Your poem is in your downloads', ru: 'Стихотворение сохранено в загрузки', he: 'השיר שלכם בתיקיית ההורדות', fr: 'Ton poème est dans tes téléchargements' })
       if (ready.length >= ENOUGH) award('poem')
     }, 'image/png')
   }
@@ -175,7 +186,7 @@ export default function Magnets({ poems }: { poems: string[] }) {
     const before = tiles
     setTiles([])
     setGapId(null)
-    say({ en: 'The door is empty', ru: 'Дверца пуста' }, () => setTiles(before))
+    say({ en: 'The door is empty', ru: 'Дверца пуста', he: 'הדלת ריקה', fr: 'La porte est vide' }, () => setTiles(before))
   }
 
   return (
@@ -184,29 +195,29 @@ export default function Magnets({ poems }: { poems: string[] }) {
         <h2 id="magnets-h"><Text id="magnets.title" /></h2>
         <p><Text id="magnets.lead" area /></p>
       </div>
-      <div className="door" ref={door} dir="ltr" role="group" aria-label={t({ en: 'Your poem', ru: 'Твоё стихотворение' })} style={{ height: HIGH }}>
+      <div className="door" ref={door} dir="ltr" role="group" aria-label={t({ en: 'Your poem', ru: 'Твоё стихотворение', he: 'השיר שלכם', fr: 'Ton poème' })} style={{ height: HIGH }}>
         {tiles.map((x) => (
           <button
             key={x.id} className={'word' + (x.fits ? ' slot' : '') + (x.word ? '' : ' free') + (x === gap ? ' now' : '')}
-            aria-label={x.word ? undefined : t({ en: 'A gap', ru: 'Пропуск' })}
+            aria-label={x.word ? undefined : t({ en: 'A gap', ru: 'Пропуск', he: 'רווח', fr: 'Un espace vide' })}
             style={{ left: `${x.x * 100}%`, top: x.y, rotate: `${x.tilt}deg` }} onPointerDown={(e) => grab(e, x)} onKeyDown={keys(x)}
           >{x.word || '…'}</button>
         ))}
         {!tiles.length && (
           <div className="bare">
-            <p>{t({ en: 'New to this? Take a beginning and fill in the gaps. Or press any word below.', ru: 'Впервые? Возьми начало и заполни пропуски. Или нажми на любое слово внизу.' })}</p>
-            <button className="btn save" onClick={begin}>{t({ en: 'Give me a beginning', ru: 'Дай мне начало' })}</button>
+            <p>{t({ en: 'New to this? Take a beginning and fill in the gaps. Or press any word below.', ru: 'Впервые? Возьми начало и заполни пропуски. Или нажми на любое слово внизу.', he: 'פעם ראשונה? קחו התחלה והשלימו את הרווחים. או לחצו על כל מילה למטה.', fr: 'C’est la première fois ? Prends un début et complète-le. Ou appuie sur un mot ci-dessous.' })}</p>
+            <button className="btn save" onClick={begin}>{t({ en: 'Give me a beginning', ru: 'Дай мне начало', he: 'תנו לי התחלה', fr: 'Donne-moi un début' })}</button>
           </div>
         )}
       </div>
       {gap ? (
-        <div className="tray" role="group" aria-live="polite" aria-label={t({ en: 'What fits here', ru: 'Что сюда подходит' })}>
-          <div><small>{t({ en: 'What goes here?', ru: 'Что сюда поставить?' })}</small>
+        <div className="tray" role="group" aria-live="polite" aria-label={t({ en: 'What fits here', ru: 'Что сюда подходит', he: 'מה מתאים כאן', fr: 'Ce qui va ici' })}>
+          <div><small>{t({ en: 'What goes here?', ru: 'Что сюда поставить?', he: 'מה יבוא כאן?', fr: 'Que mettre ici ?' })}</small>
             <ul>{six.map((w) => <li key={w}><button className="word" aria-pressed={w === gap.word} onClick={() => fill(w)}>{w}</button></li>)}</ul>
           </div>
         </div>
       ) : (
-        <div className="tray" role="group" aria-label={t({ en: 'Words', ru: 'Слова' })}>
+        <div className="tray" role="group" aria-label={t({ en: 'Words', ru: 'Слова', he: 'מילים', fr: 'Mots' })}>
           {tray.map((g) => (
             <div key={g.kind}><small>{t(LABELS[g.kind])}</small>
               <ul>{g.words.map((w) => <li key={w}><button className="word" onPointerDown={(e) => grab(e, undefined, w)} onClick={() => !latest.current.some((x) => x.word === w) && add(w)}>{w}</button></li>)}</ul>
@@ -215,13 +226,13 @@ export default function Magnets({ poems }: { poems: string[] }) {
         </div>
       )}
       <div className="toolbar">
-        <button className="btn save" disabled={!ready.length} onClick={picture}>{t({ en: 'Save as a picture', ru: 'Сохранить картинкой' })}</button>
-        {tiles.length > 0 && <button className="btn" onClick={begin}>{t({ en: 'Another beginning', ru: 'Другое начало' })}</button>}
-        <button className="btn" disabled={tiles.length < 2} onClick={() => setTiles(neat(tiles))}>{t({ en: 'Straighten the lines', ru: 'Выровнять строки' })}</button>
-        {gap && gap.fits!.length > SIX && <button className="btn" onClick={() => setPage((n) => ((n + 1) * SIX < gap.fits!.length ? n + 1 : 0))}>{t({ en: 'Other words', ru: 'Другие слова' })}</button>}
-        {gap ? <button className="btn" onClick={() => setGapId(null)}>{t({ en: 'All words', ru: 'Все слова' })}</button>
-          : <button className="btn" onClick={() => setPool({ lang, words: words(lang, poems) })}>{t({ en: 'Other words', ru: 'Другие слова' })}</button>}
-        <button className="btn" disabled={!tiles.length} onClick={clear}>{t({ en: 'Clear', ru: 'Убрать всё' })}</button>
+        <button className="btn save" disabled={!ready.length} onClick={picture}>{t({ en: 'Save as a picture', ru: 'Сохранить картинкой', he: 'לשמור כתמונה', fr: 'Enregistrer en image' })}</button>
+        {tiles.length > 0 && <button className="btn" onClick={begin}>{t({ en: 'Another beginning', ru: 'Другое начало', he: 'התחלה אחרת', fr: 'Un autre début' })}</button>}
+        <button className="btn" disabled={tiles.length < 2} onClick={() => setTiles(isHebrew(tiles) ? neat(mirror(tiles), true) : neat(tiles, false))}>{t({ en: 'Straighten the lines', ru: 'Выровнять строки', he: 'ליישר את השורות', fr: 'Redresser les lignes' })}</button>
+        {gap && gap.fits!.length > SIX && <button className="btn" onClick={() => setPage((n) => ((n + 1) * SIX < gap.fits!.length ? n + 1 : 0))}>{t({ en: 'Other words', ru: 'Другие слова', he: 'מילים אחרות', fr: 'D’autres mots' })}</button>}
+        {gap ? <button className="btn" onClick={() => setGapId(null)}>{t({ en: 'All words', ru: 'Все слова', he: 'כל המילים', fr: 'Tous les mots' })}</button>
+          : <button className="btn" onClick={() => setPool({ lang, words: words(lang, poems) })}>{t({ en: 'Other words', ru: 'Другие слова', he: 'מילים אחרות', fr: 'D’autres mots' })}</button>}
+        <button className="btn" disabled={!tiles.length} onClick={clear}>{t({ en: 'Clear', ru: 'Убрать всё', he: 'לנקות הכול', fr: 'Tout enlever' })}</button>
       </div>
     </section>
   )

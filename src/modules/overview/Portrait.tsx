@@ -72,7 +72,7 @@ export function Portrait() {
               title: { en: 'Portrait', ru: 'Портрет', he: 'דיוקן', fr: 'Portrait' },
               values: { photo: portrait ?? '', ...split(raw('photo.tips'), 'tips'), ...split(raw('photo.facts'), 'facts') },
               fields: () => [
-                { key: 'photo', type: 'image', label: { en: 'Photo', ru: 'Фото' } },
+                { key: 'photo', type: 'image', label: { en: 'Photo', ru: 'Фото', he: 'תמונה', fr: 'Photo' } },
                 ...both('tips', { en: 'Tips about the site', ru: 'Подсказки о сайте' }, 'area', HINT),
                 ...both('facts', { en: 'Facts about the universe', ru: 'Факты о Вселенной' }, 'area', HINT),
               ],

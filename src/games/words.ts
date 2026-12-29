@@ -17,13 +17,24 @@ const RU = box(
   'ждёт поёт забывает идёт открывает хранит падает помнит смеётся молчит спит светится прячет отвечает растёт шепчет возвращается танцует слушает дышит тает бродит стучит мечтает летит верит',
   'тихо медленно маленький синий последний тёплый почти снова никогда здесь завтра старый зелёный рано мягкий пустой золотой далеко вместе всегда осторожно светлый вслух смелый сегодня вчера',
   'я ты мы и но не в на под без как где это мой твоя он она к с из у там ещё уже если когда')
+const HE = box(
+  'ירח תה סוס דרך גשם חתול חלון בוקר ים שלג אור שם נהר הר לחם נשימה צל קיץ רחוב ציפור גן שעון מכתב מנורה דלת אבן רוח חורף סירה תפוח יער נר שקט שיר רכבת מראה קומקום כלב לילה כוכב כיס אי מעיל הד',
+  'מחכה שר שוכח הולך פותח שומר נופל זוכר צוחק שותה ישן מסתובב זוהר מסתיר עונה גדל לוחש חוזר רוקד מקשיב נושם נמס משוטט דופק מזמזם חולם',
+  'לאט קטן כחול אחרון חם כמעט שוב אף־פעם כאן מחר ישן־נושן ירוק מוקדם רך ריק זהוב רחוק יחד תמיד בעדינות בהיר אבוד אמיץ היום אתמול בקול',
+  'אני את אתה אנחנו הוא היא של אבל לא ב על בלי מתחת זה עם אל מן אם כש כמו יש אין עוד כבר גם')
+const FR = box(
+  'lune thé cavalier route pluie chat fenêtre matin mer neige lumière nom rivière montagne pain souffle ombre été rue oiseau jardin horloge lettre lampe porte pierre vent hiver bateau pomme forêt bougie silence chanson train miroir bouilloire chien nuit étoile poche île manteau écho',
+  'attend chante oublie marche ouvre garde tombe rappelle rit boit dort tourne brille cache répond grandit murmure revient danse écoute respire fond erre frappe fredonne rêve',
+  'doucement lentement petit bleu dernier tiède presque encore jamais ici demain vieux vert tôt doux vide doré loin ensemble toujours clair perdu courageux hier aujourd’hui',
+  'le la les un une mon ta et mais pas dans sous sans est était je tu nous il elle de à avec sur personne ce si quand comme')
+const BOXES: Record<Lang, Box> = { en: EN, ru: RU, he: HE, fr: FR }
 /** This many are offered at a time, in the box and for a gap alike. */
 export const SIX = 6
 
 const shuffled = <T,>(list: T[], random: () => number): T[] => list.map((x) => [random(), x] as const).sort((a, b) => a[0] - b[0]).map(([, x]) => x)
 
 export function words(lang: Lang, poems: string[], random = Math.random): Record<Kind, string[]> {
-  const own = lang === 'ru' ? RU : EN, mine = Object.values(own).flat()
+  const own = BOXES[lang], mine = Object.values(own).flat()
   const theirs = lang === 'ru' ? [...new Set(poems.join(' ').toLowerCase().match(/[а-яё]+(?:-[а-яё]+)*/g) ?? [])].filter((w) => w.length > 2 && !mine.includes(w)) : []
   const some = (list: string[]) => shuffled(list, random).slice(0, SIX)
   return { things: some(own.things), does: some(own.does), how: some(own.how), small: some(own.small), poems: some(theirs) }
@@ -33,7 +44,7 @@ export function words(lang: Lang, poems: string[], random = Math.random): Record
  * Beginnings with gaps, to fill in word by word. "/" is a new line, (a|b|c) is a gap and what fits in it.
  * Every choice has to agree with the words around it, and with every choice in the other gaps. Twelve for each gap: two groups of six.
  */
-const STARTS: Record<'en' | 'ru', string[]> = {
+const STARTS: Record<Lang, string[]> = {
   en: [
     'The (moon|river|cat|window|garden|city|sea|street|clock|old house|lamp|forest) / is still (awake|asleep|blue|listening|dreaming|warm|singing|waiting|far away|here|open|humming) / I (drink my tea|count the stars|open the door|say nothing|hold my breath|light a candle|close my book|hum a tune|fold a letter|tie my shoes|water the plants|turn the page) / and (wait|smile|breathe|remember|listen|begin|stay|dream|laugh|go on|forget|sing)',
     'Somewhere a (bird|train|child|door|boat|violin|kettle|stranger|dog|lighthouse|poem|fox) / (sings|sleeps|laughs|waits|hums|wakes up|turns|shines|dreams|answers|hides|sighs) / without (me|a name|a map|hurry|fear|a reason|a sound|an end|asking|shoes|words|looking back)',
@@ -68,12 +79,36 @@ const STARTS: Record<'en' | 'ru', string[]> = {
     'Эта ночь сделана из (снега|бумаги|чая|стекла|молчания|старых писем|шагов|мёда|звёзд|музыки|дыма|чужих снов) / (осторожно|не спеши|тише|смотри|не трогай|послушай) / она (тает|звенит|обжигает|бьётся|всё слышит|помнит тебя|пахнет дождём|скоро кончится|не любит спешки|легко рвётся|светится|может запеть)',
     'Не (буди|торопи|зови|ругай|пугай|жди|забывай|прячь|теряй|ищи|отпускай|вини) (зиму|эту реку|моё сердце|старый дом|тишину|воробья|вчерашний день|детство|это слово|луну|море|осень) / пусть (ещё поспит|идёт как идёт|светит|немного побудет|звучит|молчит|растёт|живёт рядом|останется|отдохнёт|дышит|смеётся) / у нас (есть время|впереди вечер|ещё есть чай|одна дорога|всё хорошо|полно дел|тепло|целая жизнь|свои секреты|горит свет|завтра выходной|открыто окно)',
   ],
+  he: [
+    '(הירח|הנהר|החתול|החלון|הגן|הים|הרחוב|השעון|הבית הישן|היער|הפנס|הענן) / עדיין (ער|ישן|כחול|מקשיב|חולם|חם|שר|מחכה|רחוק|כאן|פתוח|שותק) / ואני (אשתה תה|אספור כוכבים|אפתח את הדלת|אשתוק|אדליק נר|אסגור את הספר|אזמזם מנגינה|אקפל מכתב|אשקה את הפרחים|אהפוך דף|אחכה|אזכור)',
+    'אי שם (ציפור|רכבת|ילדה|דלת|סירה|גיטרה|כלבה|מנורה|שועלה|אישה|חתולה|רוח) / (שרה|ישנה|צוחקת|מחכה|מזמזמת|מתעוררת|מסתובבת|זורחת|חולמת|עונה|מסתתרת|נאנחת) / בלי (שם|מפה|חיפזון|פחד|סיבה|רעש|סוף|נעליים|מילים|לשאול|להביט לאחור|למהר)',
+    'אם (יירד שלג|יכבה האור|יחזור הקיץ|תשתתק העיר|ייפסק הגשם|יתקרר התה|תתעורר הרוח|ייפול כוכב|יפרח הגן|ייסע האוטובוס האחרון|יירגע הים|איש לא יתקשר) / אני (אפתח חלון|ארתיח מים|אכתוב לך|אצא החוצה|אדליק מנורה|אשיר בשקט|אמצא את המפה|אדפוק על דלתך|אשב ליד החלון|אקרא לחתול|אוריד את השעון|אגלה לך סוד) / (ואתחיל מחדש|ואשאר קצת|ואשכח את הזמן|ואחכה לך|ואחייך|ואספור עד מאה|ואמשיך ללכת|ואניח לזה|ואזכור אותנו|ואאמין בזה|ולא אגיד דבר|ולא אפחד)',
+    '(השיר|הנהר|הזיכרון|החורף|הכוכב|הצל|השקט|הרחוב|המעיל|הבית|העץ|הלילה) שלי / (הולך|ישן|מזמזם|מחכה|נושם|זוהר|עומד|שר|חי|נח|חולם|שותק) לידי / ואף פעם לא שואל (למה|איפה|כמה זמן|מה שמי|בשביל מה|מתי|לאן|מי הייתי|אם הלכתי לאיבוד|על החורף|מה יהיה|מי אני)',
+    'תודה (לגשם|לחתול|לבוקר|לתה|לעיר|לרוח|לערב|לשלג|לגן|למנורה|לדרור|לירח) / על (השקט|האור הזה|הבית החם|הצחוק|השיחה הארוכה|הסבלנות|היום החדש|הדרך הנכונה|השיר|הנס הקטן|ההפסקה|הלחם החם) / מחר (ניפגש|נתחיל מחדש|נשיר יחד|נדבר|יהיה חם|יהיה אור|נשתוק יחד|נשתה תה|אחזור|יהיה קל יותר|נצא לדרך|נצחק)',
+    'שלום (חורף|יום שני|ים|שקט|עתיד|ירח|גשם|נדודי שינה|מעיל ישן|דרור|סתיו|ערפל) / (שמרתי על הסוד שלך|איבדתי את המכתב|אני עדיין כאן|כמעט לא ישנתי|זכרתי אותך|שמרתי לך מקום|השארתי את האור|מצאתי את המטרייה|שתיתי תה קר|סלחתי לך|חיכיתי לך|לא שכחתי) / בבקשה (לא ללכת|לבוא לתה|לדבר בשקט|לשבת לידי|לחכות קצת|לספר לי סיפור|להתקרב|לא לשכוח|להישאר|לדפוק קודם|לכתוב לי|לחזור)',
+    'איש לא סיפר (לשלג|לדרור|לנהר|לחתול|לירח|לשעון|לים|לגשם|לפסנתר|לערפל|לפנס|ללב) / שכבר (מאוחר|יום שני|חורף|הכול נגמר|חצות|סגור|חשוך|צפוף|אין לאן|אין איש|הגיע הזמן|הכול הוחלט) / אז הוא (ממשיך|שר בכל זאת|נכנס|נשאר|רוקד|מחכה לך|זוהר|צוחק|לא ממהר|מתחיל מחדש|לא מגלה|חולם)',
+    'בכיס שלי יש (מפתח|כרטיס|בלוט|מגדלור|ספטמבר|עלה יבש|מצפן|כפתור|חלום זר|כוכב|פתק|חול) / הוא (לא פותח כלום|זוכר את הים|לא שוקל דבר|מחמם לי את היד|מריח כמו קיץ|כבר לא שלי|מכיר את הדרך|זוהר בלילה|זקן ממני|מחכה לתורו|מזמזם כשהולכים|שומר סוד) / ואני (אחזיק בו חזק|אחייך|אלך מהר יותר|לא אגלה לאיש|אסמוך עליו|לא אביט לאחור|אלך הביתה|אשכח את הזמן|אתן אותו לך|אקשיב|אניח לו|אשמור עליו)',
+    'הבוקר (מגיע|דופק|נכנס|חוזר|מתגנב|מציץ) / עם (ידיים קרות|מטרייה רטובה|סל מלא|תוכנית חדשה|הרכבת הראשונה|שיר שאול|ריח של לחם|ציפור על הכתף|מחברת ריקה|שמש בכיס|רוח חמה|בשורה טובה) / ומבקש (תה|שקט|עוד דקה|חלון פתוח|סליחה|סיפור|קצת אור|חיוך|סוכר|חברה|לא להרעיש|לא למהר)',
+    'בין (השינה|הקיץ|השמיים|המילה|הדלת|האתמול|הנשימה|החוף|השאלה|הגשם|החורף|היד שלך) ובין (הבוקר|השלג|הים|השקט|החלון|המחר|האנחה|הסירה|התשובה|הגג|האביב|היד שלי) / יש (גשר קטן|חדר שקט|דקה אחת|שביל צר|ספסל ישן|מקום לשנינו|דלת פתוחה|דף ריק|הפסקה קצרה|חיים שלמים|אי ירוק|סוד) / ושם (הבית שלי|שרים צרצרים|תמיד אור|איש לא ממהר|צומח דשא|מותר לשתוק|יש ריח של תפוחים|מישהו מחכה|ישן החתול שלי|מתחיל שיר|נשמרים חלומות|נשאר חם)',
+  ],
+  fr: [
+    '(La lune|La rivière|La ville|La rue|La mer|La maison|La lampe|La forêt|La nuit|La neige|La porte|La montagne) / (dort encore|écoute|rêve|chante|attend|respire|murmure|brille|se tait|sourit|veille|hésite) / et moi je (bois mon thé|compte les étoiles|pousse la porte|ne dis rien|retiens mon souffle|ferme mon livre|cherche mes mots|plie une lettre|regarde par la fenêtre|tourne la page|fredonne|me souviens)',
+    'Quelque part (un oiseau|un train|un enfant|un bateau|un violon|un inconnu|un chien|un phare|un poème|un renard|un chat|un moineau) / (chante|dort|rit|attend|fredonne|se réveille|tourne|brille|rêve|répond|se cache|soupire) / sans (moi|nom|carte|hâte|peur|raison|bruit|fin|chaussures|mots|rien dire|se retourner)',
+    'Si (la neige tombe|la lumière s’éteint|l’été revient|la ville se tait|la pluie cesse|le thé refroidit|le vent se lève|une étoile tombe|le dernier bus s’en va|le jardin fleurit|personne n’appelle|la mer est calme) / je (t’écrirai|sortirai|mettrai l’eau à chauffer|chanterai tout bas|chercherai ma carte|frapperai à ta porte|m’assiérai à la fenêtre|rappellerai le chat|poserai ma montre|te dirai un secret|rallumerai la lampe|marcherai jusqu’à toi) / et (tout recommencera|je resterai un peu|je sourirai|j’oublierai l’heure|je t’attendrai|la nuit sera douce|je compterai jusqu’à cent|rien ne pressera|je n’aurai plus peur|nous serons deux|je me souviendrai|il fera clair)',
+    'Ma (rue|rivière|chanson|mémoire|maison|route|barque|joie|fenêtre|guitare|lampe|planète) / (dort|rêve|attend|respire|chante|veille|danse|brille|se tait|voyage|sourit|tremble) près de moi / et ne demande jamais (pourquoi|où|combien de temps|mon nom|à quoi bon|davantage|quand|qui j’étais|si je suis loin|de réponse|la suite|mon âge)',
+    'Merci (la pluie|le chat|le matin|le thé|la ville|le vent|le soir|la neige|le jardin|la lampe|le moineau|la lune) / pour (le silence|cette lumière|la maison tiède|les rires|la longue conversation|ta patience|ce jour nouveau|le bon chemin|la chanson|ce petit miracle|la pause|le pain chaud) / demain (reviens|reste avec moi|on se verra|on recommence|chante pour moi|réveille-moi|on parlera|sois là|apporte le soleil|ne tarde pas|emmène-moi|il fera beau)',
+    'Cher (hiver|lundi|inconnu|océan|silence|avenir|vieux manteau|moineau|brouillard|voisin|mois de mai|réverbère) / je (garde ton secret|n’ai pas lu ta lettre|suis encore là|ne dors presque plus|me souviens de toi|t’ai gardé une place|laisse la lumière|sais attendre|cherche ton parapluie|bois du thé froid|te pardonne|voudrais comprendre) / s’il te plaît (écris-moi|ne pars pas|viens prendre le thé|parle doucement|assieds-toi|attends un peu|raconte-moi une histoire|approche|n’oublie pas|reste|frappe avant d’entrer|reviens)',
+    'Le matin (arrive|frappe|entre|revient|se glisse|regarde) / avec (les mains froides|un parapluie mouillé|un panier plein|un nouveau plan|le premier tramway|une chanson empruntée|l’odeur du pain|un oiseau sur l’épaule|un carnet vide|le soleil en poche|un vent tiède|de bonnes nouvelles) / et demande (du thé|le silence|encore une minute|une fenêtre ouverte|pardon|une histoire|un peu de lumière|un sourire|son chemin|du sucre|de la compagnie|l’heure)',
+    'Apprends-moi à (tomber|attendre|chanter|briller|flotter|fondre|grandir|respirer|voler|pardonner|danser|me taire) / comme (la neige|la rivière|la lune|l’herbe|un arbre|la mer|un oiseau|une bougie|un nuage|le feu|un chat|le vent) / et à (ne pas avoir peur|ne rien attendre|recommencer|aimer les petites choses|rester près de toi|prendre mon temps|croire au matin|rire|rester moi-même|rentrer|lâcher prise|ne pas me retourner)',
+    'Quand je serai (un arbre|une rivière|la pluie|un nuage|un réverbère|un oiseau|un phare|la mer|une maison|un escalier|une chanson|le vent) / viens (me voir|tôt|sans parapluie|avec des amis|te taire|pieds nus|en hiver|sans raison|après le travail|quand tu es triste|rire|avec un livre) / je (t’attendrai|brillerai pour toi|me souviendrai de tout|chanterai tout bas|serai tout près|veillerai sur toi|compterai les oiseaux|te raconterai des histoires|serai chez moi|grandirai encore|ferai du thé|te reconnaîtrai)',
+    'Cette nuit est faite de (neige|papier|thé|verre|silence|vieilles lettres|plumes|miel|poussière|musique|fumée|rêves) / (doucement|attention|patience|chut|courage|lentement) / elle (fond|sonne|brûle|se brise|entend tout|se souvient de toi|sent la pluie|finit bientôt|déteste la hâte|se déchire|brille|va chanter)',
+  ],
 }
 /** One tile: a word, or a gap with everything that fits. */
 export type Piece = { word: string; fits?: string[] }
 const read = (s: string, random: () => number): Piece[][] =>
   s.split(' / ').map((line) => [...line.matchAll(/\(([^)]+)\)|[^\s()]+/g)].map((m) => (m[1] ? { word: '', fits: shuffled(m[1].split('|'), random) } : { word: m[0] })))
-export const starts = (lang: Lang, random = Math.random) => STARTS[lang === 'ru' ? 'ru' : 'en'].map((s) => read(s, random))
+export const starts = (lang: Lang, random = Math.random) => STARTS[lang].map((s) => read(s, random))
 
 /** Puts tiles into even lines: whatever is about as high as its neighbour belongs to the same line. `wide` = how wide each word is. */
 export const STEP = 48

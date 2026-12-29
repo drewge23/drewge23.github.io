@@ -40,23 +40,23 @@ export default function FunctionsGame() {
       <p>{t(task.text)}</p>
       <p className="mono" dir="ltr">{task.name}({task.tests[0][0].map((a) => JSON.stringify(a)).join(', ')}) → {JSON.stringify(task.tests[0][1])}</p>
       <textarea className="code" dir="ltr" rows={Math.max(6, code.split('\n').length + 1)} value={code} onChange={(e) => write(e.target.value)}
-        aria-label={t({ en: 'Your code', ru: 'Твой код' })} spellCheck={false} autoCapitalize="off" autoCorrect="off" autoComplete="off" wrap="off" />
+        aria-label={t({ en: 'Your code', ru: 'Твой код', he: 'הקוד שלכם', fr: 'Ton code' })} spellCheck={false} autoCapitalize="off" autoCorrect="off" autoComplete="off" wrap="off" />
       <div className="toolbar">
-        <button className="btn save" onClick={check}>{t({ en: 'Run', ru: 'Запустить' })}</button>
-        {code !== task.start && <button className="btn" onClick={() => write(task.start)}>{t({ en: 'Start over', ru: 'Заново' })}</button>}
-        {good && at + 1 < TASKS.length && <button className="btn" onClick={() => go(at + 1)}>{t({ en: 'Next one', ru: 'Дальше' })}</button>}
+        <button className="btn save" onClick={check}>{t({ en: 'Run', ru: 'Запустить', he: 'הרצה', fr: 'Lancer' })}</button>
+        {code !== task.start && <button className="btn" onClick={() => write(task.start)}>{t({ en: 'Start over', ru: 'Заново', he: 'מהתחלה', fr: 'Recommencer' })}</button>}
+        {good && at + 1 < TASKS.length && <button className="btn" onClick={() => go(at + 1)}>{t({ en: 'Next one', ru: 'Дальше', he: 'הבא', fr: 'Suivant' })}</button>}
       </div>
       <div role="status">
-        {verdict === 'running' ? <p>{t({ en: 'Running…', ru: 'Выполняется…' })}</p>
-          : verdict === 'late' ? <p>{t({ en: 'It took more than two seconds, so it was stopped. An endless loop, perhaps?', ru: 'Прошло больше двух секунд, и код остановлен. Может, бесконечный цикл?' })}</p>
+        {verdict === 'running' ? <p>{t({ en: 'Running…', ru: 'Выполняется…', he: 'רץ…', fr: 'En cours…' })}</p>
+          : verdict === 'late' ? <p>{t({ en: 'It took more than two seconds, so it was stopped. An endless loop, perhaps?', ru: 'Прошло больше двух секунд, и код остановлен. Может, бесконечный цикл?', he: 'זה לקח יותר משתי שניות, ולכן הקוד נעצר. אולי לולאה אינסופית?', fr: 'Plus de deux secondes, donc le code a été arrêté. Une boucle infinie, peut-être ?' })}</p>
           : !verdict ? null
-          : verdict.ok ? <p><b>{t({ en: 'All tests passed!', ru: 'Все проверки пройдены!' })}</b></p>
+          : verdict.ok ? <p><b>{t({ en: 'All tests passed!', ru: 'Все проверки пройдены!', he: 'כל הבדיקות עברו!', fr: 'Tous les tests passent !' })}</b></p>
           : 'error' in verdict ? <p className="mono" dir="ltr">{verdict.error}</p>
-          : <p className="mono" dir="ltr">{task.name}({verdict.args.map((a) => JSON.stringify(a)).join(', ')}) → {verdict.got}, {t({ en: 'should be', ru: 'а должно быть' })} {verdict.want}</p>}
+          : <p className="mono" dir="ltr">{task.name}({verdict.args.map((a) => JSON.stringify(a)).join(', ')}) → {verdict.got}, {t({ en: 'should be', ru: 'а должно быть', he: 'צריך להיות', fr: 'attendu :' })} {verdict.want}</p>}
       </div>
       <div key={task.id}>
-        <details><summary>{t({ en: 'A hint', ru: 'Подсказка' })}</summary><p>{t(task.hint)}</p></details>
-        <details><summary>{t({ en: 'The solution', ru: 'Решение' })}</summary><pre className="code" dir="ltr">{task.solution}</pre></details>
+        <details><summary>{t({ en: 'A hint', ru: 'Подсказка', he: 'רמז', fr: 'Un indice' })}</summary><p>{t(task.hint)}</p></details>
+        <details><summary>{t({ en: 'The solution', ru: 'Решение', he: 'הפתרון', fr: 'La solution' })}</summary><pre className="code" dir="ltr">{task.solution}</pre></details>
       </div>
     </div>
   )

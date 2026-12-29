@@ -2,16 +2,16 @@ import type { L } from '../../core/i18n'
 
 /** Tags with a translation. Anything else Andrei types becomes a tag too, shown the way it is typed. */
 export const TAGS: Record<string, L> = {
-  fiction: { en: 'Fiction', ru: 'Художественное' },
-  myths: { en: 'Myths and epics', ru: 'Мифы и эпос' },
-  spirit: { en: 'Religion and wisdom', ru: 'Религия и мудрость' },
-  history: { en: 'History', ru: 'История' },
-  science: { en: 'Science', ru: 'Наука' },
-  'Self-help': { en: 'Self-help', ru: 'Саморазвитие' },
-  psychology: { en: 'Psychology', ru: 'Психология' },
-  health: { en: 'Health', ru: 'Здоровье' },
-  words: { en: 'Words and speech', ru: 'Слово и речь' },
-  chess: { en: 'Chess', ru: 'Шахматы' },
+  fiction: { en: 'Fiction', ru: 'Художественное', he: 'סיפורת', fr: 'Fiction' },
+  myths: { en: 'Myths and epics', ru: 'Мифы и эпос', he: 'מיתוסים ואפוסים', fr: 'Mythes et épopées' },
+  spirit: { en: 'Religion and wisdom', ru: 'Религия и мудрость', he: 'דת וחוכמה', fr: 'Religion et sagesse' },
+  history: { en: 'History', ru: 'История', he: 'היסטוריה', fr: 'Histoire' },
+  science: { en: 'Science', ru: 'Наука', he: 'מדע', fr: 'Science' },
+  'Self-help': { en: 'Self-help', ru: 'Саморазвитие', he: 'התפתחות אישית', fr: 'Développement personnel' },
+  psychology: { en: 'Psychology', ru: 'Психология', he: 'פסיכולוגיה', fr: 'Psychologie' },
+  health: { en: 'Health', ru: 'Здоровье', he: 'בריאות', fr: 'Santé' },
+  words: { en: 'Words and speech', ru: 'Слово и речь', he: 'מילים ודיבור', fr: 'Mots et parole' },
+  chess: { en: 'Chess', ru: 'Шахматы', he: 'שחמט', fr: 'Échecs' },
 }
 export const nameOf = (tag: string): L => TAGS[tag] ?? { en: tag, ru: tag }
 

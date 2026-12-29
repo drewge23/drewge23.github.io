@@ -65,7 +65,7 @@ export function Books() {
       {items.length > 0 && (
         <div className="piles">
           {Array.from({ length: piles }, (_, n) => (
-            <ul key={n} className="pile" aria-label={`${t({ en: 'Pile', ru: 'Стопка' })} ${n + 1}`}>
+            <ul key={n} className="pile" aria-label={`${t({ en: 'Pile', ru: 'Стопка', he: 'ערימה', fr: 'Pile' })} ${n + 1}`}>
               {shown.slice(n * high, (n + 1) * high).map((b) => {
                 const h = hash(b.id)
                 return (
@@ -106,19 +106,19 @@ function OpenBook({ book, cover, at, of, flip, close, controls }: { book: Book; 
       }}
     >
       <div className="leaf">
-        <button className="shut" aria-label={t({ en: 'Close', ru: 'Закрыть' })} onClick={() => ref.current!.close()}>×</button>
-        {flip && <button className="turn-back" onClick={() => flip(-1)} aria-label={t({ en: 'Previous book', ru: 'Предыдущая книга' })}><span className="arrow">←</span></button>}
+        <button className="shut" aria-label={t({ en: 'Close', ru: 'Закрыть', he: 'סגירה', fr: 'Fermer' })} onClick={() => ref.current!.close()}>×</button>
+        {flip && <button className="turn-back" onClick={() => flip(-1)} aria-label={t({ en: 'Previous book', ru: 'Предыдущая книга', he: 'הספר הקודם', fr: 'Livre précédent' })}><span className="arrow">←</span></button>}
         <article key={book.id} aria-live="polite">
           <h2 id="open-book-h" style={{ background: cover }}>{t(book.title)}</h2>
           {by && <p className="by">{by}</p>}
           {(book.tags?.length ?? 0) > 0 && <p className="labels">{book.tags!.map((x) => <span key={x}>{t(nameOf(x))}</span>)}</p>}
           <p className={'prose' + (text ? '' : ' hint')}>{text || (owner
             ? t({ en: 'No description yet. Press the pencil to write one.', ru: 'Описания пока нет. Нажми на карандаш, чтобы его написать.' })
-            : t({ en: 'I haven’t written about this one yet.', ru: 'Про эту книгу я пока ничего не написал.' }))}</p>
-          {book.url && <a href={book.url} {...outside}>{t({ en: 'More about the book', ru: 'Подробнее о книге' })}</a>}
+            : t({ en: 'I haven’t written about this one yet.', ru: 'Про эту книгу я пока ничего не написал.', he: 'עוד לא כתבתי על הספר הזה.', fr: 'Je n’ai encore rien écrit sur celui-ci.' }))}</p>
+          {book.url && <a href={book.url} {...outside}>{t({ en: 'More about the book', ru: 'Подробнее о книге', he: 'עוד על הספר', fr: 'En savoir plus sur le livre' })}</a>}
           {controls}
         </article>
-        {flip && <button className="turn-on" onClick={() => flip(1)} aria-label={t({ en: 'Next book', ru: 'Следующая книга' })}><span className="arrow">→</span></button>}
+        {flip && <button className="turn-on" onClick={() => flip(1)} aria-label={t({ en: 'Next book', ru: 'Следующая книга', he: 'הספר הבא', fr: 'Livre suivant' })}><span className="arrow">→</span></button>}
         <p className="mono count">{at} / {of}</p>
       </div>
     </dialog>

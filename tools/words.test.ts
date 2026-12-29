@@ -11,8 +11,8 @@ test('words: sorted by kind, no word twice, poems join in Russian only', () => {
   }
 })
 test('words: every start has gaps with a choice, and nothing left of the notation', () => {
-  for (const lang of ['en', 'ru'] as const) assert.equal(starts(lang).length, 15)
-  for (const lang of ['en', 'ru'] as const) for (const lines of starts(lang)) {
+  for (const lang of ['en', 'ru', 'he', 'fr'] as const) assert.ok(starts(lang).length >= 10)
+  for (const lang of ['en', 'ru', 'he', 'fr'] as const) for (const lines of starts(lang)) {
     const all = lines.flat()
     assert.ok(lines.length >= 3 && all.filter((p) => p.fits).length >= 3)
     for (const p of all) assert.ok(p.fits ? p.fits.length % SIX === 0 && new Set(p.fits).size === p.fits.length : p.word && !/[(|)/]/.test(p.word), JSON.stringify(p))

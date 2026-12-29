@@ -14,7 +14,7 @@ export function NotFound() {
       <div className="page-head">
         <Title id="lost.title" fill="var(--pink)" />
         <p className="lead"><Text id="lost.text" area /></p>
-        <Link to="/" className="btn">{t({ en: 'Go to the overview', ru: 'На главную' })}</Link>
+        <Link to="/" className="btn">{t({ en: 'Go to the overview', ru: 'На главную', he: 'לעמוד הראשי', fr: 'Aller à l’accueil' })}</Link>
       </div>
       <Slot><Lost /></Slot>
     </div>

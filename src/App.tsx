@@ -101,8 +101,8 @@ export function App() {
             <current.Page />
           ) : !lost ? (
             <div className="box soon">
-              <h1>{t({ en: 'This tab only exists in Russian', ru: 'Эта вкладка на другом языке' })}</h1>
-              <button className="btn" onClick={() => setLang(known!.langs![0])}>{t({ en: 'Switch to Russian', ru: 'Переключить язык' })}</button>
+              <h1>{t({ en: 'This tab only exists in Russian', ru: 'Эта вкладка на другом языке', he: 'הלשונית הזאת קיימת רק ברוסית', fr: 'Cet onglet n’existe qu’en russe' })}</h1>
+              <button className="btn" onClick={() => setLang(known!.langs![0])}>{t({ en: 'Switch to Russian', ru: 'Переключить язык', he: 'לעבור לרוסית', fr: 'Passer au russe' })}</button>
             </div>
           ) : (
             <NotFound />

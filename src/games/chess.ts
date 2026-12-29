@@ -151,15 +151,15 @@ export const puzzleDepth = ({ fen }: Puzzle) => {
 }
 
 /** Well-known patterns and finishes, easier ones first. `n` = mate in how many moves; the first move is always the only one (see the tests). */
-export const PRACTICE: { fen: string; n: number; en?: string; ru?: string }[] = [
+export const PRACTICE: { fen: string; n: number; en?: string; ru?: string; he?: string; fr?: string }[] = [
   { fen: '5r1k/4Nppp/8/8/7Q/3R4/6PP/6K1 w - - 0 1', n: 2 },
   { fen: 'r6k/6pp/7N/8/8/1Q6/6PP/6K1 w - - 0 1', n: 2 },
   { fen: '8/k1P5/2K5/8/8/8/8/8 w - - 0 1', n: 2 },
-  { fen: '4kb1r/p2n1ppp/4q3/4p1B1/4P3/1Q6/PPP2PPP/2KR4 w k - 0 1', n: 2, en: 'Morphy at the opera, Paris 1858.', ru: 'Морфи в опере, Париж, 1858.' },
+  { fen: '4kb1r/p2n1ppp/4q3/4p1B1/4P3/1Q6/PPP2PPP/2KR4 w k - 0 1', n: 2, en: 'Morphy at the opera, Paris 1858.', ru: 'Морфи в опере, Париж, 1858.', he: 'מורפי באופרה, פריז 1858.', fr: 'Morphy à l’opéra, Paris 1858.' },
   { fen: '8/R4P2/7k/8/5K2/8/8/8 w - - 0 1', n: 2 },
-  { fen: 'kbK5/pp6/1P6/8/8/8/8/R7 w - - 0 1', n: 2, en: 'A problem by Paul Morphy.', ru: 'Задача Пола Морфи.' },
-  { fen: 'r1bk2nr/p2p1pNp/n2B4/1p1NP2P/6P1/3P1Q2/P1P1K3/q5b1 w - - 0 1', n: 2, en: 'Anderssen against Kieseritzky, London 1851.', ru: 'Андерсен против Кизерицкого, Лондон, 1851.' },
+  { fen: 'kbK5/pp6/1P6/8/8/8/8/R7 w - - 0 1', n: 2, en: 'A problem by Paul Morphy.', ru: 'Задача Пола Морфи.', he: 'תרגיל של פול מורפי.', fr: 'Un problème de Paul Morphy.' },
+  { fen: 'r1bk2nr/p2p1pNp/n2B4/1p1NP2P/6P1/3P1Q2/P1P1K3/q5b1 w - - 0 1', n: 2, en: 'Anderssen against Kieseritzky, London 1851.', ru: 'Андерсен против Кизерицкого, Лондон, 1851.', he: 'אנדרסן נגד קיזריצקי, לונדון 1851.', fr: 'Anderssen contre Kieseritzky, Londres 1851.' },
   { fen: 'r5k1/5Npp/8/8/2Q5/8/6PP/6K1 w - - 0 1', n: 3 },
-  { fen: 'rnb1kb1r/pp3ppp/2p5/4q3/4n3/3Q4/PPPB1PPP/2KR1BNR w kq - 0 1', n: 3, en: 'Réti against Tartakower, Vienna 1910.', ru: 'Рети против Тартаковера, Вена, 1910.' },
-  { fen: '1r4r1/pbpknp1p/1b3P2/8/8/B1PB1q2/P4PPP/3R2K1 w - - 0 1', n: 3, en: 'Anderssen against Dufresne, Berlin 1852.', ru: 'Андерсен против Дюфреня, Берлин, 1852.' },
+  { fen: 'rnb1kb1r/pp3ppp/2p5/4q3/4n3/3Q4/PPPB1PPP/2KR1BNR w kq - 0 1', n: 3, en: 'Réti against Tartakower, Vienna 1910.', ru: 'Рети против Тартаковера, Вена, 1910.', he: 'רטי נגד טרטקובר, וינה 1910.', fr: 'Réti contre Tartakover, Vienne 1910.' },
+  { fen: '1r4r1/pbpknp1p/1b3P2/8/8/B1PB1q2/P4PPP/3R2K1 w - - 0 1', n: 3, en: 'Anderssen against Dufresne, Berlin 1852.', ru: 'Андерсен против Дюфреня, Берлин, 1852.', he: 'אנדרסן נגד דופרן, ברלין 1852.', fr: 'Anderssen contre Dufresne, Berlin 1852.' },
 ]

@@ -21,11 +21,11 @@ export function Gaps() {
   const go = (n: number) => { setAt(n); setSolved('') }
   return (
     <div className="box puzzle">
-      <div className="choices" role="group" aria-label={t({ en: 'Language', ru: 'Язык' })}>
+      <div className="choices" role="group" aria-label={t({ en: 'Language', ru: 'Язык', he: 'שפה', fr: 'Langue' })}>
         {TONGUES.map((x) => <button key={x.id} className={'btn' + (x === tongue ? ' save' : '')} aria-pressed={x === tongue} onClick={() => { setTongue(x); setAt(first(x)); setSolved('') }}>{t(x.name)}</button>)}
       </div>
       <Levels count={tongue.gaps.length} at={at} go={go} done={(i) => did('language', tongue.gaps[i].id)} />
-      <p className="sentence" lang={tongue.id} dir={dir}>{before}{done && solved === g.id ? <b className="full">{g.options[0]}</b> : <b aria-label={t({ en: 'gap', ru: 'пропуск' })}>&emsp;&emsp;</b>}{after}</p>
+      <p className="sentence" lang={tongue.id} dir={dir}>{before}{done && solved === g.id ? <b className="full">{g.options[0]}</b> : <b aria-label={t({ en: 'gap', ru: 'пропуск', he: 'רווח להשלמה', fr: 'mot manquant' })}>&emsp;&emsp;</b>}{after}</p>
       <Choice key={g.id} options={g.options} dir={dir} why={t(g.why)} right={() => { setSolved(g.id); award('language', g.id) }}
         next={at + 1 < tongue.gaps.length ? () => go(at + 1) : undefined} />
     </div>
@@ -43,7 +43,7 @@ export function Friends() {
       <Levels count={FRIENDS.length} at={at} go={setAt} done={(i) => did('language', FRIENDS[i].id)} />
       <p className="hint">{t(f.tongue)}</p>
       <p className="sentence" dir={f.rtl ? 'rtl' : 'ltr'}>{f.text}</p>
-      <p>{t({ en: 'What does it mean?', ru: 'Что это значит?' })}</p>
+      <p>{t({ en: 'What does it mean?', ru: 'Что это значит?', he: 'מה זה אומר?', fr: 'Qu’est-ce que ça veut dire ?' })}</p>
       <Choice key={f.id} options={f.options.map(t)} why={t(f.why)} right={() => award('language', f.id)} next={at + 1 < FRIENDS.length ? () => setAt(at + 1) : undefined} />
     </div>
   )

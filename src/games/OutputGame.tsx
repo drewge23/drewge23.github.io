@@ -15,7 +15,7 @@ export default function OutputGame() {
       <Levels count={SNIPPETS.length} at={at} go={setAt} done={(i) => did('code', SNIPPETS[i].id)} />
       <p className="hint">{s.in}</p>
       <pre className="code" dir="ltr" tabIndex={0}>{s.code}</pre>
-      <Choice key={s.id} dir="ltr" options={s.options.map((o) => (o === '(error)' ? t({ en: 'an error', ru: 'ошибку' }) : o))} why={t(s.why)}
+      <Choice key={s.id} dir="ltr" options={s.options.map((o) => (o === '(error)' ? t({ en: 'an error', ru: 'ошибку', he: 'שגיאה', fr: 'une erreur' }) : o))} why={t(s.why)}
         right={() => award('code', s.id)} next={at + 1 < SNIPPETS.length ? () => setAt(at + 1) : undefined} />
     </div>
   )

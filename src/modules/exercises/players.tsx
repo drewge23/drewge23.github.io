@@ -24,7 +24,7 @@ function StartStop({ clock }: { clock: ReturnType<typeof useClock> }) {
   const running = clock.passed !== null && !clock.over
   return (
     <button className="btn save" onClick={running ? clock.stop : clock.begin}>
-      {running ? t({ en: 'Stop', ru: 'Стоп' }) : clock.over ? t({ en: 'Once more', ru: 'Ещё раз' }) : t({ en: 'Start', ru: 'Начать' })}
+      {running ? t({ en: 'Stop', ru: 'Стоп', he: 'עצירה', fr: 'Stop' }) : clock.over ? t({ en: 'Once more', ru: 'Ещё раз', he: 'עוד פעם', fr: 'Encore une fois' }) : t({ en: 'Start', ru: 'Начать', he: 'התחלה', fr: 'Commencer' })}
     </button>
   )
 }
@@ -36,7 +36,7 @@ function Timer({ item, done }: Play) {
   const share = (clock.passed ?? 0) / total
   return (
     <div className="player">
-      <svg className="dial" viewBox="0 0 200 200" role="timer" aria-label={`${left} ${t({ en: 'seconds left', ru: 'секунд осталось' })}`}>
+      <svg className="dial" viewBox="0 0 200 200" role="timer" aria-label={`${left} ${t({ en: 'seconds left', ru: 'секунд осталось', he: 'שניות נותרו', fr: 'secondes restantes' })}`}>
         <circle cx="100" cy="100" r="90" fill="#fff" stroke="#111" strokeWidth="3" />
         <circle cx="100" cy="100" r="44" fill="none" stroke="var(--orange)" strokeWidth="88" strokeDasharray={`${share * 2 * Math.PI * 44} 999`} transform="rotate(-90 100 100)" />
         <circle cx="100" cy="100" r="52" fill="#fff" stroke="#111" strokeWidth="3" />

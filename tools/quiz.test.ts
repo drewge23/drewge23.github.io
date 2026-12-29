@@ -4,9 +4,9 @@ import { TEXTS } from '../src/content/site.ts'
 import { blank, fits, happiness, linesOf, listOf, nextGap, ranked, REASONS, REVERSED, STATEMENTS, thing, THINGS } from '../src/modules/quiz/quiz.ts'
 
 test('questionnaires: every language has all the lines, and every thing has a name and a description', () => {
-  for (const lang of ['en', 'ru'] as const) {
-    assert.equal(new Set(linesOf(TEXTS['happy.items'][lang])).size, STATEMENTS)
-    const things = linesOf(TEXTS['fit.items'][lang]).map(thing)
+  for (const lang of ['en', 'ru', 'he', 'fr'] as const) {
+    assert.equal(new Set(linesOf(TEXTS['happy.items'][lang]!)).size, STATEMENTS)
+    const things = linesOf(TEXTS['fit.items'][lang]!).map(thing)
     assert.equal(things.length, THINGS)
     assert.ok(things.every((x) => x.name && x.about))
   }

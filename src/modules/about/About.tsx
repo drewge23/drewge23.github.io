@@ -41,7 +41,7 @@ export function About() {
       fields: () => [
         ...both('title', name), YEARS,
         ...(list === 'records' ? both('value', { en: 'Result', ru: 'Результат' }, 'text', { en: 'The big number, such as “1,204 people”.', ru: 'Главная цифра, например «1204 человека».' }) : []),
-        ...both('place', { en: 'Where', ru: 'Где' }), ...both('text', { en: 'Details', ru: 'Подробности' }, 'area'), LINK, VISIBILITY,
+        ...both('place', { en: 'Where', ru: 'Где', he: 'איפה', fr: 'Où' }), ...both('text', { en: 'Details', ru: 'Подробности' }, 'area'), LINK, VISIBILITY,
       ],
       check: (v) => (readBoth(v, 'title').en ? badLink(v) : NEEDS_NAME),
       onSave: (v) => put({
@@ -63,7 +63,7 @@ export function About() {
   const sorted = arrange(STORIES.flatMap(({ list }) => lists[list].items))
   const trips = [...sorted.dated, ...sorted.undated].map((s) => ({
     id: s.id, title: withFlags(s.title), place: withFlags(s.place), text: [s.value && t(s.value), t(s.text)].filter(Boolean).join('\n'), url: s.url,
-    years: neat(s.years, t({ en: 'now', ru: 'сейчас', he: 'היום' })),
+    years: neat(s.years, t({ en: 'now', ru: 'сейчас', he: 'היום', fr: 'aujourd’hui' })),
   }))
   const flagged = (s: Story) => flagsIn(s.title.en + s.place.en + s.title.ru + s.place.ru).length > 0
   const map = owner || photos.some((p) => p.country) || trips.some((x) => flagsIn(x.title + x.place).length > 0)
@@ -111,5 +111,5 @@ export function About() {
 
 function Waiting() {
   const { t } = useI18n()
-  return <div className="globe-wait"><div className="waiting"><i /><i /><i /><p>{t({ en: 'Loading the globe', ru: 'Загружаю глобус' })}</p></div></div>
+  return <div className="globe-wait"><div className="waiting"><i /><i /><i /><p>{t({ en: 'Loading the globe', ru: 'Загружаю глобус', he: 'הגלובוס נטען', fr: 'Chargement du globe' })}</p></div></div>
 }

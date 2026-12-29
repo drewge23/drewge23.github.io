@@ -66,7 +66,7 @@ export function Exercises({ group }: { group: Group }) {
       <Empty show={!items.length} />
       {item && Player && (
         <div className={items.length > 1 ? 'split' : undefined}>
-          {items.length > 1 && <ul className="picker" aria-label={t({ en: 'All exercises', ru: 'Все упражнения' })}>
+          {items.length > 1 && <ul className="picker" aria-label={t({ en: 'All exercises', ru: 'Все упражнения', he: 'כל התרגילים', fr: 'Tous les exercices' })}>
             {items.map((e) => (
               <li key={e.id}>
                 <button aria-pressed={e === item} style={{ '--tab': KINDS.find((k) => k.id === e.kind)!.color } as React.CSSProperties} onClick={() => setOpenId(e.id)}>

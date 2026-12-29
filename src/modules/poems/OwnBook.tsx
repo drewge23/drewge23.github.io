@@ -19,7 +19,7 @@ export function OwnBook() {
   const same = (s: string) => ({ en: s.trim(), ru: s.trim() })
   const open = () =>
     edit({
-      title: { en: 'My book', ru: 'Моя книга' },
+      title: { en: 'My book', ru: 'Моя книга', he: 'הספר שלי', fr: 'Mon livre' },
       values: { ...split(raw('book.title'), 'title'), ...split(raw('book.text'), 'text'), url, size },
       fields: () => [
         ...both('title', { en: 'Title', ru: 'Название' }), ...both('text', { en: 'A few words about it', ru: 'Пара слов о ней' }, 'area'),
@@ -45,7 +45,7 @@ export function OwnBook() {
         <h2 id="own-book-h">{text('book.title')}{owner && <Pencil label={text('book.title')} onClick={open} />}</h2>
         {about && <p className="prose">{about}</p>}
         {url
-          ? <a className="btn save" href={url} {...outside}>{t({ en: 'Download', ru: 'Скачать' })}{size && ` (${size})`}</a>
+          ? <a className="btn save" href={url} {...outside}>{t({ en: 'Download', ru: 'Скачать', he: 'הורדה', fr: 'Télécharger' })}{size && ` (${size})`}</a>
           : <p className="hint">{t({ en: 'No link to the file yet, so visitors don’t see this block.', ru: 'Ссылки на файл пока нет, поэтому гости этот блок не видят.' })}</p>}
       </div>
     </section>

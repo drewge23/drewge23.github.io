@@ -19,7 +19,7 @@ export function Mindfulness() {
       values: { ...split(m?.name, 'name'), ...split(m?.text, 'text'), ...split(m?.when, 'when'), ...split(m?.place, 'place'), url: m?.url ?? '', visible: m?.visible ?? 'private' },
       fields: () => [
         ...both('name', { en: 'Name', ru: 'Название' }), ...both('text', { en: 'About', ru: 'О группе' }, 'area'),
-        ...both('when', { en: 'When', ru: 'Когда' }), ...both('place', { en: 'Where', ru: 'Где' }),
+        ...both('when', { en: 'When', ru: 'Когда', he: 'מתי', fr: 'Quand' }), ...both('place', { en: 'Where', ru: 'Где', he: 'איפה', fr: 'Où' }),
         { ...LINK, label: { en: 'Link to join', ru: 'Ссылка для записи' } }, VISIBILITY,
       ],
       check: (v) => (readBoth(v, 'name').en ? badLink(v) : NEEDS_NAME),
@@ -42,11 +42,11 @@ export function Mindfulness() {
             <p className="prose">{t(m.text)}</p>
             {(t(m.when) || t(m.place)) && (
               <dl>
-                {t(m.when) && <><dt>{t({ en: 'When', ru: 'Когда' })}</dt><dd>{t(m.when)}</dd></>}
-                {t(m.place) && <><dt>{t({ en: 'Where', ru: 'Где' })}</dt><dd>{t(m.place)}</dd></>}
+                {t(m.when) && <><dt>{t({ en: 'When', ru: 'Когда', he: 'מתי', fr: 'Quand' })}</dt><dd>{t(m.when)}</dd></>}
+                {t(m.place) && <><dt>{t({ en: 'Where', ru: 'Где', he: 'איפה', fr: 'Où' })}</dt><dd>{t(m.place)}</dd></>}
               </dl>
             )}
-            {m.url && <div className="toolbar"><a className="btn save" href={m.url} {...outside}>{t({ en: 'Join', ru: 'Присоединиться' })}</a></div>}
+            {m.url && <div className="toolbar"><a className="btn save" href={m.url} {...outside}>{t({ en: 'Join', ru: 'Присоединиться', he: 'להצטרף', fr: 'Rejoindre' })}</a></div>}
             <Controls item={m} name={t(m.name)} put={put} edit={() => open(m)} />
           </div>
         </article>

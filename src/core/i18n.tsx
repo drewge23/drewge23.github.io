@@ -8,12 +8,14 @@ export const LANGS: { id: Lang; name: string; rtl?: boolean }[] = [
   { id: 'he', name: 'עברית', rtl: true },
   { id: 'fr', name: 'Français' },
 ]
-/** One piece of text in the site languages. Hebrew and French are optional: until a text is translated, English is shown. */
+/** One piece of text in the site languages. Hebrew and French are optional: without them English is shown. Texts that only Andrei sees have just English and Russian. */
 export type L = { en: string; ru: string; he?: string; fr?: string }
 
-// Hebrew and French browsers still start in English; add 'he' and 'fr' here once the translations are ready.
-const initial = (): Lang =>
-  load<Lang | null>('lang', null) ?? (navigator.language.toLowerCase().startsWith('ru') ? 'ru' : 'en')
+/** The first visit starts in the language of the browser, if the site has it. Some old ones call Hebrew "iw". */
+const initial = (): Lang => {
+  const own = navigator.language.toLowerCase().replace(/^iw/, 'he')
+  return load<Lang | null>('lang', null) ?? LANGS.find((l) => own.startsWith(l.id))?.id ?? 'en'
+}
 
 const Ctx = createContext<{ lang: Lang; setLang: (l: Lang) => void; t: (l: L) => string } | null>(null)
 

@@ -35,7 +35,7 @@ export function Practice() {
   const inside = (id: Group) => [
     ...(GAMES[id] ?? []).map((g) => text(`${g}.title` as TextId)),
     ...exercises.filter((e) => groupOf(e) === id).map((e) => t(e.name)),
-    ...(id === 'books' && books.length ? [t({ en: `${books.length} on the pile`, ru: `В стопке: ${books.length}` })] : []),
+    ...(id === 'books' && books.length ? [t({ en: `${books.length} on the pile`, ru: `В стопке: ${books.length}`, he: `${books.length} בערימה`, fr: `${books.length} dans la pile` })] : []),
   ]
   const groups = GROUPS.filter((g) => owner || inside(g.id).length)
   const asked = groups.find((g) => g.id === hash)?.id ?? null
@@ -51,14 +51,14 @@ export function Practice() {
   return (
     <>
       <Title id="practice.title" fill="var(--orange)" />
-      <div role="navigation" className="topics" aria-label={t({ en: 'What to choose from', ru: 'Из чего выбрать' })}>
+      <div role="navigation" className="topics" aria-label={t({ en: 'What to choose from', ru: 'Из чего выбрать', he: 'ממה לבחור', fr: 'Le choix' })}>
         {groups.map((g) => {
           const full = g.id === 'books' && books.length > 0
           return (
             <a key={g.id} href={'#' + g.id} className={full ? 'cupboard' : undefined} aria-current={g.id === chosen ? 'true' : undefined}
               style={{ '--tab': g.color } as CSSProperties} onClick={() => g.id === chosen && reveal()}>
               <b>{t(g.label)} {full && <small>{books.length}</small>}</b>
-              {full ? <Cupboard books={books.length} /> : <span>{inside(g.id).slice(0, 4).join(', ') || t({ en: 'Empty so far', ru: 'Пока пусто' })}</span>}
+              {full ? <Cupboard books={books.length} /> : <span>{inside(g.id).slice(0, 4).join(', ') || t({ en: 'Empty so far', ru: 'Пока пусто', he: 'בינתיים ריק', fr: 'Vide pour l’instant' })}</span>}
             </a>
           )
         })}

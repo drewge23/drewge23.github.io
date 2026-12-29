@@ -58,7 +58,7 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
   const reset = useCallback(() => {
     const before = latest.current
     set([])
-    say({ en: 'Achievements cleared', ru: 'Достижения сброшены' }, () => set(before))
+    say({ en: 'Achievements cleared', ru: 'Достижения сброшены', he: 'ההישגים נמחקו', fr: 'Succès effacés' }, () => set(before))
   }, [say, set])
 
   const value = useMemo<Progress>(

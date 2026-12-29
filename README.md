@@ -44,8 +44,9 @@ the top of `Booking.tsx` and `MyWeek.tsx`; if Google changes its layout, adjust 
 
 ## Extending
 - **Add a tab:** write a component and add one entry to `src/modules/registry.ts`. Tabs only for Andrei go in `MINE`.
-- **Languages:** `src/core/i18n.tsx`. Hebrew and French are optional everywhere: add `he: '…'` or `fr: '…'` next to `en` and `ru`; until then English is
-  shown. The Overview, with its games and the menu, is in all four languages. Texts, skills and the like have Hebrew and French fields in "Me" mode. Poems stay Russian only.
+- **Languages:** `src/core/i18n.tsx`. Everything visitors read is in all four languages: add `he: '…'` and `fr: '…'` next to `en` and `ru`; without them
+  English is shown. `tools/texts.test.ts` fails if a text or an exercise lacks a language. What only "Me" mode shows is in English and Russian. Poems stay Russian only.
+  A Hebrew line has to begin with a Hebrew word, or it is laid out from the left. The first visit opens in the language of the browser.
 - **Make something editable:** a text goes in `TEXTS` in `src/content/site.ts` and is shown with `<Text id>`;
   anything bigger calls `useEditor()` with a list of fields.
 - **A new content list:** add it to `Content`, `START` and `forVisitor` in `src/core/content.tsx`, and in `tools/me-files.ts` to

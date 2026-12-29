@@ -24,10 +24,10 @@ export function Gallery({ items, all }: { items: Photo[]; all: Photo[] }) {
   const [openId, setOpenId] = useState<string | null>(null)
   const at = all.findIndex((p) => p.id === openId)
 
-  const nameOf = (p: Photo) => t(p.caption) || t({ en: 'Photo', ru: 'Фото' })
+  const nameOf = (p: Photo) => t(p.caption) || t({ en: 'Photo', ru: 'Фото', he: 'תמונה', fr: 'Photo' })
   const change = (p: Photo) =>
     edit({
-      title: { en: 'Photo', ru: 'Фото' },
+      title: { en: 'Photo', ru: 'Фото', he: 'תמונה', fr: 'Photo' },
       values: { ...split(p.caption, 'caption'), years: p.date, visible: p.visible },
       fields: () => [...both('caption', { en: 'Caption', ru: 'Подпись' }), p.country ? { ...YEARS, hint: ON_GLOBE } : YEARS, VISIBILITY],
       onSave: (v) => put({ ...p, caption: readBoth(v, 'caption'), date: v.years.trim(), visible: v.visible as Visibility }),
@@ -39,7 +39,7 @@ export function Gallery({ items, all }: { items: Photo[]; all: Photo[] }) {
       <ul className="photos">
         {items.map((p) => (
           <li key={p.id}>
-            <button className={'photo' + (p.visible === 'private' ? ' secret' : '')} aria-label={`${t({ en: 'Open', ru: 'Открыть' })}: ${nameOf(p)}`} onClick={() => setOpenId(p.id)}>
+            <button className={'photo' + (p.visible === 'private' ? ' secret' : '')} aria-label={`${t({ en: 'Open', ru: 'Открыть', he: 'לפתוח', fr: 'Ouvrir' })}: ${nameOf(p)}`} onClick={() => setOpenId(p.id)}>
               <img src={src(p)} alt="" loading="lazy" />
               {t(p.caption) && <span>{t(p.caption)}</span>}
             </button>
@@ -135,11 +135,11 @@ function Viewer({ url, alt, line, flip, close }: { url: string; alt: string; lin
         <div className="toolbar">
           {flip && (
             <div className="toolbar">
-              <button className="btn" onClick={() => flip(-1)} aria-label={t({ en: 'Previous photo', ru: 'Предыдущее фото' })}><span className="arrow">←</span></button>
-              <button className="btn" onClick={() => flip(1)} aria-label={t({ en: 'Next photo', ru: 'Следующее фото' })}><span className="arrow">→</span></button>
+              <button className="btn" onClick={() => flip(-1)} aria-label={t({ en: 'Previous photo', ru: 'Предыдущее фото', he: 'התמונה הקודמת', fr: 'Photo précédente' })}><span className="arrow">←</span></button>
+              <button className="btn" onClick={() => flip(1)} aria-label={t({ en: 'Next photo', ru: 'Следующее фото', he: 'התמונה הבאה', fr: 'Photo suivante' })}><span className="arrow">→</span></button>
             </div>
           )}
-          <button className="btn" onClick={() => ref.current!.close()}>{t({ en: 'Close', ru: 'Закрыть' })}</button>
+          <button className="btn" onClick={() => ref.current!.close()}>{t({ en: 'Close', ru: 'Закрыть', he: 'סגירה', fr: 'Fermer' })}</button>
         </div>
       </figure>
     </dialog>

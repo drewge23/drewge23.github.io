@@ -20,12 +20,12 @@ export function Achievements() {
       <div className="page-head">
         <Title id="achievements.title" fill="var(--yellow)" />
         <p className="lead"><Text id="achievements.lead" area /></p>
-        <p className="mono">{t({ en: `${won} of ${list.length} collected`, ru: `Собрано: ${won} из ${list.length}` })}</p>
+        <p className="mono">{t({ en: `${won} of ${list.length} collected`, ru: `Собрано: ${won} из ${list.length}`, he: `נאספו ${won} מתוך ${list.length}`, fr: `${won} sur ${list.length} obtenus` })}</p>
       </div>
       <ul className="medals">
         {list.map((a) => <Medal key={a.id} a={a} hidden={!a.open(visitor)} />)}
       </ul>
-      {won > 0 && <button className="link start" onClick={reset}>{t({ en: 'clear my achievements', ru: 'сбросить мои достижения' })}</button>}
+      {won > 0 && <button className="link start" onClick={reset}>{t({ en: 'clear my achievements', ru: 'сбросить мои достижения', he: 'למחוק את ההישגים שלי', fr: 'effacer mes succès' })}</button>}
     </>
   )
 }
@@ -38,7 +38,7 @@ function Medal({ a, hidden }: { a: Achievement; hidden: boolean }) {
   return (
     <li className={done ? 'won' : ''}>
       <div className="cup">
-        <span role="img" aria-label={done ? t({ en: 'Collected', ru: 'Получено' }) : t({ en: 'Not yet', ru: 'Ещё нет' })}>🏆</span>
+        <span role="img" aria-label={done ? t({ en: 'Collected', ru: 'Получено', he: 'הושג', fr: 'Obtenu' }) : t({ en: 'Not yet', ru: 'Ещё нет', he: 'עוד לא', fr: 'Pas encore' })}>🏆</span>
         {!done && a.steps > 1 && <span className="mono">{n}/{a.steps}</span>}
       </div>
       <div>
@@ -48,7 +48,7 @@ function Medal({ a, hidden }: { a: Achievement; hidden: boolean }) {
         {!done && (
           <div className="toolbar">
             <Way id={a.id} />
-            {a.self && <button className="btn save" onClick={() => award(a.counts, '1', true)}>{t({ en: 'I did it', ru: 'Есть!' })}</button>}
+            {a.self && <button className="btn save" onClick={() => award(a.counts, '1', true)}>{t({ en: 'I did it', ru: 'Есть!', he: 'עשיתי את זה', fr: 'C’est fait' })}</button>}
           </div>
         )}
       </div>
@@ -62,11 +62,11 @@ const GAMES: Partial<Record<Achievement['id'], string>> = { rally: '/', globe: '
 function Way({ id }: { id: Achievement['id'] }) {
   const { t } = useI18n()
   const { shown } = useContent()
-  if (id === 'session') return shown.booking ? <a className="btn" href={shown.booking} {...outside}>{t({ en: 'Book', ru: 'Записаться' })}</a> : null
+  if (id === 'session') return shown.booking ? <a className="btn" href={shown.booking} {...outside}>{t({ en: 'Book', ru: 'Записаться', he: 'לקבוע פגישה', fr: 'Réserver' })}</a> : null
   if (id === 'subscribe') return channels(shown).map((c) => <a key={c.id} className="btn" href={c.url!} {...outside}>{c.label}</a>)
-  if (id === 'group') return shown.meetings.length ? <Link className="btn" to="/mindfulness">{t({ en: 'About the group', ru: 'О группе' })}</Link> : null
-  if (id === 'first' || id === 'three') return shown.exercises.length ? <Link className="btn" to="/exercises">{t({ en: 'To the exercises', ru: 'К упражнениям' })}</Link> : null
-  if (id === 'book') return shown.books.length ? <Link className="btn" to="/exercises#books">{t({ en: 'To the books', ru: 'К книгам' })}</Link> : null
+  if (id === 'group') return shown.meetings.length ? <Link className="btn" to="/mindfulness">{t({ en: 'About the group', ru: 'О группе', he: 'על הקבוצה', fr: 'À propos du groupe' })}</Link> : null
+  if (id === 'first' || id === 'three') return shown.exercises.length ? <Link className="btn" to="/exercises">{t({ en: 'To the exercises', ru: 'К упражнениям', he: 'לתרגילים', fr: 'Vers les exercices' })}</Link> : null
+  if (id === 'book') return shown.books.length ? <Link className="btn" to="/exercises#books">{t({ en: 'To the books', ru: 'К книгам', he: 'לספרים', fr: 'Vers les livres' })}</Link> : null
   const place = GAMES[id]
-  return place ? <Link className="btn" to={place}>{t({ en: 'Play', ru: 'Играть' })}</Link> : null
+  return place ? <Link className="btn" to={place}>{t({ en: 'Play', ru: 'Играть', he: 'לשחק', fr: 'Jouer' })}</Link> : null
 }

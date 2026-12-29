@@ -115,7 +115,7 @@ export default function Globe({ trips, photos }: { trips: Trip[]; photos: Photo[
     <div className="globe">
       <div className="ball"><canvas ref={canvas} aria-hidden="true" style={{ width: size, height: size }} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={() => { now.current.hand = null }} /></div>
       <div className="lands">
-        <ul className="flags" aria-label={t({ en: 'Countries', ru: 'Страны' })}>
+        <ul className="flags" aria-label={t({ en: 'Countries', ru: 'Страны', he: 'מדינות', fr: 'Pays' })}>
           {codes.map((c) => (
             <li key={c}><button aria-pressed={c === picked} onClick={() => open(c)}><span aria-hidden="true">{flagOf(c)}</span> {names.of(c)}</button></li>
           ))}
@@ -132,7 +132,7 @@ export default function Globe({ trips, photos }: { trips: Trip[]; photos: Photo[
               ))}
               {pictures.length > 0 && <Gallery items={pictures} all={pictures} />}
             </>
-          ) : <p>{t({ en: 'Turn the globe and press a flag.', ru: 'Покрути глобус и нажми на флажок.' })}</p>}
+          ) : <p>{t({ en: 'Turn the globe and press a flag.', ru: 'Покрути глобус и нажми на флажок.', he: 'סובבו את הגלובוס ולחצו על דגל.', fr: 'Fais tourner le globe et appuie sur un drapeau.' })}</p>}
         </div>
         {owner && (
           <div className="abroad">
