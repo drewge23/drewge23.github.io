@@ -1,11 +1,12 @@
 import { lazy, useState } from 'react'
 import type { Poem, Visibility } from '../../content/site'
-import { useContent } from '../../core/content'
+import { useContent, useList } from '../../core/content'
 import { useI18n } from '../../core/i18n'
 import { useSession } from '../../core/session'
 import { useProgress } from '../../core/progress'
 import { Pencil, Title } from '../../ui/bits'
 import { useEditor, VISIBILITY } from '../../ui/Editor'
+import { Mover } from '../../ui/entries'
 import { OwnBook } from './OwnBook'
 import { Slot } from '../../games/Slot'
 
@@ -21,6 +22,7 @@ export function Poems() {
   const owner = role === 'owner'
   const { say } = useProgress()
   const { poems, update } = useContent()
+  const { move } = useList('poems')
   const edit = useEditor()
   const [openId, setOpenId] = useState<string | null>(null)
   /** In the other languages the poems wait to be asked for; the site keeps its language. */
@@ -76,10 +78,11 @@ export function Poems() {
           {poems.length > 1 && (
             <ul className="contents" aria-label="Все стихи">
               {poems.map((p, i) => (
-                <li key={p.id}>
+                <li key={p.id} className={owner ? 'movable' : undefined}>
                   <button aria-pressed={i === at} onClick={() => setOpenId(p.id)}>
                     {nameOf(p)}{p.visible === 'private' && <small>только я</small>}
                   </button>
+                  <Mover name={nameOf(p)} at={i} of={poems.length} move={(step) => { setOpenId(poem.id); move(p, step) }} />
                 </li>
               ))}
             </ul>

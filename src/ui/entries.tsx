@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { useEffect, useRef, type ReactNode } from 'react'
 import type { Entry } from '../content/site'
 import { useI18n, type L } from '../core/i18n'
 import { useSession } from '../core/session'
@@ -27,6 +27,29 @@ export function Controls<T extends Entry>({ item, name, put, edit }: { item: T; 
       {item.draft && <small>{t({ en: 'draft: check it', ru: 'черновик: проверь' })}</small>}
       <Pencil label={name} onClick={edit} />
     </div>
+  )
+}
+
+/** Two arrows that move an item of a list, in "me" mode only. Goes into a `li` with the class `movable`. */
+export function Mover({ name, at, of, move }: { name: string; at: number; of: number; move: (step: number) => void }) {
+  const { t } = useI18n()
+  const box = useRef<HTMLSpanElement>(null)
+  const pressed = useRef<number | null>(null)
+  // moving the row takes the focus away: give it back, to the other arrow at the end of the list
+  useEffect(() => {
+    if (pressed.current === null) return
+    const [up, down] = box.current!.querySelectorAll('button')
+    const same = pressed.current < 0 ? up : down
+    ;(same.disabled ? (same === up ? down : up) : same).focus()
+    pressed.current = null
+  }, [at])
+  if (!useOwner() || of < 2) return null
+  const go = (step: number) => { pressed.current = step; move(step) }
+  return (
+    <span className="mover" ref={box}>
+      <button disabled={at === 0} onClick={() => go(-1)} aria-label={`${t({ en: 'Move up', ru: 'Выше' })}: ${name}`}>↑</button>
+      <button disabled={at === of - 1} onClick={() => go(1)} aria-label={`${t({ en: 'Move down', ru: 'Ниже' })}: ${name}`}>↓</button>
+    </span>
   )
 }
 

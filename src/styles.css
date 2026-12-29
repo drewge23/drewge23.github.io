@@ -164,6 +164,9 @@ main .words { pointer-events: none; }
 .pick:has(:focus-visible) { outline: 3px solid var(--blue); outline-offset: 2px; }
 
 /* editing, "me" mode only */
+.movable { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; } .movable > .inside { grid-column: 1 / -1; }
+.mover { display: flex; gap: 6px; padding-inline: 8px; } .contents .mover button, .mover button { width: 32px; height: 32px; padding: 0; border: 1.5px solid var(--ink); background: var(--white); font: 500 1rem/1 var(--sans); text-align: center; }
+.contents .mover button:hover:enabled, .mover button:hover:enabled { background: var(--yellow); } .mover button:disabled { opacity: .3; }
 .pencil { display: inline-grid; place-items: center; vertical-align: middle; flex: none; width: 28px; height: 28px; margin-inline-start: 10px; padding: 0; border: 1.5px solid var(--ink); border-radius: 50%; background: var(--white); }
 .pencil:hover { background: var(--yellow); }
 .pencil svg { width: 13px; height: 13px; fill: none; stroke: var(--ink); stroke-width: 1.8; stroke-linejoin: round; }

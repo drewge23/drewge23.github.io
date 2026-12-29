@@ -4,7 +4,7 @@ import { useList } from '../../core/content'
 import { useI18n } from '../../core/i18n'
 import { Link } from '../../core/router'
 import { both, readBoth, useEditor, VISIBILITY } from '../../ui/Editor'
-import { badLink, Controls, DELETE, Empty, LINK, NEEDS_NAME, newId, outside, readLink, split, Toolbar, useOwner } from '../../ui/entries'
+import { badLink, Controls, DELETE, Empty, LINK, Mover, NEEDS_NAME, newId, outside, readLink, split, Toolbar, useOwner } from '../../ui/entries'
 import { Slot } from '../../games/Slot'
 import { isSkill } from './play'
 
@@ -32,7 +32,7 @@ const spoken = (s: string) => (/[а-я]/i.test(s) ? 'ru' : /[א-ת]/.test(s) ? '
 export function Points() {
   const { t, lang } = useI18n()
   const owner = useOwner()
-  const { items, put, remove } = useList('skills')
+  const { items, put, move, remove } = useList('skills')
   const edit = useEditor()
   const [shownId, setShownId] = useState<string | null>(null)
   const [court, setCourt] = useState(false)
@@ -54,15 +54,16 @@ export function Points() {
       <Empty show={!items.length} />
       {items.length > 0 && (
         <ul className="points">
-          {items.map((p) => {
+          {items.map((p, i) => {
             const play = isBadminton(p) || isDevelopment(p) || !!topicOf(p), full = owner || play || !!t(p.text), on = full && p.id === shownId
             return (
-              <li key={p.id} className={(on ? 'on' : '') + (p.visible === 'private' || p.draft ? ' secret' : '')}>
+              <li key={p.id} className={(owner ? 'movable ' : '') + (on ? 'on' : '') + (p.visible === 'private' || p.draft ? ' secret' : '')}>
                 <h3 className="name">
                   {full ? (
                     <button aria-expanded={on} onClick={() => { setShownId(on ? null : p.id); setCourt(false); setTerminal(false) }}><i aria-hidden="true" />{t(p.name)}<span className="sign" aria-hidden="true" /></button>
                   ) : <span className="plain"><i aria-hidden="true" />{p.url ? <a href={p.url} {...outside}>{t(p.name)}</a> : t(p.name)}</span>}
                 </h3>
+                <Mover name={t(p.name)} at={i} of={items.length} move={(step) => move(p, step)} />
                 {on && (
                   <div className="inside">
                     {t(p.text) ? <p className="prose" lang={lang === 'fr' && p.text.fr ? 'fr' : spoken(t(p.text))}>{flow(t(p.text))}</p> : owner && <p className="hint">{t({ en: 'No description yet.', ru: 'Описания пока нет.' })}</p>}

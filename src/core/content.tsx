@@ -8,6 +8,7 @@ import {
 import type { MyCalendar } from '../modules/calendar/google'
 import type { Birthday } from '../modules/birthdays/data'
 import { useI18n, type L } from './i18n'
+import { moved } from './order.ts'
 import { useSession } from './session'
 import { useProgress } from './progress'
 
@@ -143,7 +144,7 @@ export function ContentProvider({ start, children }: { start: { rev: string; con
 
 type ListKey = { [K in keyof Content]: Content[K] extends { id: string }[] ? K : never }[keyof Content]
 
-/** Add, change and delete (with undo) for one content list. */
+/** Add, change, move and delete (with undo) for one content list. */
 export function useList<K extends ListKey>(key: K) {
   type Item = Content[K][number]
   const { update, ...content } = useContent()
@@ -153,6 +154,7 @@ export function useList<K extends ListKey>(key: K) {
     items: content[key] as Item[],
     put: (item: Item, first = false) =>
       set((all) => (all.some((x) => x.id === item.id) ? all.map((x) => (x.id === item.id ? item : x)) : first ? [item, ...all] : [...all, item])),
+    move: (item: Item, step: number) => set((all) => moved(all as { id: string }[], item.id, step) as Item[]),
     remove: (item: Item, name: L) => {
       let before: Item[] = []
       set((all) => { before = all; return all.filter((x) => x.id !== item.id) })

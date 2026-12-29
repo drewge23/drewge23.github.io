@@ -49,7 +49,7 @@ the top of `Booking.tsx` and `MyWeek.tsx`; if Google changes its layout, adjust 
 - **Make something editable:** a text goes in `TEXTS` in `src/content/site.ts` and is shown with `<Text id>`;
   anything bigger calls `useEditor()` with a list of fields.
 - **A new content list:** add it to `Content`, `START` and `forVisitor` in `src/core/content.tsx`, and in `tools/me-files.ts` to
-  `LISTS` (can be published) or `NEVER` (always private). `useList('name')` gives add, change, delete and undo.
+  `LISTS` (can be published) or `NEVER` (always private). `useList('name')` gives add, change, move, delete and undo; `<Mover>` in `src/ui/entries.tsx` shows the two arrows (skills and poems have them).
 - **A new kind of exercise:** add a player in `src/modules/exercises/players.tsx` and a kind in `Exercises.tsx`.
 - **Tags on “Exercises & books”:** `src/modules/practice/groups.ts`. Each tag has its own address (`/exercises#math`). An exercise is shown under the tag chosen in its edit window; games are listed per tag in `Practice.tsx`. Visitors don't see empty tags.
 - **People helped, hours:** press the pencil under “Find me” on the overview. Visitors see a number once it is filled in.
