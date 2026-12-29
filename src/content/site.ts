@@ -76,6 +76,108 @@ export const TEXTS = {
   'book.url': { en: '', ru: '' },
   'book.size': { en: '', ru: '' },
   'mindfulness.title': { en: '[Mindfulness] & well-being', ru: '[Осознанность] и благополучие' },
+  'quiz.title': { en: 'Two questionnaires', ru: 'Два опросника' },
+  'quiz.lead': { en: 'Answers and results are kept only in this browser. Nobody else sees them, not even me.', ru: 'Ответы и результаты хранятся только в этом браузере. Их никто не видит, даже я.' },
+  'happy.title': { en: 'How happy are you?', ru: 'Сколько в тебе счастья?' },
+  'happy.about': { en: 'Based on the Oxford Happiness Questionnaire by Peter Hills and Michael Argyle (2002). The statements are retold in other words, so compare the score with your own earlier ones.', ru: 'По Оксфордскому опроснику счастья Питера Хиллса и Майкла Аргайла (2002). Утверждения пересказаны другими словами, поэтому сравнивай балл со своими прошлыми.' },
+  /** One per line, in the order of the original: `REVERSED` in modules/quiz/quiz.ts goes by the line number. */
+  'happy.items': {
+    en: [
+      'I’m not all that happy with who I am.',
+      'Other people fascinate me.',
+      'Life gives me a lot in return.',
+      'I feel warmly about nearly everybody.',
+      'I seldom feel refreshed in the morning.',
+      'I don’t expect much good from the future.',
+      'I can see the funny side of most things.',
+      'Whatever I do, I’m in it wholeheartedly.',
+      'It’s good to be alive.',
+      'The world doesn’t seem a good place to me.',
+      'I often laugh.',
+      'Everything in my life suits me well.',
+      'I don’t find myself good-looking.',
+      'What I’ve done falls short of what I’d like to do.',
+      'I’m a very happy person.',
+      'Some things strike me as beautiful.',
+      'People always cheer up when I’m around.',
+      'There’s time for everything I want to do.',
+      'My life doesn’t feel much in my own hands.',
+      'I could handle any challenge.',
+      'My mind feels sharp and awake.',
+      'Moments of delight come to me often.',
+      'Decisions come hard to me.',
+      'I can’t say my life has a clear meaning or purpose.',
+      'I’m full of energy.',
+      'Things tend to go better when I take part.',
+      'Being with people isn’t much fun for me.',
+      'My health doesn’t feel very good.',
+      'When I look back, there aren’t many happy memories.',
+    ].join('\n'),
+    ru: [
+      'Мне не очень нравится, какой я человек.',
+      'Мне очень интересны другие люди.',
+      'Жизнь многое мне даёт.',
+      'Почти ко всем людям я отношусь с теплом.',
+      'Я редко высыпаюсь.',
+      'От будущего я не жду ничего особенно хорошего.',
+      'Почти во всём я нахожу что-то забавное.',
+      'Что бы я ни делал, я в этом целиком.',
+      'Жить хорошо.',
+      'Мир не кажется мне хорошим местом.',
+      'Я часто смеюсь.',
+      'В моей жизни меня всё устраивает.',
+      'Я не считаю свою внешность привлекательной.',
+      'Сделано меньше, чем мне хотелось бы.',
+      'Счастья в моей жизни очень много.',
+      'В некоторых вещах я вижу красоту.',
+      'Рядом со мной людям всегда веселее.',
+      'Мне хватает времени на всё, что хочется.',
+      'Мне кажется, что моя жизнь не очень-то зависит от меня.',
+      'Мне по силам любое дело.',
+      'Голова у меня ясная.',
+      'Меня часто переполняет радость.',
+      'Решения даются мне нелегко.',
+      'Не могу сказать, что вижу в своей жизни особый смысл и цель.',
+      'Во мне много энергии.',
+      'Обычно от моего участия дела идут лучше.',
+      'С другими людьми мне не бывает весело.',
+      'Здоровье у меня, по ощущениям, не очень.',
+      'Когда я вспоминаю прошлое, счастливого там не так много.',
+    ].join('\n'),
+  },
+  'fit.title': { en: 'What would make you happier?', ru: 'Что сделает тебя счастливее?' },
+  'fit.about': { en: 'Finds the things to do that suit you. Based on the test from “The How of Happiness” by Sonja Lyubomirsky, retold in other words.', ru: 'Находит занятия, которые тебе подходят. По тесту из книги Сони Любомирски «Психология счастья», пересказан другими словами.' },
+  /** One per line: name, colon, a few words about it. */
+  'fit.items': {
+    en: [
+      'Express gratitude: think over or write down what’s good in your life, and tell people what you thank them for.',
+      'Cultivate optimism: describe on paper the future you’d like most, and look for the good side of what happens.',
+      'Stop overthinking and comparing: catch yourself chewing over a worry or measuring yourself against others, and switch to something else.',
+      'Do acts of kindness: help friends or strangers, openly or in secret, on the spur of the moment or by plan.',
+      'Look after your relationships: choose someone close and give them more time, attention and warmth.',
+      'Find ways to cope: learn what gets you through stress, loss or a hard time.',
+      'Learn to forgive: let go of an old grudge, for example in a letter you don’t have to send.',
+      'Find more flow: do more of what absorbs you so much that you forget the time.',
+      'Savour life’s joys: slow down for small pleasures, and come back to them later in thoughts, words or pictures.',
+      'Commit to your goals: take one to three goals that matter to you and work on them regularly.',
+      'Practise religion or spirituality: pray, meditate, read about what’s sacred to you, or join others who do.',
+      'Take care of your body: move, sleep enough, meditate, laugh.',
+    ].join('\n'),
+    ru: [
+      'Благодарить: вспоминать или записывать, что в жизни хорошо, и говорить людям спасибо.',
+      'Растить в себе оптимизм: описывать на бумаге самое желанное будущее и искать хорошее в том, что происходит.',
+      'Не пережёвывать и не сравнивать: замечать, что мысли ходят по кругу или меряются с чужой жизнью, и переключаться.',
+      'Делать добрые дела: помогать друзьям или незнакомцам, открыто или тайком, по порыву или по плану.',
+      'Беречь отношения: выбрать близкого человека и давать ему больше времени, внимания и тепла.',
+      'Находить способы справляться: узнать, что помогает тебе пережить стресс, потерю или трудное время.',
+      'Учиться прощать: отпустить старую обиду, например в письме, которое не обязательно отправлять.',
+      'Чаще бывать в потоке: больше заниматься тем, за чем забываешь о времени.',
+      'Смаковать радости: замедляться ради маленьких удовольствий и потом возвращаться к ним в мыслях, словах или картинках.',
+      'Держаться своих целей: взять одну, две или три важные для тебя цели и регулярно ими заниматься.',
+      'Религия или духовная практика: молиться, медитировать, читать о том, что для тебя свято, или делать это вместе с другими.',
+      'Заботиться о теле: двигаться, высыпаться, медитировать, смеяться.',
+    ].join('\n'),
+  },
   'methods.title': { en: 'Methods that helped me', ru: 'Методики, которые мне помогли' },
   'methods.lead': { en: 'Collected throughout life. Press one to read about it.', ru: 'Собраны за всю жизнь. Нажми на любую, чтобы прочитать.' },
   'practice.title': { en: 'Things to [try and read]', ru: 'Что [попробовать и почитать]' },
@@ -166,8 +268,6 @@ export type Poem = { id: string; title: string; text: string; date: string; visi
  */
 export type Entry = { id: string; visible: Visibility; draft?: boolean }
 export type Meeting = Entry & { name: L; text: L; when: L; place: L; url: string | null }
-/** Something that helped Andrei. `tag`: see modules/methods/tags.ts. `book` and `author` may be empty. */
-export type Method = Entry & { name: L; tag: string; text: L; book: L; author: L; year?: L }
 export type ExerciseKind = 'timer' | 'steps'
 /** The tags of the "Exercises & books" tab. */
 export type Group = 'chess' | 'math' | 'books'
@@ -184,6 +284,8 @@ export type Book = Entry & { title: L; author: L; year?: L; text: L; url: string
 /** `country`: added on the globe. Without a year such a photo is shown only there, not among the photos below. */
 export type Photo = Entry & { file: string; caption: L; date: string; country?: string }
 
-/** Private tabs: these lists are never published as a whole. */
+/** Private lists: these are never published as a whole. */
+/** Something that helped Andrei. `tags`: see modules/methods/tags.ts. `book` and `author` may be empty. */
+export type Method = { id: string; name: L; tags: string[]; text: L; book: L; author: L; year?: L }
 export type ProjectStatus = 'idea' | 'active' | 'paused' | 'done'
 export type Project = { id: string; name: string; text: string; status: ProjectStatus; year: string; url: string | null; code: string | null }

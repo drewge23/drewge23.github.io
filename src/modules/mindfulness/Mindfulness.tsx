@@ -2,10 +2,10 @@ import type { Meeting, Visibility } from '../../content/site'
 import { useList } from '../../core/content'
 import { useI18n } from '../../core/i18n'
 import { Methods } from '../methods/Methods'
+import { Quizzes } from '../quiz/Quizzes'
 import { Title } from '../../ui/bits'
 import { both, readBoth, useEditor, VISIBILITY } from '../../ui/Editor'
 import { badLink, Controls, DELETE, Empty, LINK, NEEDS_NAME, newId, outside, readLink, split, Toolbar, useOwner } from '../../ui/entries'
-
 
 export function Mindfulness() {
   const { t } = useI18n()
@@ -51,7 +51,8 @@ export function Mindfulness() {
           </div>
         </article>
       ))}
-      <Methods />
+      <Quizzes />
+      {import.meta.env.DEV && owner && <Methods />}
     </>
   )
 }

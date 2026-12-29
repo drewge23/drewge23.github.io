@@ -22,7 +22,6 @@ test('only explicitly public, confirmed items are published', () => {
   assert.deepEqual((open.skills as { id: string }[]).map((x) => x.id), ['s1'])
   assert.deepEqual((open.photos as { id: string }[]).map((x) => x.id), ['f2'])
   assert.deepEqual(open.poems, [])
-  assert.deepEqual((open.methods as { id: string }[]).map((x) => x.id), ['t2'])
 })
 
 test('unknown fields are not published', () => {
@@ -39,7 +38,9 @@ test('drafts and private tabs are never published, even if marked public', () =>
   const { open, held } = split(doc)
   assert.equal('birthdays' in open, false)
   assert.equal('projects' in open, false)
+  assert.equal('methods' in open, false)
   assert.equal(JSON.stringify(open).includes('someone@example.com'), false)
   assert.deepEqual(open.meetings, [])
   assert.equal((held.birthdays as unknown[]).length, 2)
+  assert.equal((held.methods as unknown[]).length, 2)
 })

@@ -43,7 +43,7 @@ const MINE: Module[] = import.meta.env.DEV ? [
 export const MODULES: Module[] = [
   { id: 'overview', path: '/', color: yellow, cursor: 'arrow', access: 'public', label: { en: 'Overview', ru: 'Обзор' }, Page: Overview },
   { id: 'practice', path: '/exercises', color: orange, cursor: 'ball', access: 'public', label: { en: 'Exercises & books', ru: 'Упражнения и книги' }, Page: Practice },
-  { id: 'mindfulness', path: '/mindfulness', color: blue, cursor: 'arrow', access: 'public', label: { en: 'Mindfulness & well-being', ru: 'Осознанность и благополучие' }, Page: Mindfulness, empty: (c) => !c.meetings.length && !c.methods.length },
+  { id: 'mindfulness', path: '/mindfulness', color: blue, cursor: 'arrow', access: 'public', label: { en: 'Mindfulness & well-being', ru: 'Осознанность и благополучие' }, Page: Mindfulness },
   { id: 'poems', path: '/poems', color: purple, cursor: 'ball', access: 'public', label: { en: 'Poetry', ru: 'Поэзия' }, Page: Poems },
   { id: 'about', path: '/about', color: pink, cursor: 'arrow', access: 'public', label: { en: 'About me', ru: 'Обо мне' }, Page: About, empty: (c) => ![c.work, c.education, c.records, c.other, c.volunteering, c.photos].some((l) => l.length) },
   { id: 'achievements', path: '/achievements', color: mint, cursor: 'ball', access: 'public', label: { en: 'Achievements', ru: 'Достижения' }, Page: Achievements },

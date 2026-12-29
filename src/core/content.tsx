@@ -19,7 +19,6 @@ export type Content = {
   skills: Point[]
   poems: Poem[]
   meetings: Meeting[]
-  methods: Method[]
   exercises: Exercise[]
   records: Story[]
   education: Story[]
@@ -29,6 +28,7 @@ export type Content = {
   volunteering: Story[]
   photos: Photo[]
   /** Never published, whatever happens. */
+  methods: Method[]
   birthdays: Birthday[]
   projects: Project[]
   /** Google booking page for visitors. */
@@ -70,7 +70,6 @@ export const forVisitor = (c: Content): Content => {
     skills: open(c.skills),
     poems: open(c.poems),
     meetings: open(c.meetings),
-    methods: open(c.methods),
     exercises: open(c.exercises),
     records: open(c.records),
     education: open(c.education),
@@ -79,7 +78,7 @@ export const forVisitor = (c: Content): Content => {
     books: open(c.books),
     volunteering: open(c.volunteering),
     photos: open(c.photos),
-    birthdays: [], projects: [], myCalendar: null,
+    birthdays: [], projects: [], methods: [], myCalendar: null,
   }
 }
 

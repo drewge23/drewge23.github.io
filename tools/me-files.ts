@@ -18,10 +18,10 @@ type Places = { at: number; item: Item }[]
 
 const LISTS = [
   'contacts', 'reviews', 'skills', 'poems',
-  'meetings', 'methods', 'exercises', 'records', 'education', 'work', 'other', 'books', 'volunteering', 'photos',
+  'meetings', 'exercises', 'records', 'education', 'work', 'other', 'books', 'volunteering', 'photos',
 ]
 /** Lists that are private as a whole. */
-const NEVER = ['birthdays', 'projects']
+const NEVER = ['birthdays', 'projects', 'methods']
 const EVERYTHING_ELSE = ['texts', 'portrait', 'booking', 'bookingRows', 'bookingWeeks']
 /** Single values that are never published. */
 const PRIVATE = ['myCalendar']

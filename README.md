@@ -56,7 +56,8 @@ the top of `Booking.tsx` and `MyWeek.tsx`; if Google changes its layout, adjust 
 - **The cupboard on the Books card:** `src/modules/books/Cupboard.tsx`; it gets fuller with the number of books.
 - **Year of a book:** when it first came out, not the edition. It can be words, such as “c. 1220”.
 - **Book tags:** typed in a book's edit window, separated by commas; the ones with a translation are in `src/modules/books/tags.ts`.
-- **Methods on “Mindfulness & well-being”:** a name, one tag and a description, plus a book, its author and year if there are any. Tags with a translation are in `src/modules/methods/tags.ts`. The section opens on one tag (`FIRST` in `Methods.tsx`), “All” shows the rest. Visitors see it once one method is public.
+- **Methods on “Mindfulness & well-being”:** only in “Me” mode, never published (`NEVER` in `tools/me-files.ts`). A name, one or more tags (separated by commas) and a description, plus a book, its author and year if there are any. Tags with a translation are in `src/modules/methods/tags.ts`. The section opens on one tag (`FIRST` in `Methods.tsx`), “All” shows the rest.
+- **Questionnaires on the same tab:** `src/modules/quiz`; the counting is in `quiz.ts`, the wording is editable in “Me” mode, one item per line. The order matters: `REVERSED` goes by line number. The statements are retold, not the original wording. Unfinished answers and results stay in the visitor's browser (`me.quiz.drafts`, `me.quiz.results`).
 - **What the photo says:** press the pencil on the photo; one tip or fact per line.
 - **Achievements for visitors:** `src/modules/achievements/data.ts`; their names are texts, editable in "Me" mode. Progress stays in
   the visitor's browser. Things that happen away from the site (a session, a subscription) are ticked by the visitor.

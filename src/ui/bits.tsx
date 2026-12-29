@@ -1,6 +1,6 @@
 import { TEXTS, type TextId } from '../content/site'
 import { useContent } from '../core/content'
-import { useI18n } from '../core/i18n'
+import { useI18n, type L } from '../core/i18n'
 import { useSession } from '../core/session'
 import { both, readBoth, split, useEditor } from './Editor'
 
@@ -19,7 +19,8 @@ export function Text({ id, area }: { id: TextId; area?: boolean }) {
   return <>{text(id).replace(/\[(.+?)\]/g, '$1')}<EditText id={id} area={area} /></>
 }
 
-export function EditText({ id, area }: { id: TextId; area?: boolean }) {
+/** `lines`: a list with one item per line, and how many there have to be. */
+export function EditText({ id, area, rows, lines, name, hint }: { id: TextId; area?: boolean; rows?: number; lines?: number; name?: L; hint?: L }) {
   const { t } = useI18n()
   const { role } = useSession()
   const { raw, text, update } = useContent()
@@ -29,14 +30,18 @@ export function EditText({ id, area }: { id: TextId; area?: boolean }) {
   const forget = () => update((c) => { const { [id]: _, ...texts } = c.texts; return { texts } })
   return (
     <Pencil
-      label={text(id).replace(/[[\]]/g, '') || t({ en: 'text', ru: 'текст' })}
+      label={name ? t(name) : text(id).replace(/[[\]]/g, '') || t({ en: 'text', ru: 'текст' })}
       onClick={() =>
         edit({
           title: { en: 'Edit text', ru: 'Изменить текст' },
           values: split(now, 'text'),
           fields: () =>
             both('text', { en: 'Text', ru: 'Текст' }, area ? 'area' : 'text',
-              TEXTS[id].en.includes('[') ? { en: '[Brackets] put words in the coloured box.', ru: '[Скобки] помещают слова в цветную рамку.' } : undefined),
+              hint ?? (TEXTS[id].en.includes('[') ? { en: '[Brackets] put words in the coloured box.', ru: '[Скобки] помещают слова в цветную рамку.' } : undefined)).map((f) => ({ ...f, rows })),
+          check: (v) => {
+            const wrong = lines && Object.values(v).map((x) => x.split('\n').filter((l) => l.trim()).length).find((n) => n && n !== lines)
+            return wrong ? { en: `There have to be ${lines} lines, and one language has ${wrong}.`, ru: `Должно быть строк: ${lines}, а в одном из языков их ${wrong}.` } : null
+          },
           onSave: (v) => {
             const l = readBoth(v, 'text')
             if (l.en) update((c) => ({ texts: { ...c.texts, [id]: l } }))
