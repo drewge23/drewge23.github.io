@@ -78,9 +78,9 @@ export function Booking({ url, rows, weeks, narrow }: { url: string; rows: numbe
     <div ref={box} className={'booking' + (small ? ' small' : '')} onPointerLeave={() => setZone(null)}>
       {width > 0 && (
         <Crop
-          key={`${round} ${small} ${lang}`} src={`${url}&hl=${lang}`} title={t({ en: 'Booking page', ru: 'Страница записи' })} width={w} height={h} show={show}
-          waiting={<><i /><i /><i /><p>{t({ en: 'Loading free times', ru: 'Загружаю свободное время' })}</p></>}
-          behind={form && <p>{t({ en: 'No time was picked. Go back and press one of the free times.', ru: 'Время не выбрано. Вернись и нажми на свободное время.' })}</p>}
+          key={`${round} ${small} ${lang}`} src={`${url}&hl=${lang}`} title={t({ en: 'Booking page', ru: 'Страница записи', he: 'עמוד קביעת הפגישות', fr: 'Page de réservation' })} width={w} height={h} show={show}
+          waiting={<><i /><i /><i /><p>{t({ en: 'Loading free times', ru: 'Загружаю свободное время', he: 'הזמנים הפנויים בטעינה', fr: 'Chargement des créneaux libres' })}</p></>}
+          behind={form && <p>{t({ en: 'No time was picked. Go back and press one of the free times.', ru: 'Время не выбрано. Вернись и нажми на свободное время.', he: 'לא נבחרה שעה. חזרו ולחצו על אחת השעות הפנויות.', fr: 'Aucun créneau choisi. Reviens en arrière et clique sur un créneau libre.' })}</p>}
         >
           {(scale) => {
             if (small || form) return null
@@ -100,7 +100,7 @@ export function Booking({ url, rows, weeks, narrow }: { url: string; rows: numbe
       )}
       {form && !small && (
         <button className="btn frame-back" onClick={() => { setForm(false); setZone(null); setWeek(0); setRound(round + 1); document.getElementById('booking')?.scrollIntoView() }}>
-          <span className="arrow">←</span> {t({ en: 'Back', ru: 'Назад' })}
+          <span className="arrow">←</span> {t({ en: 'Back', ru: 'Назад', he: 'חזרה', fr: 'Retour' })}
         </button>
       )}
     </div>

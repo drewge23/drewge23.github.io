@@ -8,6 +8,8 @@ import { badLink, Controls, DELETE, Empty, LINK, NEEDS_NAME, newId, outside, rea
 import { TagFilter } from '../../ui/TagFilter'
 import { inUse, nameOf, readTags, TAGS } from './tags'
 
+/** The tag the pile opens on, so that it isn't too much at once. `null` = all of them. */
+const FIRST = 'Self-help'
 const COVERS = ['var(--pink)', 'var(--yellow)', 'var(--mint)', 'var(--purple)', 'var(--orange)', 'var(--white)']
 /** Same book, same look, wherever it lies in the pile. */
 const hash = (s: string) => [...s].reduce((n, c) => (n * 31 + c.charCodeAt(0)) >>> 0, 7)
@@ -17,10 +19,10 @@ export function Books() {
   const { items, put, remove } = useList('books')
   const edit = useEditor()
   const [openId, setOpenId] = useState<string | null>(null)
-  const [wanted, setWanted] = useState<string | null>(null)
+  const [wanted, setWanted] = useState<string | null>(FIRST)
 
   const tags = inUse(items)
-  // the last book with this tag may have just lost it
+  // no book has this tag (any more): show all of them
   const tag = tags.some((x) => x.tag === wanted) ? wanted : null
   const shown = tag ? items.filter((b) => b.tags?.includes(tag)) : items
   const cover = (b: Book) => COVERS[items.indexOf(b) % COVERS.length]
@@ -42,8 +44,10 @@ export function Books() {
       ],
       check: (v) => (readBoth(v, 'title').en ? badLink(v) : NEEDS_NAME),
       onSave: (v) => {
-        const id = b?.id ?? newId()
-        put({ id, title: readBoth(v, 'title'), author: readBoth(v, 'author'), year: readBoth(v, 'year'), text: readBoth(v, 'text'), tags: readTags(v.tags), url: readLink(v), visible: v.visible as Visibility })
+        const id = b?.id ?? newId(), now = readTags(v.tags)
+        // stays in sight when it doesn't have the tag on screen
+        if (tag && !now.includes(tag)) setWanted(now[0] ?? null)
+        put({ id, title: readBoth(v, 'title'), author: readBoth(v, 'author'), year: readBoth(v, 'year'), text: readBoth(v, 'text'), tags: now, url: readLink(v), visible: v.visible as Visibility })
       },
       remove: b && { label: DELETE, run: () => remove(b, b.title) },
     })

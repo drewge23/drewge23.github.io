@@ -156,14 +156,14 @@ export function Memphis() {
 
   return (
     <>
-      <div className={'memphis' + (loose ? ' loose' : '')} role="group" aria-label={t({ en: 'Loose shapes', ru: 'Незакреплённые фигуры' })}>
+      <div className={'memphis' + (loose ? ' loose' : '')} role="group" aria-label={t({ en: 'Loose shapes', ru: 'Незакреплённые фигуры', he: 'צורות רופפות', fr: 'Formes mobiles' })}>
         <i className="dots a" />
         <i className="dots b" />
         {SHAPES.map((s, i) => (
           <button
             key={s.id} ref={(el) => { all.current[s.id] = el }}
             className={'shape ' + s.id}
-            aria-label={t({ en: `Loose shape ${i + 1}`, ru: `Фигура ${i + 1}` })}
+            aria-label={t({ en: `Loose shape ${i + 1}`, ru: `Фигура ${i + 1}`, he: `צורה ${i + 1}`, fr: `Forme ${i + 1}` })}
             style={{ '--x': s.x + '%', '--y': s.y + '%', '--w': s.w + 'px' } as CSSProperties}
             onClick={poke(s.id)} onPointerDown={down(s.id)} onPointerMove={move} onPointerUp={up} onPointerCancel={up}
           >
@@ -171,7 +171,7 @@ export function Memphis() {
           </button>
         ))}
       </div>
-      {loose && <button className="btn tidy" onClick={tidy}>{t({ en: 'Tidy up', ru: 'Прибрать' })}</button>}
+      {loose && <button className="btn tidy" onClick={tidy}>{t({ en: 'Tidy up', ru: 'Прибрать', he: 'לסדר', fr: 'Ranger' })}</button>}
     </>
   )
 }

@@ -1,0 +1,51 @@
+import { useState } from 'react'
+import { useI18n } from '../core/i18n'
+import { useProgress } from '../core/progress'
+import { check, PROBLEMS, read } from './algebra.ts'
+import { Levels } from './Levels'
+
+/** Words with `^{…}` as exponents. A line doesn't break at a plus or a minus. */
+const Words = ({ children }: { children: string }) => <>{children.replace(/ ([−+]) /g, '\u00a0$1\u00a0').split(/\^\{(.+?)\}/).map((s, i) => (i % 2 ? <sup key={i}>{s}</sup> : s))}</>
+
+export default function AlgebraGame() {
+  const { t } = useI18n()
+  const { award, count } = useProgress()
+  const [at, setAt] = useState(0)
+  const [typed, setTyped] = useState('')
+  /** What was checked last; typing something new takes the reply away. */
+  const [checked, setChecked] = useState<string | null>(null)
+  const p = PROBLEMS[at], value = checked === null ? null : read(checked)
+  const verdict = value === null ? null : check(p, value)
+
+  const go = (n: number) => { setAt(n); setTyped(''); setChecked(null) }
+  const send = () => {
+    const v = read(typed)
+    setChecked(typed)
+    if (v !== null && check(p, v).right) award('algebra', p.id)
+  }
+  const said = checked === null ? t({ en: `Solved: ${count('algebra')} of ${PROBLEMS.length}`, ru: `Решено: ${count('algebra')} из ${PROBLEMS.length}` })
+    : !verdict ? t({ en: 'Write a number, for example 5, 3/4 or 2^6.', ru: 'Напиши число, например 5, 3/4 или 2^6.' })
+    : verdict.right ? t({ en: 'Yes, that’s it!', ru: 'Да, верно!' })
+    : verdict.near ? t(verdict.near)
+    : t({ en: 'Not this. Try again, or look at the hint.', ru: 'Не то. Попробуй ещё раз или загляни в подсказку.' })
+
+  return (
+    <div className="box puzzle">
+      <Levels count={PROBLEMS.length} at={at} go={go} />
+      <p className="hint">{t(p.from)}</p>
+      <div className="equation" dir="ltr">{p.math.map((m) => <div key={m} dangerouslySetInnerHTML={{ __html: `<math>${m}</math>` }} />)}</div>
+      <p>{t(p.ask)}</p>
+      <form className="toolbar" onSubmit={(e) => { e.preventDefault(); if (typed.trim()) send() }}>
+        <input type="text" dir="ltr" value={typed} onChange={(e) => { setTyped(e.target.value); setChecked(null) }} aria-label={t({ en: 'Your answer', ru: 'Твой ответ' })}
+          placeholder={t({ en: 'Your answer', ru: 'Твой ответ' })} autoComplete="off" autoCapitalize="off" spellCheck={false} enterKeyHint="done" />
+        <button className="btn save">{t({ en: 'Check', ru: 'Проверить' })}</button>
+        {verdict?.right && at + 1 < PROBLEMS.length && <button type="button" className="btn" onClick={() => go(at + 1)}>{t({ en: 'Next one', ru: 'Дальше' })}</button>}
+      </form>
+      <p role="status">{said}</p>
+      <div key={at}>
+        <details><summary>{t({ en: 'A hint', ru: 'Подсказка' })}</summary><p><Words>{t(p.hint)}</Words></p></details>
+        <details><summary>{t({ en: 'The solution', ru: 'Решение' })}</summary><p><Words>{t(p.solution)}</Words></p></details>
+      </div>
+    </div>
+  )
+}

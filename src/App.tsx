@@ -61,7 +61,7 @@ export function App() {
 
   return (
     <div className="shell" style={{ '--tone': current?.color ?? 'var(--yellow)' } as React.CSSProperties}>
-      <a className="skip" href="#main">{t({ en: 'Skip to content', ru: 'К содержанию' })}</a>
+      <a className="skip" href="#main">{t({ en: 'Skip to content', ru: 'К содержанию', he: 'דילוג לתוכן', fr: 'Aller au contenu' })}</a>
       <header className={'top' + (open ? ' open' : '')}>
         <div className="mast">
           <div className="brand"><Link to="/">{name}</Link><EditText id="name" /></div>
@@ -72,7 +72,7 @@ export function App() {
                 <button aria-pressed={role === 'owner'} onClick={() => setRole('owner')}>{t({ en: 'Me', ru: 'Я' })}</button>
               </div>
             )}
-            <div className="seg" role="group" aria-label={t({ en: 'Language', ru: 'Язык' })}>
+            <div className="seg" role="group" aria-label={t({ en: 'Language', ru: 'Язык', he: 'שפה', fr: 'Langue' })}>
               {LANGS.map((l) => (
                 <button key={l.id} lang={l.id} aria-pressed={lang === l.id} aria-label={l.name} onClick={() => setLang(l.id)}>
                   {l.id.toUpperCase()}
@@ -81,10 +81,10 @@ export function App() {
             </div>
           </div>
           <button className="btn menu" aria-expanded={open} aria-controls="nav" onClick={() => setOpen(!open)}>
-            {open ? t({ en: 'Close', ru: 'Закрыть' }) : t({ en: 'Menu', ru: 'Меню' })}
+            {open ? t({ en: 'Close', ru: 'Закрыть', he: 'סגירה', fr: 'Fermer' }) : t({ en: 'Menu', ru: 'Меню', he: 'תפריט', fr: 'Menu' })}
           </button>
         </div>
-        <nav id="nav" aria-label={t({ en: 'Tabs', ru: 'Вкладки' })}>
+        <nav id="nav" aria-label={t({ en: 'Tabs', ru: 'Вкладки', he: 'לשוניות', fr: 'Onglets' })}>
           <ul>{tabs(pub)}</ul>
           {own.length > 0 && (
             <div className="own">
@@ -117,8 +117,8 @@ export function App() {
       <div className="toasts" role="status">
         {toast && (
           <div key={toast.key} className={'toast' + (toast.medal ? ' medal' : '')}>
-            {toast.medal ? `${t({ en: 'Achievement', ru: 'Достижение' })}: ${text(toast.medal)}` : t(toast.text!)}
-            {toast.undo && <button className="link" onClick={() => { toast.undo!(); dismiss() }}>{t({ en: 'undo', ru: 'вернуть' })}</button>}
+            {toast.medal ? `${t({ en: 'Achievement', ru: 'Достижение', he: 'הישג', fr: 'Succès' })}: ${text(toast.medal)}` : t(toast.text!)}
+            {toast.undo && <button className="link" onClick={() => { toast.undo!(); dismiss() }}>{t({ en: 'undo', ru: 'вернуть', he: 'ביטול', fr: 'annuler' })}</button>}
           </div>
         )}
       </div>

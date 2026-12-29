@@ -60,14 +60,14 @@ export function Points() {
                 {on && (
                   <div className="inside">
                     {t(p.text) ? <p className="prose" lang={lang === 'fr' && p.text.fr ? 'fr' : spoken(t(p.text))}>{flow(t(p.text))}</p> : owner && <p className="hint">{t({ en: 'No description yet.', ru: 'Описания пока нет.' })}</p>}
-                    {p.url && <a className="more" href={p.url} {...outside}>{t({ en: 'More about it', ru: 'Подробнее' })}</a>}
+                    {p.url && <a className="more" href={p.url} {...outside}>{t({ en: 'More about it', ru: 'Подробнее', he: 'עוד על זה', fr: 'En savoir plus' })}</a>}
                     {isBadminton(p) && (court
                       ? <Slot><Rally /></Slot>
-                      : <button className="btn" onClick={() => setCourt(true)}>{t({ en: 'Play a rally with me', ru: 'Сыграть со мной' })}</button>)}
+                      : <button className="btn" onClick={() => setCourt(true)}>{t({ en: 'Play a rally with me', ru: 'Сыграть со мной', he: 'לשחק איתי', fr: 'Faire un échange avec moi' })}</button>)}
                     {isDevelopment(p) && (terminal
                       ? <Slot><Terminal close={() => setTerminal(false)} /></Slot>
-                      : <button className="btn" onClick={() => setTerminal(true)}>{t({ en: 'Open the terminal', ru: 'Открыть терминал' })}</button>)}
-                    {topicOf(p) && <Link className="btn" to={'/exercises#' + topicOf(p)}>{topicOf(p) === 'chess' ? t({ en: 'Chess puzzles and games', ru: 'Шахматные задачи и игры' }) : t({ en: 'Math games', ru: 'Игры с числами' })}</Link>}
+                      : <button className="btn" onClick={() => setTerminal(true)}>{t({ en: 'Open the terminal', ru: 'Открыть терминал', he: 'לפתוח את הטרמינל', fr: 'Ouvrir le terminal' })}</button>)}
+                    {topicOf(p) && <Link className="btn" to={'/exercises#' + topicOf(p)}>{topicOf(p) === 'chess' ? t({ en: 'Chess puzzles and games', ru: 'Шахматные задачи и игры', he: 'חידות ומשחקי שחמט', fr: 'Problèmes et jeux d’échecs' }) : t({ en: 'Algebra problems', ru: 'Задачи по алгебре', he: 'תרגילים באלגברה', fr: 'Problèmes d’algèbre' })}</Link>}
                     <Controls item={p} name={t(p.name)} put={put} edit={() => open(p)} />
                   </div>
                 )}

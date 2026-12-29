@@ -7,12 +7,12 @@ export type Visibility = 'public' | 'private'
 /** `[brackets]` get the coloured box, `{name}` is the name. */
 export const TEXTS = {
   name: { en: 'Andrei', ru: 'Андрей' },
-  'overview.title': { en: 'Hi, I’m [{name}]', ru: 'Привет, я [{name}]' },
+  'overview.title': { en: 'Hi, I’m [{name}]', ru: 'Привет, я [{name}]', he: 'היי, אני [{name}]', fr: 'Salut, moi c’est [{name}]' },
   'overview.lead': {
     en: 'Part home page, part game. Some of the shapes around here are loose. Poke them.',
     ru: 'Наполовину сайт, наполовину игра. Фигуры вокруг плохо приклеены. Попробуй ткнуть.',
   },
-  'portrait.text': { en: 'literally me', ru: 'буквально я' },
+  'portrait.text': { en: 'literally me', ru: 'буквально я', he: 'ממש אני', fr: 'littéralement moi' },
   /** One per line. They come up over the photo when it is pressed. */
   'photo.tips': {
     en: [
@@ -58,17 +58,17 @@ export const TEXTS = {
   },
   /** Empty = visitors don't see the block. */
   'overview.about': { en: '', ru: '' },
-  'overview.contacts': { en: 'Find me', ru: 'Где меня найти' },
-  'helped.people': { en: 'People helped', ru: 'Скольким помог' },
-  'helped.hours': { en: 'Hours spent helping people', ru: 'Часов помощи людям' },
+  'overview.contacts': { en: 'Find me', ru: 'Где меня найти', he: 'איפה למצוא אותי', fr: 'Où me trouver' },
+  'helped.people': { en: 'People helped', ru: 'Скольким помог', he: 'אנשים שקיבלו עזרה', fr: 'Personnes aidées' },
+  'helped.hours': { en: 'Hours spent helping people', ru: 'Часов помощи людям', he: 'שעות של עזרה לאנשים', fr: 'Heures passées à aider' },
   /** Empty = visitors don't see the number. */
   'helped.people.number': { en: '', ru: '' },
   'helped.hours.number': { en: '', ru: '' },
   'overview.reviews': { en: 'What students say', ru: 'Что говорят ученики' },
-  'calendar.title': { en: 'My week ahead', ru: 'Моя неделя' },
-  'booking.title': { en: 'Book a free meeting', ru: 'Записаться на бесплатную встречу' },
-  'skills.title.visitor': { en: 'I can [help you with]', ru: 'Чем я могу [помочь]' },
-  'skills.title.me': { en: 'My [skills]', ru: 'Мои [навыки]' },
+  'calendar.title': { en: 'My week ahead', ru: 'Моя неделя', he: 'השבוע שלי', fr: 'Ma semaine' },
+  'booking.title': { en: 'Book a free meeting', ru: 'Записаться на бесплатную встречу', he: 'לקבוע פגישה בחינם', fr: 'Réserver un rendez-vous gratuit' },
+  'skills.title.visitor': { en: 'I can [help you with]', ru: 'Чем я могу [помочь]', he: 'במה אשמח [לעזור לכם]', fr: 'Ce que je peux [faire pour toi]' },
+  'skills.title.me': { en: 'My [skills]', ru: 'Мои [навыки]', he: '[הכישורים] שלי', fr: 'Mes [compétences]' },
   'poems.title': { en: '[Poetry]', ru: '[Поэзия]' },
   'book.title': { en: 'My book', ru: 'Моя книга' },
   'book.text': { en: '', ru: '' },
@@ -208,11 +208,11 @@ export const TEXTS = {
   'achievement.group.how': { en: 'Join the mindfulness group.', ru: 'Присоединиться к группе осознанности.' },
   'achievement.book': { en: 'Bookworm', ru: 'Книжный червь' },
   'achievement.book.how': { en: 'Read a book from my pile.', ru: 'Прочитать книгу из моей стопки.' },
-  'achievement.shapes': { en: 'Nothing left standing', ru: 'Всё сдвинуто' },
+  'achievement.shapes': { en: 'Nothing left standing', ru: 'Всё сдвинуто', he: 'שום דבר לא נשאר במקום', fr: 'Plus rien ne tient' },
   'achievement.shapes.how': { en: 'Poke all eight loose shapes in the background.', ru: 'Ткнуть все восемь фигур на фоне.' },
-  'achievement.stack': { en: 'Balancing act', ru: 'Равновесие' },
+  'achievement.stack': { en: 'Balancing act', ru: 'Равновесие', he: 'שיווי משקל', fr: 'En équilibre' },
   'achievement.stack.how': { en: 'The same shapes can be dragged and thrown. Pile up three.', ru: 'Те же фигуры можно таскать и бросать. Поставь три друг на друга.' },
-  'achievement.rally': { en: 'Ten in a row', ru: 'Десять подряд' },
+  'achievement.rally': { en: 'Ten in a row', ru: 'Десять подряд', he: 'עשר ברצף', fr: 'Dix d’affilée' },
   'achievement.rally.how': { en: 'Hit the shuttlecock ten times in one rally with me.', ru: 'Отбить волан десять раз за один розыгрыш со мной.' },
   'achievement.globe': { en: 'Around the world', ru: 'Вокруг света' },
   'achievement.globe.how': { en: 'Open every country on the globe.', ru: 'Открыть все страны на глобусе.' },
@@ -222,20 +222,18 @@ export const TEXTS = {
   'achievement.poem.how': { en: 'Put together a poem of five words or more and save it.', ru: 'Сложить стихотворение хотя бы из пяти слов и сохранить его.' },
   'achievement.mate': { en: 'Checkmate', ru: 'Шах и мат' },
   'achievement.mate.how': { en: 'Solve three mates in two or three moves.', ru: 'Решить три задачи на мат в два или три хода.' },
-  'achievement.math': { en: 'Cold logic', ru: 'Холодная логика' },
-  'achievement.math.how': { en: 'Solve three of the puzzles about coins and jugs.', ru: 'Решить три задачи про монеты и кувшины.' },
-  'achievement.feed': { en: 'Trusted by a sparrow', ru: 'Свой для воробья' },
+  'achievement.math': { en: 'X found', ru: 'Икс найден' },
+  'achievement.math.how': { en: 'Solve all five algebra problems.', ru: 'Решить все пять задач по алгебре.' },
+  'achievement.feed': { en: 'Trusted by a sparrow', ru: 'Свой для воробья', he: 'הדרור סומך עליכם', fr: 'La confiance du moineau' },
   'achievement.feed.how': { en: 'Feed the sparrow five times. It comes when nothing has moved for a while.', ru: 'Покормить воробья пять раз. Он прилетает, когда долго ничего не движется.' },
-  'achievement.coffee': { en: 'Barista', ru: 'Бариста' },
+  'achievement.coffee': { en: 'Barista', ru: 'Бариста', he: 'בריסטה', fr: 'Barista' },
   'achievement.coffee.how': { en: 'Get a hot drink out of the terminal under my skills. The help won’t tell you how.', ru: 'Добыть горячий напиток в терминале среди моих навыков. Справка не подскажет.' },
   'mate.title': { en: 'Mate in two and three', ru: 'Мат в два и в три хода' },
   'mate.lead': { en: 'I answer as stubbornly as I can. And a pawn doesn’t have to become a queen.', ru: 'Я защищаюсь до последнего. И пешке не обязательно становиться ферзём.' },
   /** One position per line, see `readList` in games/chess.ts. */
   'mate.positions': { en: '', ru: '' },
-  'coins.title': { en: 'The fake coin', ru: 'Фальшивая монета' },
-  'coins.lead': { en: 'A pair of scales and very few weighings.', ru: 'Чашечные весы и совсем мало взвешиваний.' },
-  'jugs.title': { en: 'Measuring water', ru: 'Переливания' },
-  'jugs.lead': { en: 'The jugs have no marks, and guessing by eye doesn’t count.', ru: 'На кувшинах нет делений, а на глаз не считается.' },
+  'algebra.title': { en: 'Famous algebra', ru: 'Знаменитая алгебра' },
+  'algebra.lead': { en: 'Five problems from exams, olympiads and one very old book.', ru: 'Пять задач с экзаменов, олимпиад и из одной очень старой книги.' },
   'globe.title': { en: 'On the map', ru: 'На карте' },
   'globe.lead': { en: 'Places from my life.', ru: 'Места из моей жизни.' },
   'defense.title': { en: 'Hold the board', ru: 'Удержи доску' },
@@ -258,7 +256,7 @@ export const CONTACTS: Contact[] = [
 ]
 
 /** Real student reviews only, with their permission. */
-export type Review = { id: string; text: L; author: string; about: L; visible: Visibility }
+export type Review = { id: string; text: L; /** A plain string in older ones. */ author: string | L; about: L; visible: Visibility }
 
 export type Poem = { id: string; title: string; text: string; date: string; visible: Visibility }
 

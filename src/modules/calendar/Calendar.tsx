@@ -24,7 +24,7 @@ export function Calendar() {
     <section className="calendar" id="booking" aria-labelledby="calendar-h">
       <h2 id="calendar-h"><Text id="booking.title" /></h2>
       <div className="frame"><Booking url={booking} rows={bookingRows} weeks={bookingWeeks} narrow={narrow} /></div>
-      <p className="hint"><a href={booking} {...outside}>{t({ en: 'Open the booking page in a new tab', ru: 'Открыть страницу записи в новой вкладке' })}</a></p>
+      <p className="hint"><a href={booking} {...outside}>{t({ en: 'Open the booking page in a new tab', ru: 'Открыть страницу записи в новой вкладке', he: 'לפתוח את עמוד קביעת הפגישות בלשונית חדשה', fr: 'Ouvrir la page de réservation dans un nouvel onglet' })}</a></p>
     </section>
   )
 }

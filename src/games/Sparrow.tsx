@@ -264,7 +264,7 @@ export function Sparrow() {
   return (
     <div className="sparrow" ref={spot} data-page={path}>
       <button
-        ref={bird} aria-label={t({ en: 'Feed the sparrow', ru: 'Покормить воробья' })}
+        ref={bird} aria-label={t({ en: 'Feed the sparrow', ru: 'Покормить воробья', he: 'להאכיל את הדרור', fr: 'Nourrir le moineau' })}
         onClick={async () => { if (await feed.current() && fed < FRIENDS) award('feed', String(fed + 1)) }}
       >
         <svg viewBox="0 0 46 42" aria-hidden="true">

@@ -27,7 +27,7 @@ export function Portrait() {
   const [seed, setSeed] = useState(5)
   const [said, setSaid] = useState<{ n: number; words: string[] } | null>(null)
   const queue = useRef<string[]>([])
-  const label = t({ en: 'Portrait', ru: 'Портрет' })
+  const label = t({ en: 'Portrait', ru: 'Портрет', he: 'דיוקן', fr: 'Portrait' })
 
   // the other language starts afresh
   useEffect(() => { queue.current = []; setSaid(null) }, [lang])
@@ -40,7 +40,7 @@ export function Portrait() {
   const speak = () => {
     if (!queue.current.length) queue.current = shuffle(lines(text('photo.tips')), lines(text('photo.facts')))
     const line = queue.current.shift()
-    if (line) setSaid({ n: (said?.n ?? 0) + 1, words: line.split(/\s+/) })
+    if (line) setSaid({ n: (said?.n ?? 0) + 1, words: line.split(/[ \t]+/) })
   }
   const LINES = [['photo.tips', 'tips'], ['photo.facts', 'facts']] as const
   const HINT: L = { en: 'One per line. They come up when somebody presses the photo.', ru: 'По одному на строке. Появляются, когда нажимают на фото.' }
@@ -49,7 +49,7 @@ export function Portrait() {
     <figure className="portrait">
       <div className="picture">
         {portrait ? <img src={portrait} alt={`${label}: ${text('name')}`} /> : <Face seed={seed} />}
-        <button className="speak" onClick={speak} aria-label={t({ en: 'Tell me something', ru: 'Расскажи что-нибудь' })}><span className="psst" aria-hidden="true">…</span></button>
+        <button className="speak" onClick={speak} aria-label={t({ en: 'Tell me something', ru: 'Расскажи что-нибудь', he: 'ספרו לי משהו', fr: 'Dis-moi quelque chose' })}><span className="psst" aria-hidden="true">…</span></button>
         {said && (
           <p key={said.n} className="words" aria-hidden="true">
             {said.words.map((w, i) => (
@@ -61,7 +61,7 @@ export function Portrait() {
       </div>
       <figcaption className="plinth">
         {portrait ? <span><Text id="portrait.text" /></span> : (
-          <button onClick={() => setSeed(seed + 1)}>{t({ en: 'Shuffle my face', ru: 'Перемешать лицо' })}</button>
+          <button onClick={() => setSeed(seed + 1)}>{t({ en: 'Shuffle my face', ru: 'Перемешать лицо', he: 'לערבב את הפנים', fr: 'Mélanger le visage' })}</button>
         )}
       </figcaption>
       {role === 'owner' && (
@@ -69,7 +69,7 @@ export function Portrait() {
           label={label}
           onClick={() =>
             edit({
-              title: { en: 'Portrait', ru: 'Портрет' },
+              title: { en: 'Portrait', ru: 'Портрет', he: 'דיוקן', fr: 'Portrait' },
               values: { photo: portrait ?? '', ...split(raw('photo.tips'), 'tips'), ...split(raw('photo.facts'), 'facts') },
               fields: () => [
                 { key: 'photo', type: 'image', label: { en: 'Photo', ru: 'Фото' } },

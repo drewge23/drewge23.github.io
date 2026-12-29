@@ -22,6 +22,7 @@ export function Reviews() {
   const room = wide ? 3 : middle ? 2 : 1
   if (!items.length && !owner) return null
 
+  const by = (x: Review) => (typeof x.author === 'string' ? x.author : t(x.author))
   const more = items.length > room
   const start = more ? first % items.length : 0
   const row = items.slice(0, room).map((_, i) => (start + i) % items.length)
@@ -29,19 +30,19 @@ export function Reviews() {
   const open = (x?: Review) =>
     edit({
       title: x ? { en: 'Edit review', ru: 'Изменить отзыв' } : { en: 'Add a review', ru: 'Добавить отзыв' },
-      values: { ...split(x?.text, 'text'), author: x?.author ?? '', ...split(x?.about, 'about'), visible: x?.visible ?? 'private' },
+      values: { ...split(x?.text, 'text'), ...split(typeof x?.author === 'string' ? { en: x.author, ru: x.author } : x?.author, 'author'), ...split(x?.about, 'about'), visible: x?.visible ?? 'private' },
       fields: () => [
         ...both('text', { en: 'Review', ru: 'Отзыв' }, 'area'),
-        { key: 'author', label: { en: 'Student’s name', ru: 'Имя ученика' }, hint: { en: 'As the student agreed to be shown.', ru: 'Так, как ученик разрешил подписать.' } },
+        ...both('author', { en: 'Student’s name', ru: 'Имя ученика' }, 'text', { en: 'As the student agreed to be shown.', ru: 'Так, как ученик разрешил подписать.' }),
         ...both('about', { en: 'What you taught', ru: 'Чему учился' }),
         VISIBILITY,
       ],
       check: (v) => (readBoth(v, 'text').en ? null : { en: 'The review is empty.', ru: 'Отзыв пустой.' }),
       onSave: (v) => {
-        put({ id: x?.id ?? newId(), text: readBoth(v, 'text'), author: v.author.trim(), about: readBoth(v, 'about'), visible: v.visible as Visibility })
+        put({ id: x?.id ?? newId(), text: readBoth(v, 'text'), author: readBoth(v, 'author'), about: readBoth(v, 'about'), visible: v.visible as Visibility })
         if (!x) setFirst(items.length) // show the new one
       },
-      remove: x && { label: DELETE, run: () => remove(x, { en: x.author || 'review', ru: x.author || 'отзыв' }) },
+      remove: x && { label: DELETE, run: () => remove(x, by(x) ? { en: by(x), ru: by(x) } : { en: 'review', ru: 'отзыв' }) },
     })
 
   return (
@@ -50,8 +51,8 @@ export function Reviews() {
         <h2 id="reviews-h"><Text id="overview.reviews" /></h2>
         {more && (
           <div className="deck-nav">
-            <button className="btn" onClick={() => flip(-room)} aria-label={t({ en: 'Previous reviews', ru: 'Предыдущие отзывы' })}><span className="arrow">←</span></button>
-            <button className="btn" onClick={() => flip(room)} aria-label={t({ en: 'Next reviews', ru: 'Следующие отзывы' })}><span className="arrow">→</span></button>
+            <button className="btn" onClick={() => flip(-room)} aria-label={t({ en: 'Previous reviews', ru: 'Предыдущие отзывы', he: 'הביקורות הקודמות', fr: 'Avis précédents' })}><span className="arrow">←</span></button>
+            <button className="btn" onClick={() => flip(room)} aria-label={t({ en: 'Next reviews', ru: 'Следующие отзывы', he: 'הביקורות הבאות', fr: 'Avis suivants' })}><span className="arrow">→</span></button>
           </div>
         )}
       </header>
@@ -64,8 +65,8 @@ export function Reviews() {
                 <blockquote className={r.visible === 'private' ? 'secret' : ''} style={{ background: TINT[at % TINT.length], animationDelay: `${i * 60}ms` }}>
                   <p>{t(r.text)}</p>
                   <footer>
-                    {[r.author, t(r.about)].filter(Boolean).join(' · ')}
-                    <Controls item={r} name={r.author || t({ en: 'Review', ru: 'Отзыв' })} put={put} edit={() => open(r)} />
+                    {[by(r), t(r.about)].filter(Boolean).join(' · ')}
+                    <Controls item={r} name={by(r) || t({ en: 'Review', ru: 'Отзыв' })} put={put} edit={() => open(r)} />
                   </footer>
                 </blockquote>
               </li>

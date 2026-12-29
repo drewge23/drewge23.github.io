@@ -7,6 +7,7 @@ export const TAGS: Record<string, L> = {
   spirit: { en: 'Religion and wisdom', ru: 'Религия и мудрость' },
   history: { en: 'History', ru: 'История' },
   science: { en: 'Science', ru: 'Наука' },
+  'Self-help': { en: 'Self-help', ru: 'Саморазвитие' },
   psychology: { en: 'Psychology', ru: 'Психология' },
   health: { en: 'Health', ru: 'Здоровье' },
   words: { en: 'Words and speech', ru: 'Слово и речь' },

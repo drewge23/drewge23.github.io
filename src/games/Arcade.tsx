@@ -131,9 +131,9 @@ export function Arcade<P extends Play>({ label, height, create, hint, result, on
         />
         {status !== 'on' && (
           <div className="cover">
-            <div role="status">{status === 'over' ? result(game.current!) : status === 'ready' ? hint : t({ en: 'Paused', ru: 'Пауза' })}</div>
+            <div role="status">{status === 'over' ? result(game.current!) : status === 'ready' ? hint : t({ en: 'Paused', ru: 'Пауза', he: 'הפסקה', fr: 'Pause' })}</div>
             <button className="btn save" onClick={begin}>
-              {status === 'over' ? t({ en: 'Once more', ru: 'Ещё раз' }) : status === 'paused' ? t({ en: 'Go on', ru: 'Дальше' }) : t({ en: 'Start', ru: 'Начать' })}
+              {status === 'over' ? t({ en: 'Once more', ru: 'Ещё раз', he: 'עוד פעם', fr: 'Encore une fois' }) : status === 'paused' ? t({ en: 'Go on', ru: 'Дальше', he: 'להמשיך', fr: 'Continuer' }) : t({ en: 'Start', ru: 'Начать', he: 'להתחיל', fr: 'Commencer' })}
             </button>
           </div>
         )}

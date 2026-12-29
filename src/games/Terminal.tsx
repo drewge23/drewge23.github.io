@@ -39,29 +39,29 @@ export default function Terminal({ close }: { close: () => void }) {
   const run = (line: string): ReactNode => {
     const [name, ...rest] = line.toLowerCase().split(/\s+/), arg = rest.join(' ')
     switch (name) {
-      case 'help': return <>{LISTED.join('  ')}<br />{t({ en: 'And a few that nobody lists.', ru: 'И ещё несколько, о которых никто не пишет.' })}</>
+      case 'help': return <>{LISTED.join('  ')}<br />{t({ en: 'And a few that nobody lists.', ru: 'И ещё несколько, о которых никто не пишет.', he: 'ויש עוד כמה שאף אחד לא מזכיר.', fr: 'Et quelques autres dont personne ne parle.' })}</>
       case 'whoami': {
         const open = ACHIEVEMENTS.filter((a) => a.open(shown)), won = open.filter((a) => count(a.counts) >= a.steps).length
-        return t({ en: `A guest of ${text('name')}. Cups: ${won} of ${open.length}.`, ru: `Гость. Хозяин: ${text('name')}. Кубков: ${won} из ${open.length}.` })
+        return t({ en: `A guest of ${text('name')}. Cups: ${won} of ${open.length}.`, ru: `Гость. Хозяин: ${text('name')}. Кубков: ${won} из ${open.length}.`, he: `אורחים של ${text('name')}. גביעים: ${won} מתוך ${open.length}.`, fr: `Chez ${text('name')}, en visite. Coupes : ${won} sur ${open.length}.` })
       }
       case 'skills': return list(shown.skills.map((s) => t(s.name)))
       case 'books': {
         const b = shown.books[Math.floor(Math.random() * shown.books.length)]
-        return b ? <>{t({ en: 'Try this one:', ru: 'Попробуй эту:' })} {t(b.title)}{t(b.author) && `, ${t(b.author)}`}</> : t({ en: 'The shelf is empty.', ru: 'Полка пуста.' })
+        return b ? <>{t({ en: 'Try this one:', ru: 'Попробуй эту:', he: 'נסו את זה:', fr: 'Essaie celui-ci :' })} {t(b.title)}{t(b.author) && `, ${t(b.author)}`}</> : t({ en: 'The shelf is empty.', ru: 'Полка пуста.', he: 'המדף ריק.', fr: 'L’étagère est vide.' })
       }
       case 'contact': return list(shown.contacts.map((c) => <a href={c.url!} target="_blank" rel="noreferrer">{c.label}</a>))
       case 'play': return list([
-        t({ en: 'home: badminton', ru: 'home: бадминтон' }),
-        t({ en: 'exercises: mate in two and three, hold the board, make 24, the last stone', ru: 'exercises: мат в два и в три хода, удержи доску, собери 24, последний камень' }),
-        t({ en: 'poems: words on the fridge', ru: 'poems: слова на холодильнике' }),
-        t({ en: 'about: the globe', ru: 'about: глобус' }),
-        t({ en: 'To go there: open exercises', ru: 'Чтобы перейти: open exercises' }),
+        t({ en: 'home: badminton', ru: 'home: бадминтон', he: 'home: בדמינטון', fr: 'home: badminton' }),
+        t({ en: 'exercises: mate in two and three, hold the board, famous algebra', ru: 'exercises: мат в два и в три хода, удержи доску, знаменитая алгебра', he: 'exercises: מט בשניים ובשלושה, להחזיק את הלוח, אלגברה מפורסמת', fr: 'exercises: mat en deux et en trois, tenir l’échiquier, algèbre célèbre' }),
+        t({ en: 'poems: words on the fridge', ru: 'poems: слова на холодильнике', he: 'poems: מילים על המקרר', fr: 'poems: des mots sur le frigo' }),
+        t({ en: 'about: the globe', ru: 'about: глобус', he: 'about: הגלובוס', fr: 'about: le globe' }),
+        t({ en: 'To go there: open exercises', ru: 'Чтобы перейти: open exercises', he: 'כדי להגיע לשם: open exercises', fr: 'Pour y aller : open exercises' }),
       ])
       case 'ls': return tabs.map((m) => slug(m.path) + '/').join('  ')
       case 'cd':
       case 'open': {
         const m = tabs.find((x) => slug(x.path) === arg.replace(/^\/|\/$/g, '') || t(x.label).toLowerCase() === arg)
-        if (!m) return t({ en: `Where to? ${tabs.map((x) => slug(x.path)).join(', ')}`, ru: `Куда? ${tabs.map((x) => slug(x.path)).join(', ')}` })
+        if (!m) return t({ en: `Where to? ${tabs.map((x) => slug(x.path)).join(', ')}`, ru: `Куда? ${tabs.map((x) => slug(x.path)).join(', ')}`, he: `לאן? ${tabs.map((x) => slug(x.path)).join(', ')}`, fr: `Où ça ? ${tabs.map((x) => slug(x.path)).join(', ')}` })
         setTimeout(() => go(m.path), 350)
         return `→ ${t(m.label)}`
       }
@@ -71,19 +71,19 @@ export default function Terminal({ close }: { close: () => void }) {
         return 'ok'
       case 'date': return new Date().toLocaleString(lang)
       case 'pwd': return `/home/${text('name').toLowerCase()}/about/skills`
-      case 'cat': return t({ en: 'Meow. The sparrow didn’t like that.', ru: 'Мяу. Воробью не понравилось.' })
-      case 'vim': return t({ en: 'You are in. Getting out is another matter. (Kidding. You are free.)', ru: 'Ты внутри. Вот выйти уже сложнее. (Шутка. Свобода.)' })
-      case 'rm': return t({ en: 'I did ask you not to break anything.', ru: 'Просьба же была: ничего не ломать.' })
-      case 'sudo': return /coffee|sandwich/.test(arg) ? run('coffee') : t({ en: 'Nice try. This incident will be reported to the sparrow.', ru: 'Неплохая попытка. О ней доложат воробью.' })
-      case 'hello': return t({ en: 'Hello, hello.', ru: 'Привет-привет.' })
-      case 'sparrow': return callSparrow() ? t({ en: 'Chirp! On its way.', ru: 'Чирик! Уже летит.' }) : t({ en: 'It flew off. Type it again to call it back.', ru: 'Улетел. Набери ещё раз, и он вернётся.' })
-      case 'tea': case 'чай': return t({ en: '418: I’m a teapot. Coffee, though…', ru: '418: я чайник. А вот кофе…' })
+      case 'cat': return t({ en: 'Meow. The sparrow didn’t like that.', ru: 'Мяу. Воробью не понравилось.', he: 'מיאו. זה לא מצא חן בעיני הדרור.', fr: 'Miaou. Le moineau n’a pas aimé.' })
+      case 'vim': return t({ en: 'You are in. Getting out is another matter. (Kidding. You are free.)', ru: 'Ты внутри. Вот выйти уже сложнее. (Шутка. Свобода.)', he: 'נכנסתם. לצאת זה כבר סיפור אחר. (סתם. אתם חופשיים.)', fr: 'Te voilà dedans. En sortir, c’est autre chose. (Je plaisante. Tu es libre.)' })
+      case 'rm': return t({ en: 'I did ask you not to break anything.', ru: 'Просьба же была: ничего не ломать.', he: 'הייתה בקשה לא לשבור כלום.', fr: 'Je t’avais pourtant demandé de ne rien casser.' })
+      case 'sudo': return /coffee|sandwich/.test(arg) ? run('coffee') : t({ en: 'Nice try. This incident will be reported to the sparrow.', ru: 'Неплохая попытка. О ней доложат воробью.', he: 'ניסיון יפה. הדרור יקבל על כך דיווח.', fr: 'Bien essayé. Le moineau en sera informé.' })
+      case 'hello': return t({ en: 'Hello, hello.', ru: 'Привет-привет.', he: 'שלום שלום.', fr: 'Salut, salut.' })
+      case 'sparrow': return callSparrow() ? t({ en: 'Chirp! On its way.', ru: 'Чирик! Уже летит.', he: 'ציוץ! כבר בדרך.', fr: 'Cui-cui ! Il arrive.' }) : t({ en: 'It flew off. Type it again to call it back.', ru: 'Улетел. Набери ещё раз, и он вернётся.', he: 'הוא עף. הקלידו שוב כדי לקרוא לו.', fr: 'Il s’est envolé. Retape la commande pour le rappeler.' })
+      case 'tea': case 'чай': return t({ en: '418: I’m a teapot. Coffee, though…', ru: '418: я чайник. А вот кофе…', he: '418: אני קומקום. אבל קפה…', fr: '418 : je suis une théière. Un café, par contre…' })
       case 'coffee': case 'кофе':
         award('coffee')
-        return <><pre aria-hidden="true">{CUP}</pre>{t({ en: 'Here you go. Careful, it’s hot.', ru: 'Держи. Осторожно, горячий.' })}</>
+        return <><pre aria-hidden="true">{CUP}</pre>{t({ en: 'Here you go. Careful, it’s hot.', ru: 'Держи. Осторожно, горячий.', he: 'בבקשה. זהירות, חם.', fr: 'Et voilà. Attention, c’est chaud.' })}</>
       default: {
         const near = closest(name, LISTED)
-        return t({ en: `${name}: no such command.`, ru: `${name}: нет такой команды.` }) + ' ' + (near ? t({ en: `Did you mean ${near}?`, ru: `Может, ${near}?` }) : t({ en: 'Try help.', ru: 'Попробуй help.' }))
+        return t({ en: `${name}: no such command.`, ru: `${name}: нет такой команды.`, he: `${name}: אין פקודה כזאת.`, fr: `${name} : commande inconnue.` }) + ' ' + (near ? t({ en: `Did you mean ${near}?`, ru: `Может, ${near}?`, he: `אולי ${near}?`, fr: `Tu voulais dire ${near} ?` }) : t({ en: 'Try help.', ru: 'Попробуй help.', he: 'נסו help.', fr: 'Essaie help.' }))
       }
     }
   }
@@ -115,16 +115,16 @@ export default function Terminal({ close }: { close: () => void }) {
 
   return (
     <div className="terminal" onClick={(e) => { if (e.target === screen.current) input.current!.focus() }}>
-      <div className="bar" dir="ltr"><i /><i /><i /><span className="mono">{text('name').toLowerCase()} ~</span><button aria-label={t({ en: 'Close the terminal', ru: 'Закрыть терминал' })} onClick={close}>×</button></div>
+      <div className="bar" dir="ltr"><i /><i /><i /><span className="mono">{text('name').toLowerCase()} ~</span><button aria-label={t({ en: 'Close the terminal', ru: 'Закрыть терминал', he: 'לסגור את הטרמינל', fr: 'Fermer le terminal' })} onClick={close}>×</button></div>
       <div className="tty" ref={screen} dir="ltr">
         <div role="log">
-          <p>{t({ en: 'Welcome. Type help and press Enter.', ru: 'Привет. Набери help и нажми Enter.' })}</p>
+          <p>{t({ en: 'Welcome. Type help and press Enter.', ru: 'Привет. Набери help и нажми Enter.', he: 'ברוכים הבאים. הקלידו help ולחצו Enter.', fr: 'Bienvenue. Tape help et appuie sur Entrée.' })}</p>
           {lines.map((l) => l.ask !== undefined ? <p key={l.id} className="ask">$ {l.ask}</p> : <div key={l.id}>{l.say}</div>)}
         </div>
         <form onSubmit={(e) => { e.preventDefault(); enter(now) }}>
           <span aria-hidden="true">$</span>
           <input ref={input} type="text" value={now} onChange={(e) => setNow(e.target.value)} onKeyDown={keys}
-            aria-label={t({ en: 'Command', ru: 'Команда' })} autoCapitalize="off" autoCorrect="off" autoComplete="off" spellCheck={false} enterKeyHint="go" />
+            aria-label={t({ en: 'Command', ru: 'Команда', he: 'פקודה', fr: 'Commande' })} autoCapitalize="off" autoCorrect="off" autoComplete="off" spellCheck={false} enterKeyHint="go" />
         </form>
       </div>
       <div className="quick" dir="ltr">

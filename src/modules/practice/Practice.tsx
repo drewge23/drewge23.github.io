@@ -13,12 +13,11 @@ import { GROUPS, groupOf } from './groups'
 
 const Mate = lazy(() => import('../../games/MateGame'))
 const Defense = lazy(() => import('../../games/DefenseGame'))
-const Coins = lazy(() => import('../../games/CoinsGame'))
-const Jugs = lazy(() => import('../../games/JugsGame'))
+const Algebra = lazy(() => import('../../games/AlgebraGame'))
 
-type Game = 'mate' | 'defense' | 'coins' | 'jugs'
-const GAMES: Partial<Record<Group, Game[]>> = { chess: ['defense', 'mate'], math: ['coins', 'jugs'] }
-const PLAY: Record<Game, ReactNode> = { mate: <Mate />, defense: <Defense />, coins: <Coins />, jugs: <Jugs /> }
+type Game = 'mate' | 'defense' | 'algebra'
+const GAMES: Partial<Record<Group, Game[]>> = { chess: ['defense', 'mate'], math: ['algebra'] }
+const PLAY: Record<Game, ReactNode> = { mate: <Mate />, defense: <Defense />, algebra: <Algebra /> }
 
 /** Choose a tag, see what is under it. One group at a time. */
 export function Practice() {
