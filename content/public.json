@@ -6,11 +6,15 @@
     },
     "overview.lead": {
       "en": "I'm here to listen, study and create with you",
-      "ru": "I'm here to listen to you, plan with you, study with you 🌻"
+      "ru": "Я здесь, чтобы слушать, учиться и создавать вместе с тобой",
+      "he": "אני כאן כדי להקשיב, ללמוד וליצור יחד איתכם",
+      "fr": "Je suis là pour écouter, apprendre et créer avec toi"
     },
     "overview.about": {
-      "en": "z z z z z z z z zz zz z z z z z z z zz zz z z z z z z z zz zz z z z z z z z zz zz z z z z z z z zz zz z z z z z z z zz zz z z z z z z z zz zz z z z z z z z zz zz z z z z z z z zz zz z z z z z z z zz zz z z z z z z z zz zz z z z z z z z zz zz z z z z z z z zz zz z z z z z z z zz zz z z z z z z z zz zz z z z z z z z zz zz z z z z z z z zz zz z z z z z z z zz zz z z z z z z z zz zz z z z z z z z zz zz z z z z z z z zz zz z z z z z z z zz zz z z z z z z z zz zz z z z z z z z zz zz z z z z z z z zz zz z z z z z z z zz zz z z z z z z z zz zz z z z z z z z zz z",
-      "ru": "I want to help you reach your goals, cause that's my goal and i'm trying to reach it. I help you you help me"
+      "en": "21 century is full of challenges. I've moved countries, changed careers and learned to speak new languages in order to adapt, evolve and have a better life. I learned to be a happier human as well. I want to share my experience with the world and with you in particular, so we can all have a better future. Let's learn how to study better, make plans that work and keep up the pace of today's world",
+      "ru": "XXI век полон испытаний. В моей жизни были переезды в другие страны, смена профессии и новые языки, и всё это, чтобы приспособиться, расти и жить лучше. А ещё жизнь научила меня быть счастливее. Я хочу поделиться своим опытом с миром и особенно с тобой, чтобы у всех нас было лучшее будущее. Давай вместе научимся лучше учиться, строить планы, которые работают, и держать темп современного мира",
+      "he": "המאה ה-21 מלאה באתגרים. עברתי בין מדינות, החלפתי מקצוע ולמדתי לדבר בשפות חדשות כדי להסתגל, להתפתח ולחיות טוב יותר. למדתי גם איך לחיות באושר גדול יותר. אני רוצה לחלוק את הניסיון שלי עם העולם, ובמיוחד איתכם, כדי שלכולנו יהיה עתיד טוב יותר. בואו נלמד איך ללמוד טוב יותר, לבנות תוכניות שעובדות ולעמוד בקצב של העולם של היום",
+      "fr": "Le XXIe siècle est plein de défis. J’ai changé de pays, changé de métier et appris à parler de nouvelles langues pour m’adapter, évoluer et avoir une vie meilleure. J’ai aussi appris à être une personne plus heureuse. Je veux partager mon expérience avec le monde, et avec toi en particulier, pour que nous ayons tous un avenir meilleur. Apprenons ensemble à mieux étudier, à faire des plans qui marchent et à suivre le rythme du monde d’aujourd’hui"
     },
     "book.title": {
       "en": "My book",
@@ -29,18 +33,64 @@
       "ru": "PDF, 62,2 MB"
     },
     "helped.people.number": {
-      "en": "10928235560",
-      "ru": "10928235560"
+      "en": "0",
+      "ru": "0"
     },
     "helped.hours.number": {
-      "en": "1549873625034740`82481-23091-3597342690",
-      "ru": "1549873625034740`82481-23091-3597342690"
+      "en": "0",
+      "ru": "0"
     },
     "name": {
       "en": "Andrei",
       "ru": "Андрей",
       "he": "אנדריי",
       "fr": "André"
+    },
+    "photo.tips": {
+      "en": "The shapes around here come loose. Drag them, throw them, pile them up.\nEvery book on the pile opens and tells a bit about itself.\nA pawn doesn’t have to become a queen to win the game.\nNever written a poem? The Poetry tab will help you start.\nIt's not polite to click on people\n. . .\nDo you think we are made to create art? \nIf you are very still for a minute, a sparrow may come\nDon't hesitate to text me!",
+      "ru": "Фигуры вокруг плохо приклеены. Их можно таскать, бросать и ставить друг на друга.\nКаждая книга в стопке открывается и немного рассказывает о себе.\nПешке не обязательно становиться ферзём, чтобы выиграть партию.\nЕщё нет ни одного своего стихотворения? Вкладка «Поэзия» поможет начать.\nТыкать в людей невежливо\n. . .\nКак думаешь, мы созданы для того, чтобы творить?\nЕсли минуту совсем не шевелиться, может прилететь воробей\nПиши мне, не стесняйся!",
+      "he": "הצורות כאן לא מחוברות חזק. אפשר לגרור אותן, לזרוק אותן ולערום אותן זו על זו.\nכל ספר בערימה נפתח ומספר קצת על עצמו.\nחייל לא חייב להפוך למלכה כדי לנצח במשחק.\nאף פעם לא כתבתם שיר? הלשונית \"שירה\" תעזור לכם להתחיל.\nזה לא מנומס ללחוץ על אנשים\n. . .\nמה דעתכם, נוצרנו כדי ליצור אמנות?\nאם לא תזוזו דקה שלמה, אולי יבוא דרור\nאל תהססו לכתוב לי!",
+      "fr": "Les formes du décor se décrochent. Déplace-les, lance-les, empile-les.\nChaque livre de la pile s’ouvre et parle un peu de lui.\nUn pion n’a pas besoin de devenir une dame pour gagner la partie.\nJamais écrit de poème ? L’onglet Poésie t’aidera à commencer.\nCe n’est pas poli de cliquer sur les gens\n. . .\nTu crois qu’on est faits pour créer de l’art ?\nSi tu restes immobile une minute, un moineau viendra peut-être\nN’hésite pas à m’écrire !"
+    },
+    "photo.facts": {
+      "en": "The iron in your blood was made inside stars.\nSunlight is about eight minutes old when it reaches Earth. So much time just to reach your eyes\nThere are more possible chess games than atoms in the observable universe.\nA teaspoon of a neutron star would weigh about a billion tons. Yummy\nEverything we can see is only about five percent of the universe. How does it make you feel?",
+      "ru": "Железо в твоей крови появилось внутри звёзд.\nСолнечный свет летит до Земли около восьми минут. Столько времени, только чтобы попасть тебе в глаза\nВозможных шахматных партий больше, чем атомов в наблюдаемой Вселенной.\nЧайная ложка нейтронной звезды весила бы около миллиарда тонн. Ням-ням\nВсё, что мы можем увидеть, это лишь около пяти процентов Вселенной. И как тебе с этим живётся?",
+      "he": "הברזל שבדם שלכם נוצר בתוך כוכבים.\nאור השמש מגיע לכדור הארץ אחרי כשמונה דקות. כל כך הרבה זמן רק כדי להגיע לעיניים שלכם\nיש יותר משחקי שחמט אפשריים מאשר אטומים ביקום הנצפה.\nכפית של כוכב נייטרונים הייתה שוקלת בערך מיליארד טון. טעים\nכל מה שאנחנו יכולים לראות הוא רק כחמישה אחוזים מהיקום. איך זה גורם לכם להרגיש?",
+      "fr": "Le fer de ton sang a été fabriqué dans les étoiles.\nLa lumière du Soleil met environ huit minutes à atteindre la Terre. Tout ce temps juste pour arriver jusqu’à tes yeux\nIl y a plus de parties d’échecs possibles que d’atomes dans l’univers observable.\nUne cuillère à café d’étoile à neutrons pèserait environ un milliard de tonnes. Miam\nTout ce que nous pouvons voir ne représente qu’environ cinq pour cent de l’univers. Ça te fait quoi ?"
+    },
+    "overview.reviews": {
+      "en": "What people say",
+      "ru": "Что говорят люди",
+      "he": "מה אנשים אומרים",
+      "fr": "Ce que disent les gens"
+    },
+    "practice.title": {
+      "en": "Things to [check out]",
+      "ru": "Что [попробовать и почитать]"
+    },
+    "achievements.lead": {
+      "en": "Thank you for spending time here on my site",
+      "ru": "Thank you for spending time here on my site"
+    },
+    "achievement.coffee.how": {
+      "en": "Get a coffee out of the terminal",
+      "ru": "Get a coffee out of the terminal"
+    },
+    "achievement.feed.how": {
+      "en": "Feed the sparrow five times",
+      "ru": "Feed the sparrow five times"
+    },
+    "achievement.poem": {
+      "en": "Poet",
+      "ru": "Поэт у холодильника"
+    },
+    "achievement.stack.how": {
+      "en": "Pile up three shapes.",
+      "ru": "Те же фигуры можно таскать и бросать. Поставь три друг на друга."
+    },
+    "happy.title": {
+      "en": "How happy are you?",
+      "ru": "Насколько ты счастлив?"
     }
   },
   "portrait": "/uploads/portrait-04298aad.jpg",
@@ -96,12 +146,21 @@
       "id": "4b7db126-e65a-485d-b160-2443f7becb19",
       "text": {
         "en": "He's a good guy with a heart and also speaks decent Japanese i swear",
-        "ru": "He's a good guy with a heart and also speaks decent Japanese i swear"
+        "ru": "Он хороший парень с большим сердцем, а ещё прилично говорит по-японски, клянусь",
+        "he": "הוא בחור טוב עם לב, וגם מדבר יפנית לא רעה, בחיי",
+        "fr": "C’est un type bien, il a du cœur et en plus il parle un japonais correct, je le jure"
       },
-      "author": "Probably Notandrei",
+      "author": {
+        "en": "Probably Notandrei",
+        "ru": "Вероятно Неандрей",
+        "he": "כנראה לא אנדריי",
+        "fr": "Probablement Pasandré"
+      },
       "about": {
         "en": "Cooking 101",
-        "ru": "Cooking 101"
+        "ru": "Кулинария для начинающих",
+        "he": "בישול למתחילים",
+        "fr": "Cuisine pour débutants"
       },
       "visible": "public"
     },
@@ -109,9 +168,16 @@
       "id": "0a9bc82f-2ff3-49dc-b52d-748192ca2eef",
       "text": {
         "en": "I heard he has multiple days every week! And that's not just all",
-        "ru": "I heard he has multiple days every week! And that's not just all"
+        "ru": "Говорят, у него каждую неделю по несколько дней! И это ещё не всё",
+        "he": "שמעתי שיש לו כמה ימים בכל שבוע! וזה עוד לא הכול",
+        "fr": "J’ai entendu dire qu’il a plusieurs jours chaque semaine ! Et ce n’est pas tout"
       },
-      "author": "a student",
+      "author": {
+        "en": "a student",
+        "ru": "кто-то из учеников",
+        "he": "מישהו מהתלמידים",
+        "fr": "élève anonyme"
+      },
       "about": {
         "en": "",
         "ru": ""
@@ -122,12 +188,16 @@
       "id": "f2d8e6a1-9ecb-430e-8338-64866b7ff63c",
       "text": {
         "en": "Wow, i don't even know where to start tbh",
-        "ru": "Wow, i don't even know where to start tbh"
+        "ru": "Ух ты, даже не знаю, с чего начать, если честно",
+        "he": "וואו, אין לי מושג אפילו מאיפה להתחיל, בכנות",
+        "fr": "Waouh, franchement, je ne sais même pas par où commencer"
       },
       "author": "Crabaple Boulevardious",
       "about": {
         "en": "Overthrowing and coups",
-        "ru": "Overthrowing and coups"
+        "ru": "Свержения и перевороты",
+        "he": "הפלת שלטון והפיכות",
+        "fr": "Renversements et coups d’État"
       },
       "visible": "public"
     },
@@ -135,39 +205,51 @@
       "id": "4ceec3ec-443a-49ee-b16b-aab0d5af59a8",
       "text": {
         "en": "Woohoo! Oh yeah baby! And i mean it...",
-        "ru": "Woohoo! Oh yeah baby! And i mean it..."
+        "ru": "Ю-ху! О да, детка! И я серьёзно...",
+        "he": "יוהו! או יאה, בייבי! וברצינות...",
+        "fr": "Youhou ! Oh yeah baby ! Et je le pense vraiment..."
       },
       "author": "John Bingus",
       "about": {
         "en": "Stealing",
-        "ru": "Stealing"
+        "ru": "Воровство",
+        "he": "גניבה",
+        "fr": "Le vol"
       },
       "visible": "public"
     }
   ],
   "skills": [
     {
-      "id": "sample-chess",
+      "id": "languages",
       "name": {
-        "en": "Chess",
-        "ru": "Шахматы"
+        "en": "Languages",
+        "ru": "Языки",
+        "he": "שפות",
+        "fr": "Langues"
       },
       "text": {
-        "en": "Basics, seeing weaknesses, building plans, strategy, tactics, openings and endings. \nChess for training focus and building memory, chess for beating your friends, chess for fun, chess for everyone! \nWe can also talk chess variants (Fisher's chess, Crazyhouse, King of the Hill, Chess for 4, Duck chess) and other classical board games — xiangqi, shogi, go, renju, the Royal game of Ur and many more",
-        "ru": "Basics, seeing weaknesses, building plans, strategy, tactics, openings and endings. \nChess for training focus and building memory, chess for beating your friends, chess for fun, chess for everyone! \nWe can also talk chess variants (Fisher's chess, Crazyhouse, King of the Hill, Chess for 4, Duck chess) and other classical board games — xiangqi, shogi, go, renju, the Royal game of Ur and many more"
+        "en": "I loooove languages. The more you learn the more you understand the world through the eyes of different cultures. New contexts, new sounds, new people, — new songs and books, and movies! I would love to share what I learned on the way: how to learn a language in a fast and fun way, the way that fits you personally\nI can teach English, Hebrew, Spanish, French and Russian. I'm currently learning Japanese and German. If you have another language in mind, let's build a study program together",
+        "ru": "Обожаю языки. Чем больше учишь, тем лучше понимаешь мир глазами разных культур. Новые контексты, новые звуки, новые люди, новые песни, книги и фильмы! С радостью поделюсь тем, что мне открылось по пути: как выучить язык быстро, с удовольствием и так, как подходит именно тебе\nМогу научить английскому, ивриту, испанскому, французскому и русскому. Сейчас учу японский и немецкий. Если у тебя на уме другой язык, давай вместе составим программу занятий",
+        "he": "שפות הן אהבה גדולה שלי. ככל שלומדים יותר, כך מבינים טוב יותר את העולם דרך העיניים של תרבויות שונות. הקשרים חדשים, צלילים חדשים, אנשים חדשים, שירים, ספרים וסרטים חדשים! אשמח לשתף במה שלמדתי בדרך: איך ללמוד שפה מהר ובכיף, בדרך שמתאימה לכם אישית\nאפשר ללמוד איתי אנגלית, עברית, ספרדית, צרפתית ורוסית. בימים אלה גם אני בלימודים: יפנית וגרמנית. אם יש לכם שפה אחרת בראש, בואו נבנה יחד תוכנית לימודים",
+        "fr": "J’adooore les langues. Plus on en apprend, mieux on comprend le monde à travers les yeux de différentes cultures. De nouveaux contextes, de nouveaux sons, de nouvelles personnes, de nouvelles chansons, de nouveaux livres et films ! J’aimerais partager ce que j’ai appris en chemin : comment apprendre une langue vite et avec plaisir, de la façon qui te convient\nJe peux enseigner l’anglais, l’hébreu, l’espagnol, le français et le russe. En ce moment, j’apprends le japonais et l’allemand. Si tu penses à une autre langue, construisons ensemble un programme"
       },
       "url": null,
       "visible": "public"
     },
     {
-      "id": "d1bdd298-0f6b-40f3-8b8a-6a43cdf04a96",
+      "id": "sample-chess",
       "name": {
-        "en": "Math",
-        "ru": "Математика"
+        "en": "Chess",
+        "ru": "Шахматы",
+        "he": "שחמט",
+        "fr": "Échecs"
       },
       "text": {
-        "en": "",
-        "ru": ""
+        "en": "Basics, seeing weaknesses, building plans, strategy, tactics, openings and endings. \nChess for training focus and building memory, chess for beating your friends, chess for fun, chess for everyone! \nWe can also talk chess variants (Fisher's chess, Crazyhouse, King of the Hill, Chess for 4, Duck chess) and other classical board games — xiangqi, shogi, go, renju, the Royal game of Ur and many more",
+        "ru": "Основы, умение видеть слабости, построение планов, стратегия, тактика, дебюты и эндшпили. \nШахматы, чтобы тренировать внимание и память, шахматы, чтобы обыгрывать друзей, шахматы для удовольствия, шахматы для всех! \nМожем поговорить и о разновидностях шахмат (шахматы Фишера, крейзихаус, «Царь горы», шахматы на четверых, утиные шахматы), и о других классических настольных играх: сянци, сёги, го, рэндзю, царской игре Ура и многих других",
+        "he": "יסודות, זיהוי חולשות, בניית תוכניות, אסטרטגיה, טקטיקה, פתיחות וסיומים. \nשחמט לאימון הריכוז והזיכרון, שחמט כדי לנצח את החברים, שחמט בשביל הכיף, שחמט לכולם! \nאפשר לדבר גם על גרסאות אחרות של שחמט (שחמט פישר, קרייזיהאוס, מלך הגבעה, שחמט לארבעה, שחמט ברווז) ועל משחקי לוח קלאסיים אחרים: שיאנגצ׳י, שוגי, גו, רנג׳ו, המשחק המלכותי של אור ועוד רבים",
+        "fr": "Les bases, repérer les faiblesses, construire des plans, la stratégie, la tactique, les ouvertures et les finales. \nLes échecs pour entraîner la concentration et la mémoire, les échecs pour battre ses amis, les échecs pour le plaisir, les échecs pour tous ! \nOn peut aussi parler des variantes (échecs de Fischer, Crazyhouse, King of the Hill, échecs à quatre, Duck chess) et d’autres jeux de plateau classiques : xiangqi, shogi, go, renju, jeu royal d’Ur et bien d’autres"
       },
       "url": null,
       "visible": "public"
@@ -176,37 +258,32 @@
       "id": "sample-frontend",
       "name": {
         "en": "Writing code",
-        "ru": "Разработка"
+        "ru": "Разработка",
+        "he": "כתיבת קוד",
+        "fr": "Programmation"
       },
       "text": {
-        "en": "",
-        "ru": ""
+        "en": "I worked as a professional code writer for quite some time. Let's learn to code, but also to build plans, algorithms, apps, web sites, games! Let's create",
+        "ru": "Писать код долгое время было моей профессией. Давай учиться программировать, а ещё придумывать планы, алгоритмы, приложения, сайты, игры! Давай создавать",
+        "he": "כתיבת קוד הייתה המקצוע שלי במשך לא מעט זמן. בואו נלמד לתכנת, וגם לבנות תוכניות, אלגוריתמים, אפליקציות, אתרים ומשחקים! בואו ניצור",
+        "fr": "Écrire du code a été mon métier pendant un bon moment. Apprenons à coder, mais aussi à construire des plans, des algorithmes, des applis, des sites, des jeux ! Créons ensemble"
       },
       "url": null,
       "visible": "public"
     },
     {
-      "id": "sample-badminton",
+      "id": "d1bdd298-0f6b-40f3-8b8a-6a43cdf04a96",
       "name": {
-        "en": "Badminton",
-        "ru": "Бадминтон"
+        "en": "Math",
+        "ru": "Математика",
+        "he": "מתמטיקה",
+        "fr": "Maths"
       },
       "text": {
-        "en": "",
-        "ru": ""
-      },
-      "url": null,
-      "visible": "public"
-    },
-    {
-      "id": "languages",
-      "name": {
-        "en": "Languages",
-        "ru": "Языки"
-      },
-      "text": {
-        "en": "Russian (native), English (C1), Hebrew (B1), French (A2), Japanese (A1), Spanish (A1)",
-        "ru": "Русский (родной), английский (C1), иврит (B1), французский (A2), японский (A1), испанский (A1)"
+        "en": "I like Math. Do you? Let's like Math together\nWe can follow school program or delve into some fun stuff",
+        "ru": "Мне нравится математика. А тебе? Давай любить её вместе\nМожно идти по школьной программе, а можно погрузиться во что-нибудь интересное",
+        "he": "יש לי חיבה למתמטיקה. ולכם? בואו נאהב אותה ביחד\nאפשר ללכת לפי תוכנית הלימודים של בית הספר, ואפשר לצלול לדברים כיפיים",
+        "fr": "J’aime les maths. Et toi ? Aimons les maths ensemble\nOn peut suivre le programme scolaire ou se plonger dans des choses amusantes"
       },
       "url": null,
       "visible": "public"
@@ -215,11 +292,32 @@
       "id": "sample-mindfulness",
       "name": {
         "en": "Mindfulness",
-        "ru": "Осознанность"
+        "ru": "Осознанность",
+        "he": "מיינדפולנס",
+        "fr": "Pleine conscience"
       },
       "text": {
-        "en": "",
-        "ru": ""
+        "en": "Mindfulness is important. Being present, being an active protagonist of your own life, — this is an immense part of happiness. Let's talk about advantages of meditation and mindful way of life and let's talk about challenges you encounter on the way",
+        "ru": "Осознанность важна. Быть здесь и сейчас, быть главным действующим лицом собственной жизни — это огромная часть счастья. Давай поговорим о пользе медитации и осознанной жизни и о трудностях, которые встречаются тебе на пути",
+        "he": "מיינדפולנס זה חשוב. להיות ברגע הזה, לקחת תפקיד ראשי ופעיל בחיים של עצמכם, זה חלק עצום מהאושר. בואו נדבר על היתרונות של מדיטציה ושל חיים מודעים, וגם על הקשיים שאתם פוגשים בדרך",
+        "fr": "La pleine conscience est importante. Vivre l’instant présent, être protagoniste de sa propre vie, c’est une immense part du bonheur. Parlons des bienfaits de la méditation et d’un mode de vie conscient, et parlons aussi des difficultés que tu rencontres en chemin"
+      },
+      "url": "https://drewge23.github.io/mindfulness",
+      "visible": "public"
+    },
+    {
+      "id": "sample-badminton",
+      "name": {
+        "en": "Badminton",
+        "ru": "Бадминтон",
+        "he": "בדמינטון",
+        "fr": "Badminton"
+      },
+      "text": {
+        "en": "I can't teach you to play badminton online 😌 But I'm always down for a game",
+        "ru": "Научить играть в бадминтон онлайн не получится 😌 Но сыграть я всегда за",
+        "he": "ללמד בדמינטון אונליין אי אפשר 😌 אבל למשחק תמיד אפשר לקרוא לי",
+        "fr": "Je ne peux pas t’apprendre le badminton en ligne 😌 Mais pour un match, c’est toujours oui"
       },
       "url": null,
       "visible": "public"
@@ -228,11 +326,15 @@
       "id": "6109b635-9162-4237-a576-faae2bbe5ad3",
       "name": {
         "en": "Just listen to you",
-        "ru": "Just listen to you"
+        "ru": "Просто выслушать тебя",
+        "he": "פשוט להקשיב לכם",
+        "fr": "Simplement t’écouter"
       },
       "text": {
-        "en": "",
-        "ru": ""
+        "en": "Last but not least, if you want to share something with me, pitch an idea or just need someone to talk to, I'm here for you. Just book a meeting, I'm one click away",
+        "ru": "И последнее, но не менее важное: если хочешь чем-то со мной поделиться, предложить идею или просто нужно с кем-то поговорить, я рядом. Просто запишись на встречу, до меня один клик",
+        "he": "ואחרון חביב: אם אתם רוצים לשתף אותי במשהו, להציג רעיון או סתם צריכים מישהו לדבר איתו, אני כאן בשבילכם. פשוט קבעו פגישה, אני במרחק קליק אחד",
+        "fr": "Et pour finir, si tu veux partager quelque chose avec moi, proposer une idée ou simplement parler à quelqu’un, je suis là pour toi. Réserve un rendez-vous, je suis à un clic"
       },
       "url": null,
       "visible": "public"
@@ -240,17 +342,122 @@
   ],
   "poems": [
     {
+      "id": "a2814acd-b38d-44d1-b03f-488b40e1fdaa",
+      "title": "о важном",
+      "date": "19.11.2016",
+      "text": "В низком домике у моря,\nчто один на всём просторе\nи таверна, и маяк,\nв час предутренний под крышей\nмыш, застывши неподвижно,\nсел в кровати и чуть слышно\nречь свою повел вот так:\n\n– Знаешь, брат, (брат поднял уши\nи устроился получше)\nстранный сон мне ночь венчал.\nБрат внимательно заерзал,\n\"Говори\", – сказал серьезно;\nи посыпались вопросы.\nНаш рассказчик отвечал:\n\nПомнишь ялик у причала,\nчто задумчиво качала\nголубая гладь волны?\nЯ в матросском облачении\nплавно плыл в нём по течению;\nмаяка был замещением\nбледно-желтый свет луны.\n\nПлыл на свет и плыл под светом,\nнакрываясь, как беретом,\nкуполом ночных пород.\nИх плеяды из агатов\nзажигались и галантно\nснова гасли, элегантно\nпокрывая небосвод.\n\nМонотонно бились волны\nо корабль, всё упорней\nповторяя свой мотив.\nНа простом морском наречии,\nна бескрайнем, мудром, вечном.\nКак вода на жаркой печке,\nна меня шипел залив.\n\nУплывая вдаль от дома,\nя писал своим знакомым,\nчто молчали мне в ответ;\nи в стеклянные конверты\nзаворачивал ответы\nна не писаные письма,\nне отправленные мне.\n\nНо пока я слушал звёзды,\nнос ладьи воткнулся в остров,\nнад которым тает свет.\nТам под самым лунным шаром,\nокружённый странным шармом,\nмне навстречу тихо шаркал\nтемно-серый Силуэт.\n\nТо был Мыш с седой брадою.\nОн спросил меня про море:\nи про волны, и про штиль.\nОн смотрел недвижным взглядом.\nОн стоял вдали – и рядом.\nОн хотел узнать предметы\nи длину сего пути.\n\nЯ ответил, что от отчих\nмест плыву не дольше ночи,\nесли я плыву на свет.\nЗдесь же я за чем-то очень-\nочень важным. Между строчек\nвопрошают мои очи,\nи вопрос сулит ответ.\n\nМыш сощурился, смешался,\nулыбнулся, рассмеялся,\nпосмотрел в мои глаза:\n– Ты доплыл (твой путь огромен),\nно важнейшего не понял?\nЛибо ты с дороги сонный,\nлибо это – чудеса.\n\nПоднимая взоры к небу,\nты не видел звезд советы\nи созвездий яркий ком?\nВдаль свети и будь спокоен:\nне сейчас ты будешь понят,\nно, когда тебя догонят,\nсвет твой станет маяком.\n\nНаблюдая за волнами,\nчей виниловый орнамент\nкорабля смывал следы,\nРазве ты не видел смыслы\nсквозь поток, подвижный, быстрый,\nтам, где океан неистов,\nи в покое глубины?\n\nНа носителе бумажном\nразве не о чём-то важном\nты писал своим друзьям?\nВ письма вкладывая душу,\nты пускал её наружу,\nзначит, это всё же нужно,\nи без этого нельзя.\n\nТы пиши, ищи вопросы,\nподнимая душу к звездам,\nотпуская сердце в море...\nЧто ж, теперь тебе пора.\nНа воде рисует ветер,\nпуть твой будет тих и светел –\nбудешь дома до утра\".\n\nЯвь ли это, сон ли это,\nно теперь немного света\nтого острова – со мной.\n\nСолнце, вышедшее, вскоре\nозарит росу на море,\nкаждым крошечным фотоном\nразбиваясь о прибой\".\n\nБрат засунул лапки в тапки,\nподошёл к окну и кратким\nвзглядом осмотрел каяк:\n\n– Волны, звёзды, мыши, письма,\nесть ли здесь хоть капля смысла?\nСолнце нынче всходит быстро –\nнам пора гасить маяк.",
+      "visible": "public"
+    },
+    {
+      "id": "de796dfb-900c-4e1c-9d42-1dbc8eaf5d5e",
+      "title": "река поёт",
+      "date": "",
+      "text": "Река поёт. Колеса мельниц влажно\nжуют и чавкают журчащий водоём.\nПлывёт, летит кораблик мой бумажный,\nи сажей парус выкрашен на нём.\n\nПод ярким солнцем речка в переливах.\nЯ не дышу. И если повезёт,\nТо вознесётся лопасть сиротливо\nИ с нею мой кораблик вознесёт.",
+      "visible": "public"
+    },
+    {
+      "id": "46fbf3d1-c960-4209-800e-2a018a836e14",
+      "title": "",
+      "date": "",
+      "text": "ветер новых вещей прячет руки в рукав\nтолько жизнь всё равно коротка коротка\nтолько жизнь непонятно чему надлежит\nи летит над водой и по кромке бежит",
+      "visible": "public"
+    },
+    {
+      "id": "afd0687f-90f8-4ed5-917e-b0e91188065d",
+      "title": "великан",
+      "date": "",
+      "text": "Великан боится молний,\nпотому что он огромный.\nВыше крыш и проводов,\nвыше всех громоотводов,\nвыше кранов и домов.\n\nОн идёт в библиотеку,\nон листает картотеку:\nищет книги про грозу.\nВ этих книгах на картинках\nлюди прячутся в лесу.\n\nОн шагает через рощу –\nпятки ветками щекочет.\nЕму сосны – по плечо,\nлипы с пихтами по почки;\nсолнце жарит – горячо!\n\nОн идёт в библиотеку,\nон листает картотеку.\nИщет дерево по росту:\nто, что прячется в лесу,\nотыскать совсем не просто.\n\nВидит сосны – по плечо,\nлипы с пихтами ещё.\nИзучает каталоги,\nизученьем поглощён,\nв голове слова и слоги.\n\nК полкам тянется рука –\nдостаёт до потолка.\nНаконец, на стеллаже,\nвидит, мятая слегка,\nвся исчитана уже, –\nкнига великанов про.\nПервый – секвоядендрон.\n\n\"Секвойяде́ндрон гига́нтский (лат. Sequoiadendron giganteum), также веллингтония, гигантская секвойя, большое дерево, мамонтово дерево — единственный современный вид рода деревьев Секвойяде́ндрон (лат. Sequoiadendron), семейство Кипарисовые (Cupressaceae).\nВзрослые деревья могут достигать высоты до 100 метров при диаметре ствола 10—12 м. \n\nВ самолёт его не взять,\nвертолётами нельзя.\nА в портах шумит прибой.\nНе берут на пассажирский –\nон идёт на грузовой.\n\nВеликан живёт мечтой,\nпотому что он большой:\nГолова витает в небе,\nволны плещут над душой.\n\nЕсть ли, нет секвойи там, –\nздесь предела нет волнам.\nЕсть ли, нет секвойи той,\nмежду ними дождь стеной.\n\nНо когда закончат рейс,\n\"Там\" внезапно станет \"здесь\".\nВеликан сойдёт на остров,\nего роста существо\nотыскать довольно просто.\n\nТам-то как-нибудь в грозу\nон усядется в лесу\nс книгой крошечной в руках\nпод раскидистой секвойей,\nутонувшей в облаках.",
+      "visible": "public"
+    },
+    {
+      "id": "7a6043c7-4737-454a-91a5-8977f747fb6a",
+      "title": "о жители подземелий",
+      "date": "",
+      "text": "о жители подземелий сотрудницы гардероба\nне отрывайте взгляда смотрите в оба\nна тех кто хочет украсть все что ни есть похитить\nу вас внутри безмятежность снаружи бдитель\nность стражи ответов ключей ярлыков номерков и бирок\nзнаете только вы как пронырлив ярок\nтот кто спускается к вам как подземный житель\nтот кто уже для себя порешил похитить\nто что есть в гардеробе самое дорогое\nс голубыми глазами светлою головою\n\nо Орфей сладкострунный\nты первый из нас спустился\nно вернулся увы один без неё вернулся\nдопустите меня о сотрудницы гардероба\nв ту святая святых где ни мёртвый ни смертный не был\nдайте потрогать воздух и пол и стены\nесли её явившуюся из пены\nмне не похитить поскольку глядите в оба",
+      "visible": "public"
+    },
+    {
+      "id": "7ff61b26-5945-4c94-87b7-4fd0d0469d84",
+      "title": "как мне тебя создать",
+      "date": "",
+      "text": "как мне тебя создать, нестираемое живое?\nи куда отправится всё остальное:\nто, что любили мои друзья и мои родные –\nстихи, не созданные для вечности, нелепые и смешные;\n\nстихи, написанные для того, чтобы кое-кто улыбнулся,\nпрочитал и забыл,\nзаснул и без них проснулся;\nстихи незаписанные;\n\nстихи из старого телефона,\nкоторые лень достать,\nпотому что они не для вечности\nи даже не для публичности;\n\nстихи в зелёных тетрадках в клетку,\nв блокнотах,\nокружённые списками и рисунками –\n\nони сгорят?\nистлеют?\nили станут эскизами?\nили будут существовать\nв каком-то другом\nвиде\n\nкак мне создать тебя, стираемое живое?\nто, что исчезнет, чего не станет, когда не станет\nтех, кто его читал,\nкак не стало бы Реквиема\nАхматовой,\nесли бы все, кто приходил к ней\nи заучивал его наизусть,\nразом исчезли бы.\n\nкак мне сделать тебя, живое?\nневечное, существующее скорее\nв виде черновика, лёгкое на подъём,\nпро которое мы скорей улыбаемся, чем поём",
+      "visible": "public"
+    },
+    {
       "id": "ae06b381-b7e9-43f7-97af-41ad5f004366",
+      "title": "Акаму и Юа",
+      "date": "",
+      "text": "они на лавке, вспенивают лужи –\nосенний снег, парящий осторожно.\nв дождевике не слышно волн, а волны\nтак далеки, тихи и безмятежны.\nтак далеки, как могут быть, наверное,\nот тех, кто никогда не видел моря.\n\nон говорит:\n– мы станем с тобой двумя морскими черепахами,\nгде-то в районе гавайских островов.\nне скажу Гавайев,\nпотому что Гавайев для нас не будет,\nкак и России, как и границ,\nнациональностей, рас, людей.\n\nа то, что ты не знаешь плавать\nплавать...\nя тоже не умею.\nмы не будем,\nбросая морю вызов гибким телом,\nотталкиваться плавно от пространства,\nничем не выдающего себя.\nскорее, мы научимся летать,\nи в безвоздушном ледяном широком\nна высоте, под толщею воды,\nсреди камней, среди садов столетних,\nсреди зеленых, розовых лесов,\nсреди кораллов, рыб и осьминогов\nмы никогда не вспомним небо\nнебо\nи море никогда не объясним.\n\nнас будут звать Акаму и Юа.\nмы выберем такой глубокий жёлоб,\nчто, плавая, дотронемся почти\nдо панциря Великой Черепахи,\nтой, на которой синяя пластинка\nиграет чардаш фанк персидский рэп.\n\nнас будут звать Акаму и Юа.\nв раю гавайских водорослей мы,\nтам, где цветы забыли фотосинтез,\nсреди вулканов, тонких жилок лавы,\nмеж только сотворенных рыб – с тобою\nмы будем первой парой черепах,\nещё не мимикрируя под пластик\nи веря в то, что больше ничего,\nкак, впрочем, и сейчас, а только море.\n\nони на крыше, мерзлой и пустой,\nстучат ногами, говорят негромко\nи никогда не вспомнят моря\nморя,\nи неба никогда не объяснят.",
+      "visible": "public"
+    },
+    {
+      "id": "231b1434-8873-415d-81b8-b3f6a74ea14b",
+      "title": "маринист",
+      "date": "",
+      "text": "если думать,\nчто маяк состоит из камней и досок,\nможно сильно просчитаться\nпри счёте праведников.\nзнаешь ли ты, дорогой, уважаемый, милая,\nчто маяк состоит из света на пять шестых?\n\nна шестую часть – из смотрителя маяка.\nкогда есть маяк, душа моряка мягка.\nкогда есть маяк, рука моряка тверда,\nпрячет левиафанов своих вода,\nмысы и мели светлы, как причал, ночами.\n\nон верил в 30 оттенков у синих волн,\nне делал различий между добром и злом,\nзнал, что вода – источник добра и бед,\nзнал, что его сторона, его дело – свет:\nтень существует без всяких проблем сама,\nтолько меняет формы и имена.\n\nдети слетались к обрыву, как моль к огню\n(не говорите родителям, о, молю!)\nждали у хижины с флюгером наверху.\nон выходил и двигался к маяку.\nвел витиеватой лестницей, вел наверх.\nвел под поскрип ступеней и детский смех.\n\nон говорил, что маяк – это только свет;\nкамни и доски уже не маяк, о нет!\nкамни и доски только разводят тень.\nон по привычке шёл, не касаясь стен.\nрассказывал детям, куда Иордан течет,\nпро великий потоп, про праведников подсчет,\nпро то, как когда-то не было ни черта,\nкак прячет левиафанов своих вода,\nпро то, как в шторма и бури всесилен свет,\nпро звезду Полынь и главный её секрет.\n\n* * *\n\nкогда он упал на площади, лился дождь\n(дождю всё равно, лежишь ты или идёшь).\nврач был бледнее тонких своих чулок,\nвпрочем, не белых, он ведь и сам промок.\nдети толпились у хижины, как всегда.\nврач не сказать, что успел, но не опоздал.\n\nтучи нависли низко, у самых крыш.\nдети сидят по углам, и глядят, как мыш.\n\nгде-то идет по волнам деревянный бриг.\n\nкашлем заходится на простыне старик.\nвоздух под кровлей хижины стал больным.\nпахло лекарством, как пахла б звезда Полынь.\n\nлюди на бриге не видят земли ни скал,\nни маяка, ни берега, ни песка,\nкак бы ты ни искал.\n\nтучи уже опустились на Арарат.\nзвезды за ними не светятся, не горят.\n\nгорькая от Полыни бежит вода.\nлевиафаны шныряют туда-сюда.\n\nдети стоят, виновато потупив взор.\nдети выбираются через двор.\n\n* * *\n\nутро разбилось досками о скалу,\nщепками по берегу полоснув.\nесли б я знал, вряд ли тогда уснул.\n\nматросы кляли смотрителя маяка:\nкогда маяк гаснет, душа моряка жестка,\nкогда маяк гаснет, рука моряка слаба,\nкишит левиафанами глубина,\nпричалы темны, как черное дно ночами.\n– если б не он, мы бы здесь не торчали!\nзажгись маяк раньше, шлюпка была б цела.\n\nвпрочем, у каждого шторма своя цена.\nшлюпку снесло за борт, затянуло в мрак.\n– этот смотритель, так его и растак!\n\nдети с рассветом отправились по домам,\nпогасив маяк.\n\n* * *\n\nему теперь трудно по лестнице:\n– берегусь!\nон больше сидит с мольбертом на берегу:\nверит в 30 оттенков у синих волн.\nдом его вечно наполовину полон.\n\nсмел и спокоен в этих краях моряк.\nкаждый из нас на какую-то часть маяк.",
+      "visible": "public"
+    },
+    {
+      "id": "5bb18d05-7e48-4d52-97ef-a2fab289cc4a",
+      "title": "",
+      "date": "",
+      "text": "улитка подними свои глаза\nв них прячется хрустальная слеза\nжук муравей стремящийся к еде\nне говори что скорби нет нигде",
+      "visible": "public"
+    },
+    {
+      "id": "2e350ba9-0813-4ea7-a0ea-463a65e661aa",
+      "title": "",
+      "date": "",
+      "text": "из-под трещин в асфальте\nнаверх через край\nпереполненный соком\nдикарь как дикарь.\nна постели из мха\nгде грохочет река\n\nможет жить хоть тюльпан\nхоть герань хоть ольха\nно забившись в углы\nиз асфальтовой мглы\nиз-под битумных слёз\nон расправил меха\nизумрудной иглы\nтыча пальцами в нас.\nты дикарь ты герой\nты по праву дорог\nпокровитель земной\nтвой острог жестколоб\nтвоя участь горька\nтвои корни берлог\nоплетают бока\n\nпусть мы будем с тобой\nнеразрывны как соль\nнаслаждаться бедой\nнаслаждаться землёй",
+      "visible": "public"
+    },
+    {
+      "id": "1961ba41-79ec-4235-8dab-25a9a77270cf",
+      "title": "царь-воробей",
+      "date": "",
+      "text": "\"я подметаю двор метлой\nя подметаю двор зимой\nя так давно не слышал птиц\nно этим днём в углу двора\nпришла моя пора: пора\nловить грачей искать ручей\nбежать речей весенний звон\nи слушать птиц и лист ловить\nи ждать сирень на наш поклон\nя так давно не слышал птиц\nи вот вчера древес кора\nбыла озарена с утра\nя слышал птиц я падал ниц\nпугая белок и куниц\n\nприятный звук занятный звон\nсжимал кулак король ворон:\nвернулся он из тёплых ницц –\nцарь-воробей самец синиц\nмне в сердце больно и светло\nя подметаю двор метлой\nно каждый раз как слышу птиц\nмне сразу хочется жениц",
+      "visible": "public"
+    },
+    {
+      "id": "799ffd34-c113-42d8-9abd-89824a4826db",
+      "title": "",
+      "date": "",
+      "text": "мне ли папоротника цвет расцвёл\nмне ли горит у реки костёр\nмне ли двенадцать ребёр и в груди крик\nмне ли одуванчик лицом поник\nя ходил в лес за двенадцать верст\nсобирал хворост к реке нёс\nнагонял в гущу папоротника туман\nпрятал семена красные в карман\nзвал зверей белок ворон пчёл\nзвал полный лес зверей никто не пришёл\nраскопал чёрную землю в один клик\nа там только одуванчик и в груди крик\nговорит мне смерть моя из земли\n- мы здесь родились плакали и росли\nмы здесь цвели папоротниковым кустом\nты зачем за нами пришёл хвостом\nрот мой уже звуки не говорит\nпо всему телу костёр горит\nбуду лежать в земле кормить одуванчик\nкости мои чернозём спрячет\nпепел костра ветер разворошит\nсмерть моя сквозь траву шуршит\nчешуёй блестит",
+      "visible": "public"
+    },
+    {
+      "id": "6010aa3c-79cc-4b7a-bbc3-a31de6529e4e",
+      "title": "",
+      "date": "",
+      "text": "нырять в холодную рубашку\nне вылезая из-под тканей\nдрожа ловить себя за плечи\nсвоими длинными руками\nи думать: это всё же лучше\nчем потеряться в океане\nчем измерять волнами время\nчем место мерить берегами",
+      "visible": "public"
+    },
+    {
+      "id": "275c58e4-f91d-4ec5-925d-d9435649efd6",
+      "title": "",
+      "date": "",
+      "text": "цвети бумажными цветами\nне время настоящей плоти\nстремиться в этот мир. над нами\nтеряет ткань само пространство\n\nсе: распускается по нити\nи опадает время\nвремя\nсвалялось в то, что было с нами\nно переходит к разложению\nковром из листьев под ногами\n\nцвети бумажными цветами\nсочась из почек вязким клеем\nкогда ладонь тепло теряет\nбыстрей, чем мы теряем время\nкогда течет по стенам известь\nкогда на окнах чей-то шёпот\nоставил только иней\nиней\n\nне время тонкой и душистой\nне время гладкой и упругой\nстеблей и листьев, и бутонов\n\nцвети бумажными цветами\nпо ним пройдутся башмаками",
+      "visible": "public"
+    },
+    {
+      "id": "9365368e-8549-47ff-be47-763aa001383b",
       "title": "стриж",
       "date": "",
       "text": "кто летит в небесных высях\nво своих потерян мыслях\nсловно демон разъярён?\nэллинических колон\nкто пикирует на дыбы\nраскидал осколков глыбы\nкрыльем хлопает как ставень\nклювом щёлкает летален\nпожирает слабых духом\nу Него поёт под ухом\nпотому гордыни полн\nон глотает всё что видит\nон снимает пену волн\n\nкрыльев огненные вихри\nразрушение несут\nу него глаза ехидны\nон пророчит страшный суд\n\nи попросит он немного\nсядет одесную бога\nв золотящейся оправе\nв серебрящемся венце\nво своей небесной славе\nв человеческом конце",
       "visible": "public"
     },
     {
-      "id": "231b1434-8873-415d-81b8-b3f6a74ea14b",
-      "title": "* * *",
+      "id": "405ca65f-b8b5-42ca-a2f1-a9bebfe499d2",
+      "title": "начало 1-3",
       "date": "",
-      "text": "весной когда поют грачи\nзабейся в угол и молчи",
+      "text": "он летит как дух небесный\nон проносится над бездной\nсвета нет – не подключили\nон летает над пучиной\nвремя – студень. непонятно\nгде конец а что причина\nвсюду пузыри и пятна\nно земли земли не видно\n\nдух иной летит обратно\nдух летает над водой\nдух незрячий дух святой\nон лучится белым светом\nземли всходят из воды\nводы пенятся под ветром\nне видать ничьи следы\nна земле в садах и кущах\nа ручьи несут растущих\nи цветущих семена\n\nсветит солнце ночь нежна\nустановлен путь светилам\nкто пойдёт против рожна?\nдан порядок первым силам\nптицам дали имена\n\nдух летает дух хохочет\nзрячий дух явиться хочет\n\nвсё готово. одного\nжаждет место – одного\nкто бы стал ему свидетель\nкто потерян здесь как ветер\n\nон руке чужой не властен\nон упрям жестоковыен\nв нём кипят пучины страсти\nптицам имена другие\nон даёт и нету птицы\nдля него страшней чем лев\nлев его терзает бицепс\nлев разграбить хочет хлев\n\nон уже устал от рая\nи, с Самим изнемогая\nв изнурительной борьбе,\nпросит женщину себе\n\nдух летает дух смеётся\nон готов, готов явиться\nв виде ножниц и винтовки,\nв чьей-то черепной коробке\n(здравствуй, милая Пандора)\nв виде голода и мора\nв виде сердца – пламенея,\nв виде ящерицы-змея\n\nон в предвидении далёк\nего очи уголёк\n\nон, ину юдоль покинув,\nвидит, видит далеко\nтычет Лермонтову в спину\nмашет Врубелю рукой\n\nи, сползая вниз по древу,\nвидит свежий мир земной\nздесь предел картины первой\nтам исток главы второй\n\nо земля моя земля\nвесь мой кров суть плоть твоя\nвот твой плод растёт из чрева —\n\nдрево высится в полях\nева мыслит понемногу\nи решает съесть ея\nстанем мы подобны богу\n\nо земля моя земля\nчто нам этот сад цветущий\nрощи чащи кущи вещи\nчто не трогай сам не трогай\nотличать добро от зла\nнас природа создала\nна себя точить острогу\nрыбу удить со ствола\nопуская в реку ногу\nкушать вилкой со стола\nспать молиться мыть посуду\nчто не буду сам не буду\n\nа ужели на уду\nизловить левиафана\nне удастся никому\nтак и пусть\nмы будем смертны\nслава смертному уму\n\nно мой хлеб\nмой пот и кров\nв тот же хлев\nпод тот же ров\nговорит адам себе\n\nчто мы слышим что мы видим\nглас в огне\nи глаз в окне\n\nон следит за тем как воры\nсводят взоры к небесам\nопускают долу взоры\nперед ними оный сам:\nне подкапывайте ныне\nа подкапывайте там\nздесь подобное пустыне\nтам подобно облакам\n\nно мой хлеб мой пот и кровь\nв тот же хлев под тот же кров\nхлеб под кровом — мой, а я\nстал ему за короля\nза эдемовой сторожкой\nвся земля моя земля\nто, что вне садов эдема\nслава смертному уму,\nмы не скажем командиру\nмы не скажем никому\n\nты, меня явивший миру,\nставишь это мне в вину?\n\nплод пускает вязкий сок\nзубы сводит как песок\nкто держал меня в узде\nмышцы сжались на бросок\nкто водил меня везде\nнаблюдал меня с небес\nдал мне удочку и лес\nку\n\nтеперь подобно богу\nна себя точу острогу\n\nо земля моя земля\nты мой хлеб ты плоть моя",
+      "visible": "public"
+    },
+    {
+      "id": "1ea5de78-8065-48ce-aaec-e36fa005a34c",
+      "title": "",
+      "date": "",
+      "text": "весной, когда поют грачи,\nзабейся в угол и молчи",
       "visible": "public"
     }
   ],
@@ -404,19 +611,19 @@
         "en": "James Clear",
         "ru": "Джеймс Клир"
       },
+      "year": {
+        "en": "2018",
+        "ru": "2018"
+      },
       "text": {
         "en": "James Clear on how small daily changes add up: ways to build a good habit and let go of a bad one.",
         "ru": "Джеймс Клир о том, как маленькие ежедневные перемены складываются в большие: как завести хорошую привычку и расстаться с плохой."
       },
-      "url": null,
-      "visible": "public",
       "tags": [
-        "psychology"
+        "Self-help"
       ],
-      "year": {
-        "en": "2018",
-        "ru": "2018"
-      }
+      "url": null,
+      "visible": "public"
     },
     {
       "id": "ae4c5043-969d-475e-8ba7-e013544d6cf5",
@@ -1432,6 +1639,76 @@
         "en": "",
         "ru": ""
       },
+      "url": null,
+      "visible": "public"
+    },
+    {
+      "id": "b882910c-a21d-4790-99c1-f7485b31be27",
+      "title": {
+        "en": "Nexus: A Brief History of Information Networks from the Stone Age to AI",
+        "ru": "Nexus: A Brief History of Information Networks from the Stone Age to AI"
+      },
+      "author": {
+        "en": "",
+        "ru": ""
+      },
+      "year": {
+        "en": "",
+        "ru": ""
+      },
+      "text": {
+        "en": "",
+        "ru": ""
+      },
+      "tags": [],
+      "url": null,
+      "visible": "public"
+    },
+    {
+      "id": "1632e3b4-365a-4c96-bf1c-e28ca2075cfc",
+      "title": {
+        "en": "Mindfulness on the Go",
+        "ru": "Mindfulness on the Go"
+      },
+      "author": {
+        "en": "Jan Chozen Bays",
+        "ru": "Jan Chozen Bays"
+      },
+      "year": {
+        "en": "",
+        "ru": ""
+      },
+      "text": {
+        "en": "",
+        "ru": ""
+      },
+      "tags": [
+        "Self-help"
+      ],
+      "url": null,
+      "visible": "public"
+    },
+    {
+      "id": "783fc57a-9c6e-448c-9ee2-f75e95d343ad",
+      "title": {
+        "en": "The How of Happiness",
+        "ru": "The How of Happiness"
+      },
+      "author": {
+        "en": "Sonja Lyubomirsky",
+        "ru": "Sonja Lyubomirsky"
+      },
+      "year": {
+        "en": "",
+        "ru": ""
+      },
+      "text": {
+        "en": "",
+        "ru": ""
+      },
+      "tags": [
+        "Self-help"
+      ],
       "url": null,
       "visible": "public"
     }
